@@ -68,7 +68,6 @@
       border-radius: 4px;
     }
 
-    /* Brand Logo Box Theme Tokens */
     #brandLogoBadge,
     #gateLogoBadge {
       background-color: #fff9eb;
@@ -98,7 +97,6 @@
       color: #e11d48 !important;
     }
 
-    /* Dark Mode High-Contrast Tokens */
     body.dark-mode {
       background-color: #121110;
       color: #e2dfdc;
@@ -338,9 +336,55 @@
       background-color: rgba(245, 158, 11, 0.26) !important;
     }
 
+    /* ==================== Monthly Calendar Background & Readability Veil ==================== */
+    #calendarCardWrapper {
+      position: relative;
+      overflow: hidden;
+    }
+    #calendarCardBgLayer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.2s ease;
+    }
+    #calendarCardVeilLayer {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.72);
+      pointer-events: none;
+      z-index: 1;
+      display: none;
+    }
+    body.dark-mode #calendarCardVeilLayer {
+      background: rgba(24, 22, 20, 0.76);
+    }
+    #calendarCardWrapper > :not(#calendarCardBgLayer):not(#calendarCardVeilLayer) {
+      position: relative;
+      z-index: 2;
+    }
+    #calendarCardWrapper.has-cal-bg,
+    #calendarCardWrapper.has-cal-bg > div {
+      background-color: transparent !important;
+    }
+    #calendarCardWrapper.has-cal-bg #calendarGrid > div.bg-white {
+      background-color: rgba(255, 255, 255, 0.78) !important;
+    }
+    body.dark-mode #calendarCardWrapper.has-cal-bg #calendarGrid > div.bg-white {
+      background-color: rgba(26, 24, 23, 0.78) !important;
+    }
+    #calendarCardWrapper.has-cal-bg #calendarGrid > div.bg-stone-50\/60 {
+      background-color: rgba(245, 245, 244, 0.68) !important;
+    }
+    body.dark-mode #calendarCardWrapper.has-cal-bg #calendarGrid > div.bg-stone-50\/60 {
+      background-color: rgba(36, 33, 31, 0.70) !important;
+    }
+
     /* ==================== Unified 6-Category Visual System (Light & Dark) ==================== */
-    .cat-theme-All {
-      --cat-bg: #f5f5f4;
       --cat-active-bg: #1c1917;
       --cat-fg: #57534e;
       --cat-active-fg: #ffffff;
@@ -775,8 +819,6 @@
 
   <!-- Main Content -->
   <main id="mainContent" class="max-w-4xl mx-auto px-3 sm:px-4 pt-[58px] pb-6 w-full flex-1 flex flex-col gap-3">
-
-    <!-- 미설치 브라우저 접속 시에만 표시되는 초슬림 홈 화면 앱 설치 배너 (단독 앱 실행 시 자동 숨김) -->
     <div id="pwaInstallBanner" class="hidden mt-1.5 bg-white rounded-2xl border border-amber-300/80 shadow-2xs px-3 py-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
@@ -829,6 +871,36 @@
                 <button type="button" onclick="syncFromSheet(true)" title="구글 시트 새로고침 동기화" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-600 transition">
                   <i id="syncIconMonth" class="fa-solid fa-rotate text-xs"></i>
                 </button>
+                <div class="relative flex items-center shrink-0">
+                  <input type="file" id="calendarBgFileInput" accept="image/*" class="hidden" onchange="handleCalendarBgFileChange(event)">
+                  <button type="button" onclick="event.stopPropagation(); toggleCalendarBgPopover();" title="달력 배경 이미지 설정" aria-label="달력 배경 이미지 설정" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-xs sm:text-sm leading-none transition active:scale-95">
+                    🖼️
+                  </button>
+
+                  <div id="calendarBgPopover" onclick="event.stopPropagation()" class="hidden fixed sm:absolute right-3 sm:right-0 top-[106px] sm:top-full sm:mt-1.5 z-40 w-64 bg-white rounded-2xl border border-stone-200/90 shadow-xl p-3 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <span id="calendarBgMonthLabel" class="text-xs font-bold text-stone-800">이달 배경 설정</span>
+                      <button type="button" onclick="toggleCalendarBgPopover(false)" class="w-5 h-5 rounded text-stone-400 hover:text-stone-700 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark text-[10px]"></i>
+                      </button>
+                    </div>
+                    <button type="button" onclick="document.getElementById('calendarBgFileInput').click()" class="w-full py-1.5 px-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5 active:scale-95">
+                      <i class="fa-solid fa-folder-open text-[10px]"></i>
+                      <span>기기에서 사진 선택</span>
+                    </button>
+                    <div class="space-y-1">
+                      <div class="flex items-center justify-between text-[11px]">
+                        <span class="text-stone-500 font-medium">배경 투명도</span>
+                        <span id="calendarBgOpacityValue" class="font-bold text-stone-700 tabular-nums">22%</span>
+                      </div>
+                      <input type="range" id="calendarBgOpacitySlider" min="5" max="50" value="22" oninput="handleCalendarBgOpacityChange(this.value)" class="w-full h-1.5 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                    </div>
+                    <button type="button" id="calendarBgClearBtn" onclick="clearCalendarBgForCurrentMonth()" class="hidden w-full py-1.5 px-3 rounded-xl border border-rose-200/90 bg-rose-50/70 hover:bg-rose-100 text-rose-600 text-[11px] font-bold transition flex items-center justify-center gap-1 active:scale-95">
+                      <i class="fa-regular fa-trash-can text-[10px]"></i>
+                      <span>이달 배경 해제</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -861,7 +933,9 @@
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-stone-200/80 shadow-xs overflow-hidden">
+          <div id="calendarCardWrapper" class="bg-white rounded-2xl border border-stone-200/80 shadow-xs overflow-hidden">
+            <div id="calendarCardBgLayer"></div>
+            <div id="calendarCardVeilLayer"></div>
             <div class="grid grid-cols-7 bg-stone-50/80 text-center py-1.5 text-[11px] font-bold text-stone-500">
               <div class="text-rose-500">일</div>
               <div>월</div>
@@ -909,21 +983,21 @@
         </div>
 
         <div class="bg-white rounded-2xl border border-stone-200/80 shadow-xs p-3.5 sm:p-4">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <div class="flex items-center gap-2 min-w-0 flex-wrap">
-                <span class="w-2 h-2 rounded-full bg-stone-800 shrink-0"></span>
-                <h3 id="selectedDateTitle" class="font-bold text-stone-900 text-sm sm:text-base truncate leading-snug">선택한 날짜의 기록</h3>
-                <span id="selectedDateMetaBadges" class="inline-flex items-center gap-1 leading-none"></span>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <span id="dayCountBadge" class="text-[11px] bg-stone-100 text-stone-600 font-semibold px-2 py-0.5 rounded-full leading-tight">0건</span>
-                <button id="monthDetailWriteBtn" onclick="openWriteForSelectedDate()" class="admin-only-el px-2.5 py-1 bg-stone-900 text-white rounded-xl text-xs font-semibold hover:bg-stone-800 transition flex items-center gap-1 shadow-xs">
-                  <i class="fa-solid fa-plus text-[10px]"></i> 쓰기
-                </button>
-              </div>
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2 min-w-0 flex-wrap">
+              <span class="w-2 h-2 rounded-full bg-stone-800 shrink-0"></span>
+              <h3 id="selectedDateTitle" class="font-bold text-stone-900 text-sm sm:text-base truncate leading-snug">선택한 날짜의 기록</h3>
+              <span id="selectedDateMetaBadges" class="inline-flex items-center gap-1 leading-none"></span>
             </div>
-            <div id="dayEntriesList" class="space-y-2"></div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span id="dayCountBadge" class="text-[11px] bg-stone-100 text-stone-600 font-semibold px-2 py-0.5 rounded-full leading-tight">0건</span>
+              <button id="monthDetailWriteBtn" onclick="openWriteForSelectedDate()" class="admin-only-el px-2.5 py-1 bg-stone-900 text-white rounded-xl text-xs font-semibold hover:bg-stone-800 transition flex items-center gap-1 shadow-xs">
+                <i class="fa-solid fa-plus text-[10px]"></i> 쓰기
+              </button>
+            </div>
           </div>
+          <div id="dayEntriesList" class="space-y-2"></div>
+        </div>
       </div>
     </section>
 
@@ -1135,7 +1209,6 @@
             <span id="lunarConversionText"></span>
           </p>
 
-          <!-- 자정(00:00)~새벽 2:59 새 글 작성 시 어제 날짜 전환 도우미 -->
           <div id="lateNightDateHintBar" class="order-6 sm:order-2 hidden px-2.5 py-1.5 rounded-xl border border-indigo-200/80 bg-indigo-50/50 flex items-center justify-between gap-2 text-[11px]">
             <span class="text-indigo-800 font-medium truncate">
               <i class="fa-solid fa-moon text-[10px] mr-1"></i>새벽 시간대입니다. 어제 밤 기록인가요?
@@ -1639,7 +1712,6 @@
       </div>
     </div>
 
-    <!-- 무부하 편의 기능: 날씨·시간 맞춤 선곡 & 슬립 타이머 -->
     <div class="grid grid-cols-2 gap-1.5">
       <button type="button" onclick="playMoodMatchedBgm()" class="py-1.5 px-2.5 rounded-xl border border-amber-200/90 bg-amber-50/75 hover:bg-amber-100 text-amber-800 text-[11px] font-bold flex items-center justify-center gap-1.5 transition active:scale-95" title="날씨와 시간대에 어울리는 사운드 자동 선곡">
         <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
@@ -1679,19 +1751,16 @@
         </button>
       </div>
 
-      <!-- 카카오톡·인앱 브라우저 경고 (감지 시에만 자동 노출) -->
       <div id="pwaInAppNotice" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 space-y-1">
         <p class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>인앱 브라우저에서 열려 있습니다</p>
         <p class="text-[11px] leading-relaxed">아래 <b>[앱 주소 복사]</b>를 누른 뒤, 아이폰은 <b>Safari</b>, 안드로이드는 <b>Chrome</b> 주소창에 붙여넣어 홈 화면에 추가해 주세요.</p>
       </div>
 
-      <!-- 원클릭 설치 지원 브라우저용 버튼 -->
       <button type="button" id="pwaDirectPromptBtn" onclick="triggerPwaInstallFlow(true)" class="hidden w-full py-2.5 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition active:scale-95">
         <i class="fa-solid fa-download"></i>
         <span>지금 바로 앱 설치하기</span>
       </button>
 
-      <!-- 기기별 안내 -->
       <div class="space-y-2.5 text-xs">
         <div id="pwaGuideIos" class="p-3 rounded-xl bg-stone-50 border border-stone-200/80 space-y-1">
           <p class="font-bold text-stone-800 flex items-center gap-1.5">
@@ -1722,6 +1791,16 @@
     </div>
   </div>
 
+  <!-- ==================== 웹 DB 로딩 중 중앙 상단 모달 ==================== -->
+  <div id="dbLoadingModalOverlay" class="hidden fixed inset-0 z-[80] bg-stone-950/30 backdrop-blur-[3px] flex items-start justify-center pt-16 sm:pt-20 px-4 transition-opacity duration-200">
+    <div id="dbLoadingModalCard" class="bg-white/95 border border-stone-200/90 rounded-2xl shadow-xl px-5 py-3 flex items-center gap-2.5 max-w-xs">
+      <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-spinner fa-spin text-xs"></i>
+      </span>
+      <span id="dbLoadingModalText" class="text-xs sm:text-sm font-bold text-stone-800 tracking-tight">로딩중입니다...</span>
+    </div>
+  </div>
+
   <!-- Toast Message -->
   <div id="toast" class="fixed bottom-5 right-4 bg-stone-900 text-white text-xs px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
     <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
@@ -1729,9 +1808,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 구글 시트 & 드라이브 웹 앱 URL 및 핵심 전역 상태 설정
-    // =========================================================================
     const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwsB07pPOqT5umV-alS7FG8iLOZlwBWCYha-xB5LbFuNWlJsHe025j0zP4OHcEJg48EvA/exec';
     const APP_BIRTHDAY_STR = '2026-11-15';
 
@@ -1783,6 +1859,221 @@
     let pendingDeleteId = null;
     let isCalendarCollapsed = true;
 
+    // ==================== Monthly Calendar Background State (IndexedDB) ====================
+    const CAL_BG_DB_NAME = 'LayerReplayCalBgDB';
+    const CAL_BG_STORE_NAME = 'month_backgrounds';
+    const CAL_BG_OPACITY_KEY = 'layer_replay_cal_bg_opacity_v1';
+    let calBgDb = null;
+    let calBgOpacityPct = 22;
+    const calBgUrlCache = {};
+
+    (function restoreCalBgOpacityPref() {
+      try {
+        const saved = localStorage.getItem(CAL_BG_OPACITY_KEY);
+        if (saved !== null && !isNaN(Number(saved))) {
+          calBgOpacityPct = Math.max(5, Math.min(50, Number(saved)));
+        }
+      } catch (e) {}
+      const slider = document.getElementById('calendarBgOpacitySlider');
+      const valEl = document.getElementById('calendarBgOpacityValue');
+      if (slider) slider.value = String(calBgOpacityPct);
+      if (valEl) valEl.innerText = `${calBgOpacityPct}%`;
+    })();
+
+    function getCurrentMonthBgKey() {
+      const y = currentDate.getFullYear();
+      const m = String(currentDate.getMonth() + 1).padStart(2, '0');
+      return `${y}-${m}`;
+    }
+
+    function openCalBgIdb() {
+      return new Promise(resolve => {
+        if (calBgDb) { resolve(calBgDb); return; }
+        if (!window.indexedDB) { resolve(null); return; }
+        try {
+          const req = window.indexedDB.open(CAL_BG_DB_NAME, 1);
+          req.onupgradeneeded = e => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(CAL_BG_STORE_NAME)) {
+              db.createObjectStore(CAL_BG_STORE_NAME, { keyPath: 'ym' });
+            }
+          };
+          req.onsuccess = e => {
+            calBgDb = e.target.result;
+            resolve(calBgDb);
+          };
+          req.onerror = () => resolve(null);
+        } catch (err) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function saveMonthBgBlobToIdb(ym, blob) {
+      const db = await openCalBgIdb();
+      if (!db) return false;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction(CAL_BG_STORE_NAME, 'readwrite');
+          tx.objectStore(CAL_BG_STORE_NAME).put({ ym, blob });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (e) {
+          resolve(false);
+        }
+      });
+    }
+
+    async function readMonthBgBlobFromIdb(ym) {
+      const db = await openCalBgIdb();
+      if (!db) return null;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction(CAL_BG_STORE_NAME, 'readonly');
+          const req = tx.objectStore(CAL_BG_STORE_NAME).get(ym);
+          req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function deleteMonthBgFromIdb(ym) {
+      const db = await openCalBgIdb();
+      if (!db) return;
+      try {
+        const tx = db.transaction(CAL_BG_STORE_NAME, 'readwrite');
+        tx.objectStore(CAL_BG_STORE_NAME).delete(ym);
+      } catch (e) {}
+    }
+
+    function compressCalendarBgImage(file, maxEdge = 960, quality = 0.76) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxEdge || h > maxEdge) {
+              if (w > h) {
+                h = Math.round((h * maxEdge) / w);
+                w = maxEdge;
+              } else {
+                w = Math.round((w * maxEdge) / h);
+                h = maxEdge;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            canvas.toBlob(blob => {
+              if (blob) resolve(blob);
+              else reject(new Error('이미지 압축 실패'));
+            }, 'image/jpeg', quality);
+          };
+          img.onerror = () => reject(new Error('이미지를 불러올 수 없습니다.'));
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error('파일을 읽을 수 없습니다.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function toggleCalendarBgPopover(forceState) {
+      const pop = document.getElementById('calendarBgPopover');
+      if (!pop) return;
+      const shouldOpen = forceState !== undefined ? forceState : pop.classList.contains('hidden');
+      pop.classList.toggle('hidden', !shouldOpen);
+      if (shouldOpen) {
+        const label = document.getElementById('calendarBgMonthLabel');
+        if (label) {
+          label.innerText = `${currentDate.getFullYear()}년 ${currentDate.getMonth() + 1}월 배경`;
+        }
+      }
+    }
+
+    async function handleCalendarBgFileChange(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file || !file.type.startsWith('image/')) return;
+
+      try {
+        const compressedBlob = await compressCalendarBgImage(file, 960, 0.76);
+        const ym = getCurrentMonthBgKey();
+        if (calBgUrlCache[ym]) {
+          URL.revokeObjectURL(calBgUrlCache[ym]);
+          delete calBgUrlCache[ym];
+        }
+        await saveMonthBgBlobToIdb(ym, compressedBlob);
+        calBgUrlCache[ym] = URL.createObjectURL(compressedBlob);
+        toggleCalendarBgPopover(false);
+        await applyCalendarBackgroundForCurrentMonth();
+        showToast(`${currentDate.getMonth() + 1}월 달력 배경이 설정되었습니다.`);
+      } catch (err) {
+        showToast(err.message || '배경 이미지 적용에 실패했습니다.', true);
+      }
+    }
+
+    function handleCalendarBgOpacityChange(val) {
+      calBgOpacityPct = Math.max(5, Math.min(50, Number(val) || 22));
+      try { localStorage.setItem(CAL_BG_OPACITY_KEY, String(calBgOpacityPct)); } catch (e) {}
+      const valEl = document.getElementById('calendarBgOpacityValue');
+      if (valEl) valEl.innerText = `${calBgOpacityPct}%`;
+      const bgLayer = document.getElementById('calendarCardBgLayer');
+      if (bgLayer && bgLayer.style.backgroundImage) {
+        bgLayer.style.opacity = String(calBgOpacityPct / 100);
+      }
+    }
+
+    async function clearCalendarBgForCurrentMonth() {
+      const ym = getCurrentMonthBgKey();
+      if (calBgUrlCache[ym]) {
+        URL.revokeObjectURL(calBgUrlCache[ym]);
+        delete calBgUrlCache[ym];
+      }
+      await deleteMonthBgFromIdb(ym);
+      toggleCalendarBgPopover(false);
+      await applyCalendarBackgroundForCurrentMonth();
+      showToast('달력 배경이 해제되었습니다.');
+    }
+
+    async function applyCalendarBackgroundForCurrentMonth() {
+      const wrapper = document.getElementById('calendarCardWrapper');
+      const bgLayer = document.getElementById('calendarCardBgLayer');
+      const veilLayer = document.getElementById('calendarCardVeilLayer');
+      const clearBtn = document.getElementById('calendarBgClearBtn');
+      if (!wrapper || !bgLayer || !veilLayer) return;
+
+      const ym = getCurrentMonthBgKey();
+      let objUrl = calBgUrlCache[ym] || '';
+      if (!objUrl) {
+        const blob = await readMonthBgBlobFromIdb(ym);
+        if (blob) {
+          objUrl = URL.createObjectURL(blob);
+          calBgUrlCache[ym] = objUrl;
+        }
+      }
+
+      if (objUrl) {
+        bgLayer.style.backgroundImage = `url("${objUrl}")`;
+        bgLayer.style.opacity = String(calBgOpacityPct / 100);
+        veilLayer.style.display = 'block';
+        wrapper.classList.add('has-cal-bg');
+        if (clearBtn) clearBtn.classList.remove('hidden');
+      } else {
+        bgLayer.style.backgroundImage = '';
+        bgLayer.style.opacity = '0';
+        veilLayer.style.display = 'none';
+        wrapper.classList.remove('has-cal-bg');
+        if (clearBtn) clearBtn.classList.add('hidden');
+      }
+      adjustFixedLayoutOffsets();
+    }
+
     let currentMaximPool = [];
     let currentMaximIndex = 0;
     let sheetQuotes = [];
@@ -1791,9 +2082,6 @@
     let maximSeqRefDateStr = selectedDateStr;
     let currentSeqMaximItems = [];
 
-    // =========================================================================
-    // 브랜딩 SVG · PWA 고해상도 PNG 아이콘 · 절대경로 매니페스트 · 설치 도우미
-    // =========================================================================
     const PWA_BANNER_DISMISS_KEY = 'layer_replay_pwa_banner_hide_v1';
     let deferredPwaInstallPrompt = null;
 
@@ -1844,7 +2132,6 @@
       </svg>`;
     }
 
-    // SVG를 지정 해상도의 PNG Data URL로 렌더링 (iOS 홈 화면 아이콘 & Android 매니페스트 호환)
     function renderSvgToPngDataUrl(svgDataUri, sizePx) {
       return new Promise(resolve => {
         try {
@@ -2001,7 +2288,6 @@
         const apple = document.getElementById('appleTouchIconLink');
         if (apple) apple.href = png180 || svgDataUri;
 
-        // 동적 매니페스트에서도 상대경로 오류가 나지 않도록 현재 호스팅 절대경로 계산
         const cleanUrl = window.location.href.split('#')[0].split('?')[0];
         const baseScope = cleanUrl.endsWith('/')
           ? cleanUrl
@@ -2031,7 +2317,6 @@
           mLink.href = `data:application/manifest+json;charset=utf-8,${encodeURIComponent(JSON.stringify(manifestObj))}`;
         }
 
-        // 같은 경로에 정적 sw.js 파일이 올려져 있을 때만 안전하게 등록 (blob: SecurityError 방지)
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
           fetch('./sw.js', { method: 'HEAD', cache: 'no-store' })
             .then(res => {
@@ -2045,9 +2330,6 @@
       } catch (e) {}
     }
 
-    // =========================================================================
-    // 비공개 세션 저장소 (기기 1회 로그인 후 자동 로그인 · 서버 세션 토큰 검증)
-    // =========================================================================
     function readAuthStorage(type, key) {
       try {
         const st = type === 'session' ? window.sessionStorage : window.localStorage;
@@ -2311,9 +2593,6 @@
       if (reasonMsg) showToast(reasonMsg, true);
     }
 
-    // =========================================================================
-    // 모바일 모달 터치·스크롤 잠금 현상 방지 헬퍼
-    // =========================================================================
     function stabilizeMobileViewportAfterModal() {
       try {
         if (document.activeElement && typeof document.activeElement.blur === 'function') {
@@ -2328,9 +2607,6 @@
       } catch (e) {}
     }
 
-    // =========================================================================
-    // 2020~2035년 음력 월별 대소월·윤달 테이블 및 대한민국 법령 기준 공휴일·대체공휴일 엔진
-    // =========================================================================
     const LUNAR_INFO_2020_2035 = {
       2020: { start: [2020, 0, 25], leap: 4,  months: [29,30,30,29,30,29,30,29,30,29,30,29], leapDays: 29 },
       2021: { start: [2021, 1, 12], leap: 0,  months: [30,29,30,29,30,30,29,30,29,30,29,30], leapDays: 0 },
@@ -2590,7 +2866,6 @@
       { text: '기록하지 않은 생각은 바람처럼 흩어지지만, 적어 둔 문장은 다시 나를 일으키는 힘이 된다.', author: '레오나르도 다 빈치' }
     ];
 
-    // --- Initialization & 1회 로그인 후 자동 로그인 복원 ---
     window.onload = function() {
       initBrandLogosAndPwa();
       initThemeMode();
@@ -2644,6 +2919,14 @@
       }
 
       document.addEventListener('click', function(ev) {
+        const bgPop = document.getElementById('calendarBgPopover');
+        if (bgPop && !bgPop.classList.contains('hidden')) {
+          const isInsidePop = bgPop.contains(ev.target);
+          const isBgBtn = ev.target && ev.target.closest && ev.target.closest('[onclick*="toggleCalendarBgPopover"]');
+          if (!isInsidePop && !isBgBtn) {
+            toggleCalendarBgPopover(false);
+          }
+        }
         const panel = document.getElementById('bgmPanel');
         const btn = document.getElementById('bgmFabBtn');
         if (!panel || panel.classList.contains('hidden')) return;
@@ -2695,6 +2978,7 @@
       currentDate = parseLocalDateStr(dateStr);
       selectedDateStr = dateStr.slice(0, 10);
       switchTab('view');
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
     function initThemeMode() {
@@ -3171,7 +3455,8 @@
       if (weekSticky && !document.getElementById('section-week')?.classList.contains('hidden')) {
         weekSticky.style.top = `${headerH}px`;
         if (weekContainer) {
-          weekContainer.style.paddingTop = `${weekSticky.offsetHeight + 8}px`;
+          const stickyH = weekSticky.offsetHeight;
+          weekContainer.style.paddingTop = `${stickyH + 6}px`;
           weekContainer.style.minHeight = 'calc(100dvh - 40px)';
         }
       }
@@ -3179,7 +3464,10 @@
       if (monthSticky && !document.getElementById('section-view')?.classList.contains('hidden')) {
         monthSticky.style.top = `${headerH}px`;
         if (monthDetail) {
-          monthDetail.style.paddingTop = `${monthSticky.offsetHeight + 8}px`;
+          const stickyH = monthSticky.offsetHeight;
+          const isMobile = window.innerWidth < 640;
+          const tightPadding = Math.max(0, stickyH - (isMobile ? 16 : 24));
+          monthDetail.style.paddingTop = `${tightPadding}px`;
           monthDetail.style.minHeight = 'calc(100dvh - 40px)';
         }
       }
@@ -3625,9 +3913,6 @@
       }
     }
 
-    // =========================================================================
-    // 좋아요(❤️) & 댓글(💬) — 슬림형 바
-    // =========================================================================
     function loadLocalInteractions() {
       try {
         const saved = localStorage.getItem('layer_replay_interactions_v1');
@@ -3857,8 +4142,16 @@
       } catch (e) {}
     }
 
+    function setDbLoadingIndicator(isLoading) {
+      const overlay = document.getElementById('dbLoadingModalOverlay');
+      if (!overlay) return;
+      const shouldShow = Boolean(isLoading) && isAdminLoggedIn();
+      overlay.classList.toggle('hidden', !shouldShow);
+    }
+
     function updateSyncStatusDot(state, tooltipMsg) {
       const dot = document.getElementById('syncStatusDot');
+      setDbLoadingIndicator(state === 'syncing');
       if (!dot) return;
       if (tooltipMsg) dot.title = tooltipMsg;
       if (state === 'syncing') {
@@ -3978,12 +4271,12 @@
     }
 
     const CATEGORY_META_MAP = {
-      Music:    { key: 'Music',    name: 'Music',    initial: 'M', themeCls: 'cat-theme-Music',    pill: 'cat-ui-pill cat-theme-Music',    bar: 'bg-violet-500' },
-      Reading:  { key: 'Reading',  name: 'Reading',  initial: 'R', themeCls: 'cat-theme-Reading',  pill: 'cat-ui-pill cat-theme-Reading',  bar: 'bg-amber-500' },
-      Food:     { key: 'Food',     name: 'Food',     initial: 'F', themeCls: 'cat-theme-Food',     pill: 'cat-ui-pill cat-theme-Food',     bar: 'bg-rose-500' },
-      Training: { key: 'Training', name: 'Training', initial: 'T', themeCls: 'cat-theme-Training', pill: 'cat-ui-pill cat-theme-Training', bar: 'bg-emerald-500' },
-      Ordinary: { key: 'Ordinary', name: 'Ordinary', initial: 'O', themeCls: 'cat-theme-Ordinary', pill: 'cat-ui-pill cat-theme-Ordinary', bar: 'bg-sky-500' },
-      etc:      { key: 'etc',      name: 'etc',      initial: 'E', themeCls: 'cat-theme-etc',      pill: 'cat-ui-pill cat-theme-etc',      bar: 'bg-slate-500' }
+      Music:    { key: 'Music',    name: 'Music',    initial: 'M', emoji: '🎵', themeCls: 'cat-theme-Music',    pill: 'cat-ui-pill cat-theme-Music',    bar: 'bg-violet-500' },
+      Reading:  { key: 'Reading',  name: 'Reading',  initial: 'R', emoji: '📖', themeCls: 'cat-theme-Reading',  pill: 'cat-ui-pill cat-theme-Reading',  bar: 'bg-amber-500' },
+      Food:     { key: 'Food',     name: 'Food',     initial: 'F', emoji: '🍽️', themeCls: 'cat-theme-Food',     pill: 'cat-ui-pill cat-theme-Food',     bar: 'bg-rose-500' },
+      Training: { key: 'Training', name: 'Training', initial: 'T', emoji: '💪', themeCls: 'cat-theme-Training', pill: 'cat-ui-pill cat-theme-Training', bar: 'bg-emerald-500' },
+      Ordinary: { key: 'Ordinary', name: 'Ordinary', initial: 'O', emoji: '📝', themeCls: 'cat-theme-Ordinary', pill: 'cat-ui-pill cat-theme-Ordinary', bar: 'bg-sky-500' },
+      etc:      { key: 'etc',      name: 'etc',      initial: 'E', emoji: '✨', themeCls: 'cat-theme-etc',      pill: 'cat-ui-pill cat-theme-etc',      bar: 'bg-slate-500' }
     };
 
     function getCategoryMeta(cat) {
@@ -3993,6 +4286,7 @@
         key: 'etc',
         name: c || 'etc',
         initial: (c || 'E').charAt(0).toUpperCase(),
+        emoji: '✨',
         themeCls: 'cat-theme-etc',
         pill: 'cat-ui-pill cat-theme-etc',
         bar: 'bg-slate-500'
@@ -4001,6 +4295,9 @@
 
     function renderCategoryBadgeHtml(cat, mode = 'responsive') {
       const meta = getCategoryMeta(cat);
+      if (mode === 'emoji') {
+        return `<span class="cat-ui-pill ${meta.themeCls} w-6 h-6 sm:w-[26px] sm:h-[26px] rounded-lg justify-center text-xs sm:text-[13px] shrink-0" title="${escapeHtml(meta.name)}" aria-label="${escapeHtml(meta.name)}">${meta.emoji || '✨'}</span>`;
+      }
       if (mode === 'full') {
         return `<span class="cat-ui-pill ${meta.themeCls} px-2 py-0.5 rounded-lg text-[11px] shrink-0" title="${escapeHtml(meta.name)}"><span class="cat-ui-key w-4 h-4 text-[10px]">${meta.initial}</span><span>${escapeHtml(meta.name)}</span></span>`;
       }
@@ -4008,7 +4305,7 @@
     }
 
     function getEntryBadgeAndBody(item) {
-      const categoryBadgeHtml = renderCategoryBadgeHtml(item.category, 'responsive');
+      const categoryBadgeHtml = renderCategoryBadgeHtml(item.category, 'emoji');
       if (item.isAnniversary) {
         const parsed = parseAnniversaryFromContent(item.content, item.date);
         return {
@@ -4019,8 +4316,11 @@
       }
       const em = getHeaderDisplayEmoji(item);
       let bodyText = String(item.content || '').replace(/\uFE0F/g, '').trim();
+      const isOrdinaryCommuteOrHoliday =
+        String(item.category || '').trim() === 'Ordinary' &&
+        (em === '🚗' || em === '👟' || em === '🎉');
       let quickBadgeHtml = '';
-      if (em) {
+      if (em && !isOrdinaryCommuteOrHoliday) {
         bodyText = bodyText.replace(/^(🏃|🚗|👟|👣|🚶‍♂?|🎉|도보\s*출근)\s*/, '').trim();
         quickBadgeHtml = `<span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-stone-100 border border-stone-200/80 shrink-0">${renderQuickTokenHtml(em, 'w-3.5 h-3.5')}</span>`;
       }
@@ -4143,9 +4443,6 @@
       });
     }
 
-    // =========================================================================
-    // MAXIM (오늘의 명언 추천 · 등록 · 검색 · 주간/월간 연속 보기)
-    // =========================================================================
     function formatMaximForInput(item) {
       if (!item) return '';
       return item.author ? `${item.text} — ${item.author}` : item.text;
@@ -4682,9 +4979,6 @@
       }
     }
 
-    // =========================================================================
-    // 추억 타임머신 (On This Day) 렌더링
-    // =========================================================================
     function renderOnThisDay(dateStr) {
       const card = document.getElementById('onThisDayCard');
       const list = document.getElementById('onThisDayList');
@@ -4745,7 +5039,6 @@
       renderDayEntries();
     }
 
-    // --- Navigation & Layout ---
     function switchTab(mode) {
       if (mode === 'write' && !isAdminLoggedIn()) {
         openAdminLoginModal();
@@ -4772,6 +5065,7 @@
       if (mode === 'week') {
         renderWeekView(true);
       } else if (mode === 'view') {
+        window.scrollTo({ top: 0, behavior: 'auto' });
         renderCalendar();
         renderMaximForDate(selectedDateStr);
         renderDayEntries();
@@ -4779,6 +5073,7 @@
         performSearch();
       }
       adjustFixedLayoutOffsets();
+      requestAnimationFrame(() => adjustFixedLayoutOffsets());
     }
 
     function scrollWeekToToday() {
@@ -4872,7 +5167,6 @@
       };
     }
 
-    // --- JSONP & Fetch 이중 통신 헬퍼 ---
     function sendJsonpRequest(paramsObj, timeoutMs = 15000) {
       return new Promise((resolve, reject) => {
         const callbackName = 'lrCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
@@ -4977,7 +5271,6 @@
       }
     }
 
-    // --- Google Sheets 2단계 하이브리드 동기화 ---
     function normalizeSheetRows(rawResponse) {
       const list = Array.isArray(rawResponse)
         ? rawResponse
@@ -5035,7 +5328,6 @@
 
     function mergeRecentEntriesIntoCache(recentList) {
       if (!Array.isArray(recentList) || recentList.length === 0) return;
-      // 가족 앱과 동일하게 최근 15일 기록을 우선 반영하고, 과거 전체 아카이브는 백그라운드에서 병합
       const cutoffDate = new Date(Date.now() - 15 * 24 * 60 * 60 * 1000);
       const cutoffYmd = formatDate(cutoffDate);
       const todayMd = formatDate(new Date()).slice(5, 10);
@@ -5098,6 +5390,59 @@
       } catch (e) {}
     }
 
+    async function syncSecondarySheetData(prevInterSig, prevQuotesSig) {
+      if (!isAdminLoggedIn()) return false;
+      let changed = false;
+
+      const [interSettled, quotesSettled] = await Promise.allSettled([
+        sendActionToSheet(attachAuthParams({ action: 'getInteractions' }), 8000),
+        sendActionToSheet(attachAuthParams({ action: 'getQuotes' }), 8000)
+      ]);
+
+      if (interSettled.status === 'fulfilled') {
+        const interRaw = interSettled.value;
+        if (isServerAuthDenied(interRaw)) {
+          forceLockAndPromptLogin(interRaw.message);
+          return false;
+        }
+        if (interRaw && !isServerAuthDenied(interRaw)) {
+          applyServerAuthPayload(interRaw);
+          const interList = Array.isArray(interRaw) ? interRaw : (interRaw && Array.isArray(interRaw.data) ? interRaw.data : null);
+          if (Array.isArray(interList) && computeInteractionsSignature(interList) !== prevInterSig) {
+            interactions = interList;
+            saveLocalInteractions();
+            changed = true;
+          }
+        }
+      }
+
+      if (quotesSettled.status === 'fulfilled') {
+        const quotesRaw = quotesSettled.value;
+        if (isServerAuthDenied(quotesRaw)) {
+          forceLockAndPromptLogin(quotesRaw.message);
+          return false;
+        }
+        if (quotesRaw && !isServerAuthDenied(quotesRaw)) {
+          applyServerAuthPayload(quotesRaw);
+          const qList = Array.isArray(quotesRaw) ? quotesRaw : (quotesRaw && Array.isArray(quotesRaw.data) ? quotesRaw.data : null);
+          if (Array.isArray(qList)) {
+            const normalizedQuotes = qList.map(q => ({
+              id: String(q.id || ''),
+              text: String(q.text || '').trim(),
+              author: String(q.author || '').trim()
+            })).filter(q => q.text);
+            if (computeQuotesSignature(normalizedQuotes) !== prevQuotesSig) {
+              sheetQuotes = normalizedQuotes;
+              saveLocalSheetQuotes();
+              changed = true;
+            }
+          }
+        }
+      }
+
+      return changed;
+    }
+
     async function syncFromSheet(manual = false) {
       if (!isAdminLoggedIn()) {
         applyAuthUi();
@@ -5111,23 +5456,20 @@
         fullArchiveSyncTimer = null;
       }
 
-      const useFastRecent = !manual && entries.length > 0;
-      updateSyncStatusDot('syncing', useFastRecent ? '최근 15일 기록 우선 동기화 중...' : '전체 구글 시트 DB 불러오는 중...');
+      const useFastRecent = !manual;
+      updateSyncStatusDot('syncing', useFastRecent ? '최근 기록 우선 동기화 중...' : '전체 구글 시트 DB 불러오는 중...');
 
       try {
-        const sessionOk = await verifyExistingSessionWithServer(manual);
-        if (!sessionOk && !isAdminLoggedIn()) return;
-
         const prevEntriesSig = computeEntriesSignature(entries);
         const prevInterSig = computeInteractionsSignature(interactions);
         const prevQuotesSig = computeQuotesSignature(sheetQuotes);
         let hasAnyDataChanged = false;
 
         const todayMd = formatDate(new Date()).slice(5, 10);
-        const fastDays = useFastRecent ? 15 : 95;
+        const fastDays = entries.length > 0 ? 15 : 30;
         let raw = await fetchSheetActionPayload(
           useFastRecent ? { action: 'getRecent', md: todayMd, days: fastDays } : { action: 'get' },
-          15000
+          10000
         );
         if (isServerAuthDenied(raw)) {
           forceLockAndPromptLogin(raw.message);
@@ -5138,8 +5480,8 @@
         let isPartial = Boolean(raw && !Array.isArray(raw) && raw.partial);
         let parsed = normalizeSheetRows(raw);
 
-        if (useFastRecent && parsed.length === 0) {
-          raw = await fetchSheetActionPayload({ action: 'get' }, 20000);
+        if (useFastRecent && parsed.length === 0 && entries.length === 0) {
+          raw = await fetchSheetActionPayload({ action: 'get' }, 15000);
           if (isServerAuthDenied(raw)) {
             forceLockAndPromptLogin(raw.message);
             return;
@@ -5160,62 +5502,43 @@
           }
         }
 
-        try {
-          const interRaw = await sendActionToSheet(attachAuthParams({ action: 'getInteractions' }), 10000);
-          if (!isServerAuthDenied(interRaw)) {
-            applyServerAuthPayload(interRaw);
-            const interList = Array.isArray(interRaw) ? interRaw : (interRaw && Array.isArray(interRaw.data) ? interRaw.data : null);
-            if (Array.isArray(interList) && computeInteractionsSignature(interList) !== prevInterSig) {
-              interactions = interList;
-              saveLocalInteractions();
-              hasAnyDataChanged = true;
-            }
-          }
-        } catch (interErr) {}
-
-        try {
-          const quotesRaw = await sendActionToSheet(attachAuthParams({ action: 'getQuotes' }), 10000);
-          if (!isServerAuthDenied(quotesRaw)) {
-            applyServerAuthPayload(quotesRaw);
-            const qList = Array.isArray(quotesRaw) ? quotesRaw : (quotesRaw && Array.isArray(quotesRaw.data) ? quotesRaw.data : null);
-            if (Array.isArray(qList)) {
-              const normalizedQuotes = qList.map(q => ({
-                id: String(q.id || ''),
-                text: String(q.text || '').trim(),
-                author: String(q.author || '').trim()
-              })).filter(q => q.text);
-              if (computeQuotesSignature(normalizedQuotes) !== prevQuotesSig) {
-                sheetQuotes = normalizedQuotes;
-                saveLocalSheetQuotes();
-                hasAnyDataChanged = true;
-              }
-            }
-          }
-        } catch (qErr) {}
+        // 1차 일기 데이터 반영 후 로딩 모달은 즉시 닫아 화면 조작 지연을 줄입니다.
+        setDbLoadingIndicator(false);
 
         if (hasAnyDataChanged) {
           rerenderActiveViewsAfterSync(manual);
         }
 
-        if (isPartial) {
-          updateSyncStatusDot('ok', '최근 15일 동기화됨 · 전체 기록 백그라운드 병합 중');
-          fullArchiveSyncTimer = setTimeout(() => {
-            syncFullArchiveInBackground();
-          }, 1200);
-        } else {
+        if (manual) {
+          const secChanged = await syncSecondarySheetData(prevInterSig, prevQuotesSig);
+          if (secChanged) {
+            rerenderActiveViewsAfterSync(manual);
+          }
           updateSyncStatusDot('ok', `구글 시트 연결됨 (${entries.length}건) · 클릭하여 새로고침`);
-        }
+          showToast(`전체 동기화 완료 (${entries.length}건)`);
+        } else {
+          updateSyncStatusDot('ok', isPartial ? '최근 기록 동기화됨 · 전체 기록 백그라운드 병합 중' : `구글 시트 연결됨 (${entries.length}건)`);
+          setTimeout(() => {
+            syncSecondarySheetData(prevInterSig, prevQuotesSig).then(secChanged => {
+              if (secChanged) rerenderActiveViewsAfterSync(false);
+            }).catch(() => {});
+          }, 400);
 
-        if (manual) showToast(`전체 동기화 완료 (${entries.length}건)`);
+          if (isPartial) {
+            fullArchiveSyncTimer = setTimeout(() => {
+              syncFullArchiveInBackground();
+            }, 3500);
+          }
+        }
       } catch (err) {
         updateSyncStatusDot('error', `동기화 실패: ${err.message}`);
         if (manual) showToast(`동기화 실패: ${err.message}`, true);
       } finally {
         icons.forEach(ic => ic.classList.remove('fa-spin'));
+        setDbLoadingIndicator(false);
       }
     }
 
-    // --- 링크 및 해시태그 변환 ---
     function linkifyEscapedText(text, highlightKeyword = '') {
       if (text === null || text === undefined) return '';
       const raw = String(text);
@@ -5288,7 +5611,6 @@
       switchTab('search');
     }
 
-    // --- Week View ---
     function changeWeek(deltaWeeks) {
       const base = parseLocalDateStr(selectedDateStr);
       base.setDate(base.getDate() + deltaWeeks * 7);
@@ -5467,7 +5789,6 @@
       }
     }
 
-    // --- Month View ---
     function toggleCalendarCollapse() {
       isCalendarCollapsed = !isCalendarCollapsed;
       const btn = document.getElementById('calendarCollapseBtn');
@@ -5542,9 +5863,13 @@
           ? 'bg-stone-50/90 ring-2 ring-inset ring-stone-800'
           : (isWeekendOrHoliday ? 'bg-rose-50/30 holiday-cell-bg hover:bg-stone-50' : 'bg-white hover:bg-stone-50');
 
-        const numBadge = isToday
-          ? `<span class="px-1.5 h-4 sm:h-5 rounded bg-stone-900 text-white font-extrabold text-xs sm:text-sm inline-flex items-center justify-center shrink-0">${d}</span>`
-          : `<span class="text-xs sm:text-sm font-extrabold ${numColor} shrink-0">${d}</span>`;
+        const numBadge = isAdminLoggedIn()
+          ? (isToday
+              ? `<button type="button" onclick="event.stopPropagation(); openWriteForDate('${dateStr}')" title="${d}일 기록 쓰기" class="px-1.5 h-4 sm:h-5 rounded bg-stone-900 text-white font-extrabold text-xs sm:text-sm inline-flex items-center justify-center shrink-0 hover:ring-2 hover:ring-stone-400 transition cursor-pointer">${d}</button>`
+              : `<button type="button" onclick="event.stopPropagation(); openWriteForDate('${dateStr}')" title="${d}일 기록 쓰기" class="px-1 -mx-0.5 h-4 sm:h-5 rounded text-xs sm:text-sm font-extrabold ${numColor} inline-flex items-center justify-center shrink-0 hover:bg-stone-100 transition cursor-pointer">${d}</button>`)
+          : (isToday
+              ? `<span class="px-1.5 h-4 sm:h-5 rounded bg-stone-900 text-white font-extrabold text-xs sm:text-sm inline-flex items-center justify-center shrink-0">${d}</span>`
+              : `<span class="text-xs sm:text-sm font-extrabold ${numColor} shrink-0">${d}</span>`);
 
         const joinedEmojis = formatQuickEmojisJoined(quickEmojis, true);
         let topRightHtml = '';
@@ -5624,6 +5949,7 @@
         });
       }
 
+      applyCalendarBackgroundForCurrentMonth();
       adjustFixedLayoutOffsets();
     }
 
@@ -5698,7 +6024,6 @@
       }).join('');
     }
 
-    // --- 기념일 입력 UI 토글 및 음력 변환 미리보기 ---
     function toggleAnniversaryTypeBox() {
       const checked = document.getElementById('writeIsAnniversary')?.checked;
       const box = document.getElementById('anniversaryTypeBox');
@@ -5849,7 +6174,6 @@
       handleWriteContentInput();
     }
 
-    // 현재 시각 타임스탬프([HH:MM] )를 커서 위치에 삽입
     function insertCurrentTimestampAtCursor() {
       const textarea = document.getElementById('writeContent');
       if (!textarea) return;
@@ -5869,7 +6193,6 @@
       handleWriteContentInput();
     }
 
-    // 자정(00:00)~새벽 2:59 사이 새 글 작성 시 어제 날짜 제안 바 갱신
     function refreshLateNightDateHint(isEditMode = false) {
       const bar = document.getElementById('lateNightDateHintBar');
       const btn = document.getElementById('lateNightYesterdayBtn');
@@ -5909,9 +6232,6 @@
       showToast('어제 날짜로 변경되었습니다.');
     }
 
-    // =========================================================================
-    // 글쓰기 자동 임시저장 (Auto-draft)
-    // =========================================================================
     const WRITE_DRAFT_KEY = 'layer_replay_write_draft_v1';
 
     function handleWriteContentInput() {
@@ -5982,9 +6302,6 @@
       }
     }
 
-    // =========================================================================
-    // 카테고리별 질문형 글쓰기 템플릿 (Prompt)
-    // =========================================================================
     const CATEGORY_WRITING_PROMPTS = {
       Music: [
         { label: '🎧 오늘의 선곡', template: '🎵 곡명 - 아티스트: \n🕰️ 들은 순간: \n💬 느낌: ' },
@@ -6293,7 +6610,6 @@
       }
     }
 
-    // --- File Selection, Compression & Fast POST / Chunked Upload to Google Drive ---
     function clearSelectedFile() {
       pendingUploadFile = null;
       const input = document.getElementById('writeFileInput');
@@ -6617,9 +6933,6 @@
       }
     }
 
-    // =========================================================================
-    // 삭제 실수 방지 커스텀 확인 모달
-    // =========================================================================
     function requestDeleteEntry(id) {
       if (!isAdminLoggedIn()) { openAdminLoginModal(); return; }
       const target = entries.find(e => String(e.id) === String(id));
@@ -6696,9 +7009,6 @@
       }
     }
 
-    // =========================================================================
-    // 월간 루틴 · 카테고리 통계 리포트 (고도화 대시보드)
-    // =========================================================================
     function normalizeForCompare(str) {
       return String(str || '')
         .toLowerCase()
@@ -6774,6 +7084,21 @@
     function changeStatsMonth(delta) {
       statsViewDate.setMonth(statsViewDate.getMonth() + delta);
       renderMonthlyStats();
+    }
+
+    function scrollYearHeatmapToMonth(year, monthIndex, smooth = true) {
+      const scrollBox = document.getElementById('yearHeatmapScrollBox');
+      if (!scrollBox) return;
+      const dayOffset = Math.round((Date.UTC(year, monthIndex, 1) - Date.UTC(year, 0, 1)) / 86400000);
+      const firstDow = new Date(year, 0, 1).getDay();
+      const weekCol = Math.floor((firstDow + dayOffset) / 7);
+      const colStepPx = 14;
+      const targetLeft = Math.max(0, weekCol * colStepPx - 8);
+      if (typeof scrollBox.scrollTo === 'function') {
+        scrollBox.scrollTo({ left: targetLeft, behavior: smooth ? 'smooth' : 'auto' });
+      } else {
+        scrollBox.scrollLeft = targetLeft;
+      }
     }
 
     function jumpToSearchFromStats(yearMonthStr, category) {
@@ -6995,7 +7320,6 @@
 
         ${(() => {
           const yearStart = new Date(year, 0, 1);
-          const yearEnd = new Date(year, 11, 31);
           const totalYearDays = Math.round((Date.UTC(year, 11, 31) - Date.UTC(year, 0, 1)) / 86400000) + 1;
           const firstDow = yearStart.getDay();
 
@@ -7069,9 +7393,14 @@
                 <span class="text-xs font-bold text-stone-800 flex items-center gap-1.5">
                   <i class="fa-solid fa-border-all text-emerald-600 text-[11px]"></i> ${year}년 연간 잔디밭
                 </span>
-                <span class="text-[10px] font-semibold text-stone-500 tabular-nums">기록일 ${activeYearDays}일 · 운동일 ${trainYearDays}일 (클릭 시 이동)</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="scrollYearHeatmapToMonth(${year}, ${month}, true)" class="px-2 py-0.5 rounded-lg bg-white border border-stone-200/90 hover:border-emerald-500 text-[10px] font-bold text-emerald-700 transition cursor-pointer active:scale-95">
+                    ${month + 1}월로 이동
+                  </button>
+                  <span class="text-[10px] font-semibold text-stone-500 tabular-nums">기록일 ${activeYearDays}일 · 운동일 ${trainYearDays}일</span>
+                </div>
               </div>
-              <div class="overflow-x-auto custom-scrollbar pb-1">
+              <div id="yearHeatmapScrollBox" class="overflow-x-auto custom-scrollbar pb-1">
                 <div class="grid grid-flow-col grid-rows-7 gap-1 w-max">${cells.join('')}</div>
               </div>
               <div class="flex items-center justify-end gap-2 text-[10px] text-stone-400">
@@ -7157,11 +7486,12 @@
           </div>
         </div>
       `;
+
+      requestAnimationFrame(() => {
+        scrollYearHeatmapToMonth(year, month, false);
+      });
     }
 
-    // =========================================================================
-    // 검색 & 해시태그 타임라인 그래프
-    // =========================================================================
     function clearSearchMonthFilter(shouldReSearch = true) {
       searchMonthFilter = '';
       updateSearchMonthChip();
@@ -7343,12 +7673,6 @@
       }).join('');
     }
 
-    // =========================================================================
-    // 내장 Web Audio BGM 엔진 (내추럴 사운드 + 내 기기 음원)
-    // =========================================================================
-    // 내장 Web Audio BGM 엔진 (무부하 실시간 합성 6종 + 맞춤 선곡 + 슬립 타이머)
-    // - 외부 오디오 다운로드 0KB, 재생 클릭 시점에만 오디오 노드 지연 생성
-    // =========================================================================
     const BGM_TRACKS = [
       { id: 'natural',  type: 'builtin', icon: '🍃', title: '숲속 바람과 풍경', desc: '잔잔한 나뭇잎 바람과 맑은 풍경 소리' },
       { id: 'lofi',     type: 'builtin', icon: '📼', title: '카세트 로파이',    desc: '따뜻한 테이프 질감과 차분한 건반 화음' },
@@ -7374,7 +7698,6 @@
     let bgmCurrentTrackId = 'natural';
     let bgmVolume = 45;
 
-    // 슬립 타이머 상태 (0 = 꺼짐, 15 / 30 / 60분)
     let bgmSleepMinutes = 0;
     let bgmSleepEndAt = 0;
     let bgmSleepTickTimer = null;
@@ -7591,7 +7914,6 @@
       osc.stop(now + duration + 0.06);
     }
 
-    // 처마 끝 빗방울 공명음
     function playRainDroplet() {
       if (!bgmAudioCtx || !bgmMasterGain || !bgmIsPlaying) return;
       const now = bgmAudioCtx.currentTime;
@@ -7613,7 +7935,6 @@
       osc.stop(now + 0.16);
     }
 
-    // 장작 모닥불 타닥거리는 불꽃 스파크음
     function playCampfireCrackle() {
       if (!bgmAudioCtx || !bgmMasterGain || !bgmIsPlaying) return;
       const now = bgmAudioCtx.currentTime;
@@ -7710,7 +8031,6 @@
       if (!initBgmAudioContext()) return;
 
       if (trackId === 'natural') {
-        // 🍃 숲속 바람과 풍경
         startAmbientLayer('pink', 'bandpass', 620, 0.16, 0.12, 260);
         startAmbientLayer('brown', 'lowpass', 260, 0.18, 0.08, 60);
         startAmbientLayer('pink', 'lowpass', 1450, 0.09);
@@ -7723,15 +8043,14 @@
           }
         }, 2200));
       } else if (trackId === 'lofi') {
-        // 📼 카세트 로파이 (테이프 히스 + 재즈풍 일렉트릭 건반 화음)
         startAmbientLayer('pink', 'bandpass', 1650, 0.045, 0.15, 180);
         startAmbientLayer('brown', 'lowpass', 180, 0.09);
 
         const chords = [
-          [174.61, 261.63, 329.63, 440.00], // Fmaj7
-          [164.81, 246.94, 293.66, 392.00], // Em7
-          [146.83, 220.00, 261.63, 349.23], // Dm7
-          [130.81, 196.00, 246.94, 329.63]  // Cmaj7
+          [174.61, 261.63, 329.63, 440.00],
+          [164.81, 246.94, 293.66, 392.00],
+          [146.83, 220.00, 261.63, 349.23],
+          [130.81, 196.00, 246.94, 329.63]
         ];
         const melodyPool = [523.25, 587.33, 659.25, 783.99, 880.00];
         let chordStep = 0;
@@ -7759,7 +8078,6 @@
         playLofiBar();
         bgmTimers.push(setInterval(playLofiBar, 3600));
       } else if (trackId === 'rain') {
-        // 🌧️ 창가 빗소리와 처마 물방울
         startAmbientLayer('pink', 'lowpass', 1350, 0.24, 0.07, 220);
         startAmbientLayer('pink', 'bandpass', 2400, 0.085, 0.11, 320);
         startAmbientLayer('brown', 'lowpass', 210, 0.16);
@@ -7772,7 +8090,6 @@
           }
         }, 680));
       } else if (trackId === 'campfire') {
-        // 🔥 밤의 장작 모닥불
         startAmbientLayer('brown', 'lowpass', 185, 0.26, 0.14, 45);
         startAmbientLayer('pink', 'bandpass', 540, 0.055, 0.22, 120);
 
@@ -7786,7 +8103,6 @@
           }
         }, 310));
       } else if (trackId === 'musicbox') {
-        // 🌙 심야 오르골 자장가
         startAmbientLayer('brown', 'lowpass', 170, 0.075);
 
         const boxPattern = [523.25, 659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 587.33];
@@ -7806,14 +8122,12 @@
         playBoxTick();
         bgmTimers.push(setInterval(playBoxTick, 1250));
       } else if (trackId === 'ocean') {
-        // 🌊 밤바다 파도 (느린 호흡 주기의 밀물·썰물)
         startAmbientLayer('brown', 'lowpass', 320, 0.22, 0.10, 180, 0.10, 0.09);
         startAmbientLayer('pink', 'lowpass', 920, 0.11, 0.10, 560, 0.10, 0.065);
         startAmbientLayer('brown', 'lowpass', 140, 0.12);
       }
     }
 
-    // 날씨·시간대에 맞춰 가장 어울리는 내장 사운드 선곡
     function playMoodMatchedBgm() {
       let weather = '';
       const writeSec = document.getElementById('section-write');
@@ -7852,7 +8166,6 @@
       showToast(`${reason}를 재생합니다.`);
     }
 
-    // 슬립 타이머 순환 설정 (꺼짐 -> 15분 -> 30분 -> 60분 -> 꺼짐)
     function cycleBgmSleepTimer() {
       const steps = [0, 15, 30, 60];
       const curIdx = steps.indexOf(bgmSleepMinutes);
