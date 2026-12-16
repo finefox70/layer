@@ -968,8 +968,8 @@
         </div>
       </div>
 
-      <div id="monthDetailContainer" class="space-y-2.5 pb-12">
-        <div id="onThisDayCard" class="hidden bg-amber-50/75 rounded-2xl border border-amber-200/90 shadow-xs p-3 sm:p-3.5 space-y-1.5">
+      <div id="monthDetailContainer" class="pb-12">
+        <div id="onThisDayCard" class="hidden mb-2.5 bg-amber-50/75 rounded-2xl border border-amber-200/90 shadow-xs p-3 sm:p-3.5 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
               <span class="w-5 h-5 rounded-lg bg-amber-500 text-white flex items-center justify-center text-[10px]">
@@ -3443,8 +3443,10 @@
     function adjustFixedLayoutOffsets() {
       const header = document.getElementById('mainHeader');
       const main = document.getElementById('mainContent');
+      const weekSection = document.getElementById('section-week');
       const weekSticky = document.getElementById('weekStickyHeader');
       const weekContainer = document.getElementById('weekDaysContainer');
+      const monthSection = document.getElementById('section-view');
       const monthSticky = document.getElementById('monthStickyHeader');
       const monthDetail = document.getElementById('monthDetailContainer');
 
@@ -3452,22 +3454,24 @@
       const headerH = header.offsetHeight;
       main.style.paddingTop = `${headerH}px`;
 
-      if (weekSticky && !document.getElementById('section-week')?.classList.contains('hidden')) {
+      if (weekSticky && weekSection && !weekSection.classList.contains('hidden')) {
         weekSticky.style.top = `${headerH}px`;
         if (weekContainer) {
-          const stickyH = weekSticky.offsetHeight;
-          weekContainer.style.paddingTop = `${stickyH + 6}px`;
+          const weekDocTop = weekContainer.getBoundingClientRect().top + window.scrollY;
+          const weekStickyBottom = headerH + weekSticky.offsetHeight;
+          const neededWeekPad = Math.max(0, Math.round(weekStickyBottom + 10 - weekDocTop));
+          weekContainer.style.paddingTop = `${neededWeekPad}px`;
           weekContainer.style.minHeight = 'calc(100dvh - 40px)';
         }
       }
 
-      if (monthSticky && !document.getElementById('section-view')?.classList.contains('hidden')) {
+      if (monthSticky && monthSection && !monthSection.classList.contains('hidden')) {
         monthSticky.style.top = `${headerH}px`;
         if (monthDetail) {
-          const stickyH = monthSticky.offsetHeight;
-          const isMobile = window.innerWidth < 640;
-          const tightPadding = Math.max(0, stickyH - (isMobile ? 16 : 24));
-          monthDetail.style.paddingTop = `${tightPadding}px`;
+          const detailDocTop = monthDetail.getBoundingClientRect().top + window.scrollY;
+          const monthStickyBottom = headerH + monthSticky.offsetHeight;
+          const neededMonthPad = Math.max(0, Math.round(monthStickyBottom + 10 - detailDocTop));
+          monthDetail.style.paddingTop = `${neededMonthPad}px`;
           monthDetail.style.minHeight = 'calc(100dvh - 40px)';
         }
       }
@@ -5065,11 +5069,16 @@
       if (mode === 'week') {
         renderWeekView(true);
       } else if (mode === 'view') {
-        window.scrollTo({ top: 0, behavior: 'auto' });
+        window.scrollTo(0, 0);
         renderCalendar();
         renderMaximForDate(selectedDateStr);
         renderDayEntries();
+        requestAnimationFrame(() => {
+          adjustFixedLayoutOffsets();
+          window.scrollTo(0, 0);
+        });
       } else if (mode === 'search') {
+        window.scrollTo(0, 0);
         performSearch();
       }
       adjustFixedLayoutOffsets();
