@@ -904,33 +904,7 @@
               </div>
             </div>
 
-            <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-0.5">
-              <button type="button" data-cat="All" onclick="setBrowseCategoryFilter('All')" title="전체" class="browse-cat-btn cat-ui-btn cat-theme-All is-selected px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs whitespace-nowrap shrink-0">전체</button>
-              <button type="button" data-cat="Music" onclick="setBrowseCategoryFilter('Music')" title="Music" class="browse-cat-btn cat-ui-btn cat-theme-Music px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">M</span>
-                <span class="hidden sm:inline">Music</span>
-              </button>
-              <button type="button" data-cat="Reading" onclick="setBrowseCategoryFilter('Reading')" title="Reading" class="browse-cat-btn cat-ui-btn cat-theme-Reading px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">R</span>
-                <span class="hidden sm:inline">Reading</span>
-              </button>
-              <button type="button" data-cat="Food" onclick="setBrowseCategoryFilter('Food')" title="Food" class="browse-cat-btn cat-ui-btn cat-theme-Food px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">F</span>
-                <span class="hidden sm:inline">Food</span>
-              </button>
-              <button type="button" data-cat="Training" onclick="setBrowseCategoryFilter('Training')" title="Training" class="browse-cat-btn cat-ui-btn cat-theme-Training px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">T</span>
-                <span class="hidden sm:inline">Training</span>
-              </button>
-              <button type="button" data-cat="Ordinary" onclick="setBrowseCategoryFilter('Ordinary')" title="Ordinary" class="browse-cat-btn cat-ui-btn cat-theme-Ordinary px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">O</span>
-                <span class="hidden sm:inline">Ordinary</span>
-              </button>
-              <button type="button" data-cat="etc" onclick="setBrowseCategoryFilter('etc')" title="etc" class="browse-cat-btn cat-ui-btn cat-theme-etc px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">E</span>
-                <span class="hidden sm:inline">etc</span>
-              </button>
-            </div>
+            <div data-cat-bar class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-0.5"></div>
           </div>
 
           <div id="calendarCardWrapper" class="bg-white rounded-2xl border border-stone-200/80 shadow-xs overflow-hidden">
@@ -1031,33 +1005,7 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-0.5">
-            <button type="button" data-cat="All" onclick="setBrowseCategoryFilter('All')" title="전체" class="browse-cat-btn cat-ui-btn cat-theme-All is-selected px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs whitespace-nowrap shrink-0">전체</button>
-            <button type="button" data-cat="Music" onclick="setBrowseCategoryFilter('Music')" title="Music" class="browse-cat-btn cat-ui-btn cat-theme-Music px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-              <span class="cat-ui-key w-4 h-4 text-[10px]">M</span>
-              <span class="hidden sm:inline">Music</span>
-            </button>
-            <button type="button" data-cat="Reading" onclick="setBrowseCategoryFilter('Reading')" title="Reading" class="browse-cat-btn cat-ui-btn cat-theme-Reading px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-              <span class="cat-ui-key w-4 h-4 text-[10px]">R</span>
-              <span class="hidden sm:inline">Reading</span>
-            </button>
-            <button type="button" data-cat="Food" onclick="setBrowseCategoryFilter('Food')" title="Food" class="browse-cat-btn cat-ui-btn cat-theme-Food px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-              <span class="cat-ui-key w-4 h-4 text-[10px]">F</span>
-              <span class="hidden sm:inline">Food</span>
-            </button>
-            <button type="button" data-cat="Training" onclick="setBrowseCategoryFilter('Training')" title="Training" class="browse-cat-btn cat-ui-btn cat-theme-Training px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-              <span class="cat-ui-key w-4 h-4 text-[10px]">T</span>
-              <span class="hidden sm:inline">Training</span>
-            </button>
-            <button type="button" data-cat="Ordinary" onclick="setBrowseCategoryFilter('Ordinary')" title="Ordinary" class="browse-cat-btn cat-ui-btn cat-theme-Ordinary px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-              <span class="cat-ui-key w-4 h-4 text-[10px]">O</span>
-              <span class="hidden sm:inline">Ordinary</span>
-            </button>
-            <button type="button" data-cat="etc" onclick="setBrowseCategoryFilter('etc')" title="etc" class="browse-cat-btn cat-ui-btn cat-theme-etc px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-              <span class="cat-ui-key w-4 h-4 text-[10px]">E</span>
-              <span class="hidden sm:inline">etc</span>
-            </button>
-          </div>
+          <div data-cat-bar class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-0.5"></div>
         </div>
       </div>
 
@@ -1831,6 +1779,43 @@
     let originalEditQuickEmoji = '';
     let fullArchiveSyncTimer = null;
 
+    function ymLabel(y, m) {
+      return (Number(y) === new Date().getFullYear() ? '' : `${y}년 `) + `${m}월`;
+    }
+
+    function mdLabel(d) {
+      const y = d.getFullYear();
+      return (y === new Date().getFullYear() ? '' : `${y}.`) + `${d.getMonth() + 1}.${d.getDate()}`;
+    }
+
+    const CATEGORY_BAR_HTML = `
+              <button type="button" data-cat="All" onclick="setBrowseCategoryFilter('All')" title="전체" class="browse-cat-btn cat-ui-btn cat-theme-All is-selected px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs whitespace-nowrap shrink-0">전체</button>
+              <button type="button" data-cat="Music" onclick="setBrowseCategoryFilter('Music')" title="Music" class="browse-cat-btn cat-ui-btn cat-theme-Music px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+                <span class="cat-ui-key w-4 h-4 text-[10px]">M</span>
+                <span class="hidden sm:inline">Music</span>
+              </button>
+              <button type="button" data-cat="Reading" onclick="setBrowseCategoryFilter('Reading')" title="Reading" class="browse-cat-btn cat-ui-btn cat-theme-Reading px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+                <span class="cat-ui-key w-4 h-4 text-[10px]">R</span>
+                <span class="hidden sm:inline">Reading</span>
+              </button>
+              <button type="button" data-cat="Food" onclick="setBrowseCategoryFilter('Food')" title="Food" class="browse-cat-btn cat-ui-btn cat-theme-Food px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+                <span class="cat-ui-key w-4 h-4 text-[10px]">F</span>
+                <span class="hidden sm:inline">Food</span>
+              </button>
+              <button type="button" data-cat="Training" onclick="setBrowseCategoryFilter('Training')" title="Training" class="browse-cat-btn cat-ui-btn cat-theme-Training px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+                <span class="cat-ui-key w-4 h-4 text-[10px]">T</span>
+                <span class="hidden sm:inline">Training</span>
+              </button>
+              <button type="button" data-cat="Ordinary" onclick="setBrowseCategoryFilter('Ordinary')" title="Ordinary" class="browse-cat-btn cat-ui-btn cat-theme-Ordinary px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+                <span class="cat-ui-key w-4 h-4 text-[10px]">O</span>
+                <span class="hidden sm:inline">Ordinary</span>
+              </button>
+              <button type="button" data-cat="etc" onclick="setBrowseCategoryFilter('etc')" title="etc" class="browse-cat-btn cat-ui-btn cat-theme-etc px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+                <span class="cat-ui-key w-4 h-4 text-[10px]">E</span>
+                <span class="hidden sm:inline">etc</span>
+              </button>`;
+    document.querySelectorAll('[data-cat-bar]').forEach(el => { el.innerHTML = CATEGORY_BAR_HTML; });
+
     function formatDate(d) {
       if (!(d instanceof Date) || isNaN(d.getTime())) d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1991,7 +1976,7 @@
       if (shouldOpen) {
         const label = document.getElementById('calendarBgMonthLabel');
         if (label) {
-          label.innerText = `${currentDate.getFullYear()}년 ${currentDate.getMonth() + 1}월 배경`;
+          label.innerText = `${ymLabel(currentDate.getFullYear(), currentDate.getMonth() + 1)} 배경`;
         }
       }
     }
@@ -2085,9 +2070,7 @@
     const PWA_BANNER_DISMISS_KEY = 'layer_replay_pwa_banner_hide_v1';
     let deferredPwaInstallPrompt = null;
 
-    function renderLayerReplayLogoSvg(sizeCls = 'w-full h-full') {
-      return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="${sizeCls}">
-        <g stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    const LOGO_LAYERS_SVG = `<g stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
           <path d="M50 64 L89 79 L50 94 L11 79 Z" fill="#ffffff"/>
           <path d="M50 52 L89 67 L50 82 L11 67 Z" fill="#ffffff"/>
           <path d="M50 40 L87 55 L50 70 L13 55 Z" fill="#ffffff"/>
@@ -2103,7 +2086,11 @@
         <circle cx="39" cy="28" r="3.8" fill="#ffffff"/><circle cx="39" cy="28" r="1.6" fill="#38bdf8"/>
         <circle cx="61" cy="28" r="3.8" fill="#ffffff"/><circle cx="61" cy="28" r="1.6" fill="#38bdf8"/>
         <path d="M35 48 L38.5 39.5 L61.5 39.5 L65 48 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.9" stroke-linejoin="round"/>
-        <path d="M46.8 44 Q50 46.8 53.2 44" stroke="#0c4a6e" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M46.8 44 Q50 46.8 53.2 44" stroke="#0c4a6e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+
+    function renderLayerReplayLogoSvg(sizeCls = 'w-full h-full') {
+      return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="${sizeCls}">
+        ${LOGO_LAYERS_SVG}
       </svg>`;
     }
 
@@ -2111,23 +2098,7 @@
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
         <rect width="100" height="100" rx="22" fill="#1e2433"/>
         <g transform="translate(6, 5) scale(0.88)">
-          <g stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M50 64 L89 79 L50 94 L11 79 Z" fill="#ffffff"/>
-            <path d="M50 52 L89 67 L50 82 L11 67 Z" fill="#ffffff"/>
-            <path d="M50 40 L87 55 L50 70 L13 55 Z" fill="#ffffff"/>
-            <rect x="21" y="9" width="58" height="39" rx="9.5" fill="#ffffff"/>
-          </g>
-          <path d="M50 64 L89 79 L50 94 L11 79 Z" fill="#34d399" stroke="#059669" stroke-width="2.3" stroke-linejoin="round"/>
-          <path d="M50 52 L89 67 L50 82 L11 67 Z" fill="#fb7185" stroke="#e11d48" stroke-width="2.3" stroke-linejoin="round"/>
-          <path d="M50 40 L87 55 L50 70 L13 55 Z" fill="#fde047" stroke="#d97706" stroke-width="2.3" stroke-linejoin="round"/>
-          <rect x="21" y="9" width="58" height="39" rx="9.5" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
-          <rect x="27" y="14.5" width="46" height="21" rx="5" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.7"/>
-          <line x1="28" y1="19.5" x2="72" y2="19.5" stroke="#fb7185" stroke-width="3.6"/>
-          <rect x="31.5" y="22.5" width="37" height="11" rx="5.5" fill="#1e293b"/>
-          <circle cx="39" cy="28" r="3.8" fill="#ffffff"/><circle cx="39" cy="28" r="1.6" fill="#38bdf8"/>
-          <circle cx="61" cy="28" r="3.8" fill="#ffffff"/><circle cx="61" cy="28" r="1.6" fill="#38bdf8"/>
-          <path d="M35 48 L38.5 39.5 L61.5 39.5 L65 48 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.9" stroke-linejoin="round"/>
-          <path d="M46.8 44 Q50 46.8 53.2 44" stroke="#0c4a6e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          ${LOGO_LAYERS_SVG}
         </g>
       </svg>`;
     }
@@ -3209,89 +3180,8 @@
     }
 
     async function requestVerifyAdminFromServer(passcode, timeoutMs = 12000) {
-      const paramsObj = attachAuthParams({ action: 'verifyAdmin', passcode });
-      const sep = DEFAULT_SHEET_URL.includes('?') ? '&' : '?';
-      const qs = new URLSearchParams({ ...paramsObj, _t: String(Date.now()) });
-      const url = `${DEFAULT_SHEET_URL}${sep}${qs.toString()}`;
-
-      try {
-        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const tId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-        const res = await fetch(url, {
-          method: 'GET',
-          mode: 'cors',
-          credentials: 'omit',
-          redirect: 'follow',
-          signal: controller ? controller.signal : undefined
-        });
-        if (tId) clearTimeout(tId);
-        if (res && res.ok) {
-          const text = await res.text();
-          if (text && !text.trim().startsWith('<')) {
-            try { return JSON.parse(text); } catch (e) {}
-          }
-        }
-      } catch (e) {}
-
-      return await sendJsonpRequest(paramsObj, timeoutMs);
-    }
-
-    async function verifyExistingSessionWithServer(interactiveOnInvalid = false) {
-      if (!adminSession.token) return false;
-      if (adminSession.expiresAt > 0 && Date.now() >= Number(adminSession.expiresAt)) {
-        if (interactiveOnInvalid) forceLockAndPromptLogin('세션이 만료되었습니다. 다시 로그인해 주세요.');
-        else persistSessionRecord(null);
-        return false;
-      }
-      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-        return true;
-      }
-      const needRenew = adminSession.expiresAt > 0 && (Number(adminSession.expiresAt) - Date.now()) <= SESSION_RENEW_WINDOW_MS;
-      try {
-        const res = await sendActionToSheet(
-          attachAuthParams({ action: needRenew ? 'refreshSession' : 'verifyAdmin' }),
-          12000
-        );
-        if (res && res.verified === true && res.sessionToken) {
-          applyServerAuthPayload(res);
-          return true;
-        }
-        if (isServerAuthDenied(res)) {
-          if (interactiveOnInvalid) {
-            forceLockAndPromptLogin(res.message || '세션이 만료되어 다시 인증해 주세요.');
-          } else {
-            persistSessionRecord(null);
-            applyAuthUi();
-          }
-          return false;
-        }
-        return true;
-      } catch (e) {
-        return true;
-      }
-    }
-
-    function handleGatePasscodeAutoInput() {
-      if (gateAutoVerifyTimer) {
-        clearTimeout(gateAutoVerifyTimer);
-        gateAutoVerifyTimer = null;
-      }
-      const errEl = document.getElementById('gateErrorMsg');
-      if (errEl) errEl.classList.add('hidden');
-
-      const fakeIdInput = document.getElementById('gateFakeIdInput');
-      if (fakeIdInput && !gateFakeIdTypedByHuman && fakeIdInput.value) {
-        fakeIdInput.value = '';
-      }
-      const passcode = (document.getElementById('gatePasscodeInput')?.value || '').trim();
-      if (!passcode || isAdminLoggedIn()) return;
-
-      if (passcode.length >= 4) {
-        gateAutoVerifyTimer = setTimeout(() => {
-          gateAutoVerifyTimer = null;
-          verifyAndUnlockGate(true);
-        }, 280);
-      }
+      // 암호가 주소에 남지 않도록 POST로만 전송
+      return await sendPostActionToSheet(attachAuthParams({ action: 'verifyAdmin', passcode }), timeoutMs);
     }
 
     async function handleSecurityGateSubmit(event) {
@@ -3353,17 +3243,7 @@
         persistSessionRecord({ token: tok, expiresAt: exp, deviceId: devId });
 
         if (errEl) errEl.classList.add('hidden');
-        if (fakeIdInput) {
-          fakeIdInput.value = '';
-          fakeIdInput.setAttribute('readonly', 'readonly');
-          fakeIdInput.style.pointerEvents = 'none';
-          fakeIdInput.blur();
-        }
-        if (passInput) {
-          passInput.value = '';
-          passInput.style.pointerEvents = 'none';
-          passInput.blur();
-        }
+        resetAndBlurGateInputs(fakeIdInput, passInput);
         applyAuthUi();
         syncFromSheet(false);
         showToast('잠금이 해제되었습니다.');
@@ -3494,17 +3374,7 @@
 
       if (admin) {
         gateFakeIdTypedByHuman = false;
-        if (fakeIdInput) {
-          fakeIdInput.value = '';
-          fakeIdInput.setAttribute('readonly', 'readonly');
-          fakeIdInput.style.pointerEvents = 'none';
-          fakeIdInput.blur();
-        }
-        if (passInput) {
-          passInput.value = '';
-          passInput.style.pointerEvents = 'none';
-          passInput.blur();
-        }
+        resetAndBlurGateInputs(fakeIdInput, passInput);
         if (document.activeElement && typeof document.activeElement.blur === 'function') {
           document.activeElement.blur();
         }
@@ -3537,19 +3407,7 @@
       } else {
         postUnlockTapGuardUntil = 0;
         gateFakeIdTypedByHuman = false;
-        if (gateOverlay) {
-          gateOverlay.classList.remove('hidden');
-          gateOverlay.style.display = '';
-          gateOverlay.style.visibility = '';
-          gateOverlay.style.opacity = '';
-          gateOverlay.style.zIndex = '';
-          gateOverlay.style.pointerEvents = '';
-        }
-        if (fakeIdInput) {
-          fakeIdInput.value = '';
-          fakeIdInput.setAttribute('readonly', 'readonly');
-          fakeIdInput.style.pointerEvents = '';
-        }
+        showLockedGate(gateOverlay, fakeIdInput);
         if (passInput) {
           passInput.value = '';
           passInput.style.pointerEvents = '';
@@ -3680,7 +3538,7 @@
       const y = albumViewDate.getFullYear();
       const m = albumViewDate.getMonth() + 1;
       const ym = `${y}-${String(m).padStart(2, '0')}`;
-      if (titleEl) titleEl.innerText = albumShowAll ? '전체 추억 앨범' : `${y}년 ${m}월 추억 앨범`;
+      if (titleEl) titleEl.innerText = albumShowAll ? '전체 추억 앨범' : `${ymLabel(y, m)} 추억 앨범`;
       if (toggleBtn) toggleBtn.innerText = albumShowAll ? '이달 보기' : '전체 보기';
 
       const items = entries.filter(e => {
@@ -3874,19 +3732,7 @@
       isGateVerifying = false;
       gateFakeIdTypedByHuman = false;
       if (errEl) errEl.classList.add('hidden');
-      if (gateOverlay) {
-        gateOverlay.classList.remove('hidden');
-        gateOverlay.style.display = '';
-        gateOverlay.style.visibility = '';
-        gateOverlay.style.opacity = '';
-        gateOverlay.style.zIndex = '';
-        gateOverlay.style.pointerEvents = '';
-      }
-      if (fakeIdInput) {
-        fakeIdInput.value = '';
-        fakeIdInput.setAttribute('readonly', 'readonly');
-        fakeIdInput.style.pointerEvents = '';
-      }
+      showLockedGate(gateOverlay, fakeIdInput);
       if (passInput) {
         passInput.value = '';
         passInput.style.pointerEvents = '';
@@ -4592,7 +4438,7 @@
         startStr = `${y}-${String(m + 1).padStart(2, '0')}-01`;
         endStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
         if (periodLabel) {
-          periodLabel.innerText = `${y}년 ${m + 1}월`;
+          periodLabel.innerText = ymLabel(y, m + 1);
         }
       }
 
@@ -4617,7 +4463,7 @@
       const dayKor = ['일', '월', '화', '수', '목', '금', '토'];
       listEl.innerHTML = items.map(item => {
         const dObj = parseLocalDateStr(item.date);
-        const dateBadge = `${dObj.getMonth() + 1}월 ${dObj.getDate()}일 (${dayKor[dObj.getDay()]})`;
+        const dateBadge = `${mdLabel(dObj)} (${dayKor[dObj.getDay()]})`;
         const isCustom = isCustomMaximByThreshold(item.content);
         const typeBadge = isCustom
           ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">✨ 직접 필사</span>`
@@ -5683,9 +5529,9 @@
         const sM = sunday.getMonth() + 1, sD = sunday.getDate();
         const eM = saturday.getMonth() + 1, eD = saturday.getDate();
         if (sM === eM) {
-          rangeEl.innerText = `${sM}월 ${sD}일 ~ ${eD}일`;
+          rangeEl.innerText = `${mdLabel(sunday)} ~ ${mdLabel(saturday)}`;
         } else {
-          rangeEl.innerText = `${sM}월 ${sD}일 ~ ${eM}월 ${eD}일`;
+          rangeEl.innerText = `${mdLabel(sunday)} ~ ${mdLabel(saturday)}`;
         }
       }
 
@@ -5978,7 +5824,7 @@
       const quickEmojis = getDayQuickEmojis(selectedDateStr);
       const joinedEmojis = formatQuickEmojisJoined(quickEmojis);
       const quickSuffix = joinedEmojis ? ` ${joinedEmojis}` : '';
-      if (titleEl) titleEl.innerHTML = `${parseInt(m)}월 ${parseInt(d)}일 (${dowStr}) 기록${quickSuffix}`;
+      if (titleEl) titleEl.innerHTML = `${mdLabel(selDateObj)} (${dowStr}) 기록${quickSuffix}`;
 
       const items = getFilteredNormalEntriesForDate(selectedDateStr);
       if (metaBadgesEl) {
@@ -6075,7 +5921,7 @@
         const lunar = solarStrToLunar(datePart);
         if (lunar) {
           previewBox.classList.remove('hidden');
-          previewText.innerText = `선택한 양력(${datePart})은 음력 ${lunar.isLeap ? '윤' : ''}${lunar.month}월 ${lunar.day}일이며, 매년 음력 ${lunar.month}월 ${lunar.day}일에 표시됩니다.`;
+          previewText.innerText = `선택한 양력(${mdLabel(parseLocalDateStr(datePart))})은 음력 ${lunar.isLeap ? '윤' : ''}${lunar.month}.${lunar.day}이며, 매년 음력 ${lunar.month}.${lunar.day}에 표시됩니다.`;
           return;
         }
       }
@@ -6583,18 +6429,7 @@
           fileName: extractFileNameFromEntry({ file: data.file || '' })
         });
 
-        if (isEdit) {
-          const idx = entries.findIndex(e => String(e.id) === entryObj.id);
-          if (idx !== -1) entries[idx] = entryObj;
-        } else {
-          entries.push(entryObj);
-        }
-
-        saveLocalEntries();
-        selectedDateStr = entryObj.date;
-        currentDate = parseLocalDateStr(entryObj.date);
-        resetWriteForm(false);
-        switchTab(lastBrowseMode);
+        upsertEntryAndReturn(entryObj, isEdit ? entries.findIndex(e => String(e.id) === entryObj.id) : -1);
 
         const res = await sendActionToSheet(attachAuthParams({
           action: isEdit ? 'edit' : 'add',
@@ -6912,18 +6747,7 @@
         }
         applyServerAuthPayload(saveRes);
 
-        if (editId) {
-          const idx = entries.findIndex(e => String(e.id) === String(editId));
-          if (idx !== -1) entries[idx] = entryObj;
-        } else {
-          entries.push(entryObj);
-        }
-
-        saveLocalEntries();
-        selectedDateStr = entryObj.date;
-        currentDate = parseLocalDateStr(entryObj.date);
-        resetWriteForm(false);
-        switchTab(lastBrowseMode);
+        upsertEntryAndReturn(entryObj, editId ? entries.findIndex(e => String(e.id) === String(editId)) : -1);
         if (isAnniversary) {
           showToast(anniversaryType === 'LUNAR' && lunarObj
             ? `음력 기념일(음력 ${lunarObj.month}.${lunarObj.day})이 저장되었습니다.`
@@ -7132,7 +6956,7 @@
       const year = statsViewDate.getFullYear();
       const month = statsViewDate.getMonth();
       const ymPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
-      if (titleEl) titleEl.innerText = `${year}년 ${month + 1}월 리포트`;
+      if (titleEl) titleEl.innerText = `${ymLabel(year, month + 1)} 리포트`;
 
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const today = new Date();
@@ -7367,7 +7191,7 @@
             cells.push(`<button type="button" title="${escapeHtml(tip)}" onclick="closeStatsModal(); jumpToMonthDate('${dStr}')" class="w-2.5 h-2.5 rounded-[2px] ${cellCls} hover:scale-125 transition cursor-pointer"></button>`);
           }
 
-          let insightText = `${year}년 ${month + 1}월 총 ${totalNormal}건의 기록과 ${totalTrain}회의 운동 층(Layer)이 쌓였습니다.`;
+          let insightText = `${ymLabel(year, month + 1)} 총 ${totalNormal}건의 기록과 ${totalTrain}회의 운동 층(Layer)이 쌓였습니다.`;
           if (totalNormal > 0) {
             const catWeatherMap = {};
             normalEntries.forEach(ev => {
@@ -7513,7 +7337,7 @@
       if (!chip || !label) return;
       if (searchMonthFilter && /^\d{4}-\d{2}$/.test(searchMonthFilter)) {
         const [y, m] = searchMonthFilter.split('-');
-        label.innerText = `${y}년 ${parseInt(m, 10)}월`;
+        label.innerText = ymLabel(y, parseInt(m, 10));
         chip.classList.remove('hidden');
       } else {
         chip.classList.add('hidden');
@@ -8408,7 +8232,47 @@
       updateBgmSleepTimerUi();
     }
 
-    function escapeHtml(text) {
+function resetAndBlurGateInputs(fakeIdInput, passInput) {
+        if (fakeIdInput) {
+          fakeIdInput.value = '';
+          fakeIdInput.setAttribute('readonly', 'readonly');
+          fakeIdInput.style.pointerEvents = 'none';
+          fakeIdInput.blur();
+        }
+        if (passInput) {
+          passInput.value = '';
+          passInput.style.pointerEvents = 'none';
+          passInput.blur();
+        }
+}
+
+function showLockedGate(gateOverlay, fakeIdInput) {
+        if (gateOverlay) {
+          gateOverlay.classList.remove('hidden');
+          gateOverlay.style.display = '';
+          gateOverlay.style.visibility = '';
+          gateOverlay.style.opacity = '';
+          gateOverlay.style.zIndex = '';
+          gateOverlay.style.pointerEvents = '';
+        }
+        if (fakeIdInput) {
+          fakeIdInput.value = '';
+          fakeIdInput.setAttribute('readonly', 'readonly');
+          fakeIdInput.style.pointerEvents = '';
+        }
+}
+
+    function upsertEntryAndReturn(entryObj, idx) {
+  if (idx !== -1) entries[idx] = entryObj;
+  else entries.push(entryObj);
+        saveLocalEntries();
+        selectedDateStr = entryObj.date;
+        currentDate = parseLocalDateStr(entryObj.date);
+        resetWriteForm(false);
+        switchTab(lastBrowseMode);
+}
+
+function escapeHtml(text) {
       if (text === null || text === undefined) return '';
       return String(text)
         .replace(/&/g, '&amp;')
