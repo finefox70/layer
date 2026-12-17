@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Layer & Replay</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#121110">
@@ -739,6 +739,27 @@
       }
     }
   </style>
+<style id="responsiveUi">
+  /* ===== 공통: 배지·버튼·창 모서리 통일 ===== */
+  span[class*="rounded"][class*="px-"][class*="text-["] { border-radius: 9999px; }
+  button.rounded, button.rounded-md, button.rounded-xl { border-radius: .5rem; }
+  .rounded-3xl { border-radius: 1rem; }
+  #mainHeader { padding-top: env(safe-area-inset-top, 0px); }
+
+  /* ===== 스마트폰 ===== */
+  @media (max-width: 639px) {
+    [class*="text-[7px]"], [class*="text-[8px]"], [class*="text-[9px]"],
+    [class*="text-[9.5px]"], [class*="text-[10px]"] { font-size: 11px !important; }
+    #calendarCardWrapper [class*="text-["] { font-size: 10px !important; }
+  }
+
+  /* ===== 태블릿·PC ===== */
+  @media (min-width: 640px) {
+    [class*="text-[7px]"], [class*="text-[8px]"], [class*="text-[9px]"],
+    [class*="text-[9.5px]"], [class*="text-[10px]"], [class*="text-[11px]"] { font-size: 12px !important; }
+    #calendarCardWrapper [class*="text-["] { font-size: 11px !important; }
+  }
+</style>
 </head>
 <body class="dark-mode app-locked bg-stone-50 text-stone-800 min-h-[100dvh] flex flex-col justify-between">
 
