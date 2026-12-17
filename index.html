@@ -18,10 +18,10 @@
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e2433'/%3E%3Cpath d='M50 64 L89 79 L50 94 L11 79 Z' fill='%2334d399'/%3E%3Cpath d='M50 52 L89 67 L50 82 L11 67 Z' fill='%23fb7185'/%3E%3Cpath d='M50 40 L87 55 L50 70 L13 55 Z' fill='%23fde047'/%3E%3Crect x='21' y='9' width='58' height='39' rx='9.5' fill='%2338bdf8'/%3E%3C/svg%3E">
   <link id="appleTouchIconLink" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e2433'/%3E%3Cpath d='M50 64 L89 79 L50 94 L11 79 Z' fill='%2334d399'/%3E%3Cpath d='M50 52 L89 67 L50 82 L11 67 Z' fill='%23fb7185'/%3E%3Cpath d='M50 40 L87 55 L50 70 L13 55 Z' fill='%23fde047'/%3E%3Crect x='21' y='9' width='58' height='39' rx='9.5' fill='%2338bdf8'/%3E%3C/svg%3E">
   <link id="manifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Layer%20%26%20Replay%22%2C%22short_name%22%3A%22Layer%26Replay%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23121110%22%2C%22theme_color%22%3A%22%23121110%22%7D">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap');
     html, body {
       font-family: 'Pretendard', sans-serif;
       transition: background-color 0.25s ease, color 0.25s ease;
@@ -2858,7 +2858,7 @@
       { text: '기록하지 않은 생각은 바람처럼 흩어지지만, 적어 둔 문장은 다시 나를 일으키는 힘이 된다.', author: '레오나르도 다 빈치' }
     ];
 
-    window.onload = function() {
+    const lrBoot = function() {
       initBrandLogosAndPwa();
       initThemeMode();
       initQuickActionSvgIcons();
@@ -2950,6 +2950,15 @@
         }
       });
     };
+
+    // 외부 리소스(글꼴·아이콘) 로드를 기다리지 않고 DOM이 준비되는 즉시 시작합니다.
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', lrBoot);
+    } else {
+      lrBoot();
+    }
+    // 글꼴·아이콘이 늦게 도착해 헤더 높이가 달라질 수 있으므로 로드 완료 후 레이아웃만 재보정합니다.
+    window.addEventListener('load', function() { adjustFixedLayoutOffsets(); });
 
     function jumpToTodaySmart() {
       const today = new Date();
@@ -3844,7 +3853,7 @@
       rerenderCurrentBrowseViews();
 
       try {
-        const res = await sendActionToSheet(attachAuthParams({
+        const res = await sendWriteActionToSheet(attachAuthParams({
           action: 'toggleLike',
           entryId: eid,
           author: visitorClientId
@@ -3895,7 +3904,7 @@
       showToast('댓글이 등록되었습니다.');
 
       try {
-        const res = await sendActionToSheet(attachAuthParams({
+        const res = await sendWriteActionToSheet(attachAuthParams({
           action: 'addComment',
           id: newComment.id,
           entryId: newComment.entryId,
@@ -3916,7 +3925,7 @@
       showToast('댓글이 삭제되었습니다.');
 
       try {
-        const res = await sendActionToSheet(attachAuthParams({
+        const res = await sendWriteActionToSheet(attachAuthParams({
           action: 'deleteComment',
           id: String(commentId)
         }), 12000);
@@ -4013,6 +4022,8 @@
       } catch (e) {}
     }
 
+    let silentSyncActive = false; // 로컬 캐시가 있을 때 자동 동기화는 화면을 가리지 않음
+
     function setDbLoadingIndicator(isLoading) {
       const overlay = document.getElementById('dbLoadingModalOverlay');
       if (!overlay) return;
@@ -4022,7 +4033,7 @@
 
     function updateSyncStatusDot(state, tooltipMsg) {
       const dot = document.getElementById('syncStatusDot');
-      setDbLoadingIndicator(state === 'syncing');
+      setDbLoadingIndicator(state === 'syncing' && !silentSyncActive);
       if (!dot) return;
       if (tooltipMsg) dot.title = tooltipMsg;
       if (state === 'syncing') {
@@ -4648,7 +4659,7 @@
 
       try {
         const newId = 'sq_' + Date.now();
-        const res = await sendActionToSheet(attachAuthParams({
+        const res = await sendWriteActionToSheet(attachAuthParams({
           action: 'addQuote',
           id: newId,
           text: text,
@@ -4787,7 +4798,7 @@
         saveLocalEntries();
         updateMaximSaveButtonStyle(true);
 
-        const saveRes = await sendActionToSheet(attachAuthParams({
+        const saveRes = await sendWriteActionToSheet(attachAuthParams({
           action: isEdit ? 'edit' : 'add',
           id: maximEntry.id,
           date: maximEntry.date,
@@ -4822,7 +4833,7 @@
           }
           const newQuoteId = 'sq_' + Date.now();
           try {
-            const qRes = await sendActionToSheet(attachAuthParams({
+            const qRes = await sendWriteActionToSheet(attachAuthParams({
               action: 'addQuote',
               id: newQuoteId,
               text: quoteBody,
@@ -5121,6 +5132,12 @@
       return await sendJsonpRequest(paramsObj, timeoutMs);
     }
 
+    // 쓰기 작업 전용: POST로만 전송합니다. (주소 길이 제한 없음, 토큰·본문이 주소에 남지 않음,
+    // 응답 오류 시 JSONP로 같은 요청을 다시 보내지 않아 중복 저장을 막습니다.)
+    async function sendWriteActionToSheet(paramsObj, timeoutMs = 15000) {
+      return await sendPostActionToSheet(paramsObj, timeoutMs);
+    }
+
     async function sendPostActionToSheet(paramsObj, timeoutMs = 25000) {
       const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
       const timerId = controller && timeoutMs > 0 ? setTimeout(() => controller.abort(), timeoutMs) : null;
@@ -5202,9 +5219,9 @@
       return await sendActionToSheet(attachAuthParams(actionParams), timeoutMs);
     }
 
-    function mergeRecentEntriesIntoCache(recentList) {
+    function mergeRecentEntriesIntoCache(recentList, windowDays = 15) {
       if (!Array.isArray(recentList) || recentList.length === 0) return;
-      const cutoffDate = new Date(Date.now() - 15 * 24 * 60 * 60 * 1000);
+      const cutoffDate = new Date(Date.now() - windowDays * 24 * 60 * 60 * 1000);
       const cutoffYmd = formatDate(cutoffDate);
       const todayMd = formatDate(new Date()).slice(5, 10);
 
@@ -5241,6 +5258,27 @@
         renderMaximLibraryList();
         if (maximModalTab === 'sequential') renderSequentialMaxims();
       }
+    }
+
+    // bootstrap 응답의 interactions/quotes를 로컬 상태에 반영합니다. 변경이 있으면 true.
+    function applyBootstrapSecondary(raw, prevInterSig, prevQuotesSig) {
+      let changed = false;
+      if (computeInteractionsSignature(raw.interactions) !== prevInterSig) {
+        interactions = raw.interactions;
+        saveLocalInteractions();
+        changed = true;
+      }
+      const normalizedQuotes = raw.quotes.map(q => ({
+        id: String(q.id || ''),
+        text: String(q.text || '').trim(),
+        author: String(q.author || '').trim()
+      })).filter(q => q.text);
+      if (computeQuotesSignature(normalizedQuotes) !== prevQuotesSig) {
+        sheetQuotes = normalizedQuotes;
+        saveLocalSheetQuotes();
+        changed = true;
+      }
+      return changed;
     }
 
     async function syncFullArchiveInBackground() {
@@ -5333,6 +5371,7 @@
       }
 
       const useFastRecent = !manual;
+      silentSyncActive = !manual && entries.length > 0;
       updateSyncStatusDot('syncing', useFastRecent ? '최근 기록 우선 동기화 중...' : '전체 구글 시트 DB 불러오는 중...');
 
       try {
@@ -5343,10 +5382,17 @@
 
         const todayMd = formatDate(new Date()).slice(5, 10);
         const fastDays = entries.length > 0 ? 15 : 30;
-        let raw = await fetchSheetActionPayload(
-          useFastRecent ? { action: 'getRecent', md: todayMd, days: fastDays } : { action: 'get' },
-          10000
-        );
+        const recentParams = { md: todayMd, days: fastDays };
+        let raw;
+        if (useFastRecent) {
+          // 최근 기록 + 반응 + 명언을 서버 1회 호출로 받습니다. (구버전 서버면 getRecent로 자동 대체)
+          raw = await fetchSheetActionPayload({ action: 'bootstrap', ...recentParams }, 10000);
+          if (raw && !Array.isArray(raw) && raw.status === 'error') {
+            raw = await fetchSheetActionPayload({ action: 'getRecent', ...recentParams }, 10000);
+          }
+        } else {
+          raw = await fetchSheetActionPayload({ action: 'get' }, 10000);
+        }
         if (isServerAuthDenied(raw)) {
           forceLockAndPromptLogin(raw.message);
           return;
@@ -5368,7 +5414,7 @@
         }
 
         if (isPartial) {
-          mergeRecentEntriesIntoCache(parsed);
+          mergeRecentEntriesIntoCache(parsed, Number(raw && raw.days) || 15);
           if (computeEntriesSignature(entries) !== prevEntriesSig) hasAnyDataChanged = true;
         } else if (parsed.length > 0) {
           if (computeEntriesSignature(parsed) !== prevEntriesSig) {
@@ -5380,6 +5426,12 @@
 
         // 1차 일기 데이터 반영 후 로딩 모달은 즉시 닫아 화면 조작 지연을 줄입니다.
         setDbLoadingIndicator(false);
+
+        // bootstrap 응답에 함께 온 반응·명언을 즉시 반영 (별도 서버 호출 불필요)
+        const bootstrapSecondary = Boolean(raw && !Array.isArray(raw) && Array.isArray(raw.interactions) && Array.isArray(raw.quotes));
+        if (bootstrapSecondary && applyBootstrapSecondary(raw, prevInterSig, prevQuotesSig)) {
+          hasAnyDataChanged = true;
+        }
 
         if (hasAnyDataChanged) {
           rerenderActiveViewsAfterSync(manual);
@@ -5394,11 +5446,13 @@
           showToast(`전체 동기화 완료 (${entries.length}건)`);
         } else {
           updateSyncStatusDot('ok', isPartial ? '최근 기록 동기화됨 · 전체 기록 백그라운드 병합 중' : `구글 시트 연결됨 (${entries.length}건)`);
-          setTimeout(() => {
-            syncSecondarySheetData(prevInterSig, prevQuotesSig).then(secChanged => {
-              if (secChanged) rerenderActiveViewsAfterSync(false);
-            }).catch(() => {});
-          }, 400);
+          if (!bootstrapSecondary) {
+            setTimeout(() => {
+              syncSecondarySheetData(prevInterSig, prevQuotesSig).then(secChanged => {
+                if (secChanged) rerenderActiveViewsAfterSync(false);
+              }).catch(() => {});
+            }, 400);
+          }
 
           if (isPartial) {
             fullArchiveSyncTimer = setTimeout(() => {
@@ -5410,6 +5464,7 @@
         updateSyncStatusDot('error', `동기화 실패: ${err.message}`);
         if (manual) showToast(`동기화 실패: ${err.message}`, true);
       } finally {
+        silentSyncActive = false;
         icons.forEach(ic => ic.classList.remove('fa-spin'));
         setDbLoadingIndicator(false);
       }
@@ -6452,7 +6507,7 @@
 
         upsertEntryAndReturn(entryObj, isEdit ? entries.findIndex(e => String(e.id) === entryObj.id) : -1);
 
-        const res = await sendActionToSheet(attachAuthParams({
+        const res = await sendWriteActionToSheet(attachAuthParams({
           action: isEdit ? 'edit' : 'add',
           id: entryObj.id,
           date: entryObj.date,
@@ -6750,7 +6805,7 @@
           ? originalEditFileUrl
           : '';
 
-        const saveRes = await sendActionToSheet(attachAuthParams({
+        const saveRes = await sendWriteActionToSheet(attachAuthParams({
           action: editId ? 'edit' : 'add',
           id: entryObj.id,
           date: entryObj.date,
@@ -6847,7 +6902,7 @@
       }
 
       try {
-        const res = await sendActionToSheet(attachAuthParams({
+        const res = await sendWriteActionToSheet(attachAuthParams({
           action: 'delete',
           id: String(id),
           fileUrl: targetFileUrl
