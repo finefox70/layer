@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Layer & Replay</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#121110">
@@ -16,12 +16,151 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e2433'/%3E%3Cpath d='M50 64 L89 79 L50 94 L11 79 Z' fill='%2334d399'/%3E%3Cpath d='M50 52 L89 67 L50 82 L11 67 Z' fill='%23fb7185'/%3E%3Cpath d='M50 40 L87 55 L50 70 L13 55 Z' fill='%23fde047'/%3E%3Crect x='21' y='9' width='58' height='39' rx='9.5' fill='%2338bdf8'/%3E%3C/svg%3E">
-  <link id="appleTouchIconLink" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e2433'/%3E%3Cpath d='M50 64 L89 79 L50 94 L11 79 Z' fill='%2334d399'/%3E%3Cpath d='M50 52 L89 67 L50 82 L11 67 Z' fill='%23fb7185'/%3E%3Cpath d='M50 40 L87 55 L50 70 L13 55 Z' fill='%23fde047'/%3E%3Crect x='21' y='9' width='58' height='39' rx='9.5' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <script>
+    window.generateLayerReplayIconPng = function(sizePx, fullBleed) {
+      try {
+        var c = document.createElement('canvas');
+        c.width = sizePx;
+        c.height = sizePx;
+        var ctx = c.getContext('2d');
+        if (!ctx) return '';
+
+        var rr = function(x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+        };
+        var poly = function(pts) {
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+          ctx.closePath();
+        };
+
+        ctx.save();
+        ctx.scale(sizePx / 100, sizePx / 100);
+
+        ctx.fillStyle = '#1e2433';
+        if (fullBleed) {
+          ctx.fillRect(0, 0, 100, 100);
+        } else {
+          rr(0, 0, 100, 100, 22);
+          ctx.fill();
+        }
+
+        ctx.translate(6, 5);
+        ctx.scale(0.88, 0.88);
+
+        var layer1 = [[50, 64], [89, 79], [50, 94], [11, 79]];
+        var layer2 = [[50, 52], [89, 67], [50, 82], [11, 67]];
+        var layer3 = [[50, 40], [87, 55], [50, 70], [13, 55]];
+
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 6;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        [layer1, layer2, layer3].forEach(function(pts) {
+          poly(pts);
+          ctx.fill();
+          ctx.stroke();
+        });
+        rr(21, 9, 58, 39, 9.5);
+        ctx.fill();
+        ctx.stroke();
+
+        var coloredLayers = [
+          { pts: layer1, fill: '#34d399', stroke: '#059669' },
+          { pts: layer2, fill: '#fb7185', stroke: '#e11d48' },
+          { pts: layer3, fill: '#fde047', stroke: '#d97706' }
+        ];
+        ctx.lineWidth = 2.3;
+        coloredLayers.forEach(function(l) {
+          poly(l.pts);
+          ctx.fillStyle = l.fill;
+          ctx.fill();
+          ctx.strokeStyle = l.stroke;
+          ctx.stroke();
+        });
+
+        rr(21, 9, 58, 39, 9.5);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fill();
+        ctx.strokeStyle = '#0369a1';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        rr(27, 14.5, 46, 21, 5);
+        ctx.fillStyle = '#fef9c3';
+        ctx.fill();
+        ctx.strokeStyle = '#ca8a04';
+        ctx.lineWidth = 1.7;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(28, 19.5);
+        ctx.lineTo(72, 19.5);
+        ctx.strokeStyle = '#fb7185';
+        ctx.lineWidth = 3.6;
+        ctx.lineCap = 'butt';
+        ctx.stroke();
+
+        rr(31.5, 22.5, 37, 11, 5.5);
+        ctx.fillStyle = '#1e293b';
+        ctx.fill();
+
+        [39, 61].forEach(function(cx) {
+          ctx.beginPath();
+          ctx.arc(cx, 28, 3.8, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(cx, 28, 1.6, 0, Math.PI * 2);
+          ctx.fillStyle = '#38bdf8';
+          ctx.fill();
+        });
+
+        poly([[35, 48], [38.5, 39.5], [61.5, 39.5], [65, 48]]);
+        ctx.fillStyle = '#7dd3fc';
+        ctx.fill();
+        ctx.strokeStyle = '#0369a1';
+        ctx.lineWidth = 1.9;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(46.8, 44);
+        ctx.quadraticCurveTo(50, 46.8, 53.2, 44);
+        ctx.strokeStyle = '#0c4a6e';
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        ctx.restore();
+        return c.toDataURL('image/png');
+      } catch (e) {
+        return '';
+      }
+    };
+    (function() {
+      var png180 = window.generateLayerReplayIconPng(180, true);
+      var appleLink = document.getElementById('appleTouchIconLink');
+      if (png180 && appleLink) {
+        appleLink.removeAttribute('type');
+        appleLink.href = png180;
+      }
+    })();
+  </script>
   <link id="manifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Layer%20%26%20Replay%22%2C%22short_name%22%3A%22Layer%26Replay%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23121110%22%2C%22theme_color%22%3A%22%23121110%22%7D">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap');
     html, body {
       font-family: 'Pretendard', sans-serif;
       transition: background-color 0.25s ease, color 0.25s ease;
@@ -739,27 +878,6 @@
       }
     }
   </style>
-<style id="responsiveUi">
-  /* ===== 공통: 배지·버튼·창 모서리 통일 ===== */
-  span[class*="rounded"][class*="px-"][class*="text-["] { border-radius: 9999px; }
-  button.rounded, button.rounded-md, button.rounded-xl { border-radius: .5rem; }
-  .rounded-3xl { border-radius: 1rem; }
-  #mainHeader { padding-top: env(safe-area-inset-top, 0px); }
-
-  /* ===== 스마트폰 ===== */
-  @media (max-width: 639px) {
-    [class*="text-[7px]"], [class*="text-[8px]"], [class*="text-[9px]"],
-    [class*="text-[9.5px]"], [class*="text-[10px]"] { font-size: 11px !important; }
-    #calendarCardWrapper [class*="text-["] { font-size: 10px !important; }
-  }
-
-  /* ===== 태블릿·PC ===== */
-  @media (min-width: 640px) {
-    [class*="text-[7px]"], [class*="text-[8px]"], [class*="text-[9px]"],
-    [class*="text-[9.5px]"], [class*="text-[10px]"], [class*="text-[11px]"] { font-size: 12px !important; }
-    #calendarCardWrapper [class*="text-["] { font-size: 11px !important; }
-  }
-</style>
 </head>
 <body class="dark-mode app-locked bg-stone-50 text-stone-800 min-h-[100dvh] flex flex-col justify-between">
 
@@ -859,7 +977,7 @@
 
     <!-- ==================== 1. MONTH VIEW MODE ==================== -->
     <section id="section-view">
-      <div id="monthStickyHeader" class="fixed left-0 right-0 z-20 bg-stone-50/95 backdrop-blur-xs pt-1.5 pb-2 px-3 sm:px-4 border-b border-stone-200/80 shadow-xs">
+      <div id="monthStickyHeader" class="relative z-20 bg-stone-50/95 backdrop-blur-xs pt-1.5 pb-2">
         <div class="max-w-4xl mx-auto space-y-1.5">
           <div class="bg-white rounded-2xl p-2.5 sm:p-3 border border-stone-200/80 space-y-2">
             <div class="flex items-center justify-between gap-2">
@@ -925,7 +1043,33 @@
               </div>
             </div>
 
-            <div data-cat-bar class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-0.5"></div>
+            <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-0.5">
+              <button type="button" data-cat="All" onclick="setBrowseCategoryFilter('All')" title="전체" class="browse-cat-btn cat-ui-btn cat-theme-All is-selected px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs whitespace-nowrap shrink-0">전체</button>
+              <button type="button" data-cat="Music" onclick="setBrowseCategoryFilter('Music')" title="Music" class="browse-cat-btn cat-ui-btn cat-theme-Music px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+                <span class="cat-ui-key w-4 h-4 text-[10px]">M</span>
+                <span class="hidden sm:inline">Music</span>
+              </button>
+              <button type="button" data-cat="Reading" onclick="setBrowseCategoryFilter('Reading')" title="Reading" class="browse-cat-btn cat-ui-btn cat-theme-Reading px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+                <span class="cat-ui-key w-4 h-4 text-[10px]">R</span>
+                <span class="hidden sm:inline">Reading</span>
+              </button>
+              <button type="button" data-cat="Food" onclick="setBrowseCategoryFilter('Food')" title="Food" class="browse-cat-btn cat-ui-btn cat-theme-Food px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+                <span class="cat-ui-key w-4 h-4 text-[10px]">F</span>
+                <span class="hidden sm:inline">Food</span>
+              </button>
+              <button type="button" data-cat="Training" onclick="setBrowseCategoryFilter('Training')" title="Training" class="browse-cat-btn cat-ui-btn cat-theme-Training px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+                <span class="cat-ui-key w-4 h-4 text-[10px]">T</span>
+                <span class="hidden sm:inline">Training</span>
+              </button>
+              <button type="button" data-cat="Ordinary" onclick="setBrowseCategoryFilter('Ordinary')" title="Ordinary" class="browse-cat-btn cat-ui-btn cat-theme-Ordinary px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+                <span class="cat-ui-key w-4 h-4 text-[10px]">O</span>
+                <span class="hidden sm:inline">Ordinary</span>
+              </button>
+              <button type="button" data-cat="etc" onclick="setBrowseCategoryFilter('etc')" title="etc" class="browse-cat-btn cat-ui-btn cat-theme-etc px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+                <span class="cat-ui-key w-4 h-4 text-[10px]">E</span>
+                <span class="hidden sm:inline">etc</span>
+              </button>
+            </div>
           </div>
 
           <div id="calendarCardWrapper" class="bg-white rounded-2xl border border-stone-200/80 shadow-xs overflow-hidden">
@@ -963,30 +1107,30 @@
         </div>
       </div>
 
-      <div id="monthDetailContainer" class="pb-12">
+      <div id="monthDetailContainer" class="mt-2 pb-12">
         <div id="onThisDayCard" class="hidden mb-2.5 bg-amber-50/75 rounded-2xl border border-amber-200/90 shadow-xs p-3 sm:p-3.5 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
-              <span class="w-5 h-5 rounded-lg bg-amber-500 text-white flex items-center justify-center text-[10px]">
-                <i class="fa-solid fa-hourglass-half"></i>
-              </span>
-              <h4 class="text-xs font-bold text-amber-900">추억 타임머신 · 과거의 오늘</h4>
+              <button type="button" onclick="changeStatsPeriod(-1)" class="w-7 h-7 rounded-lg border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-600 transition">
+                <i class="fa-solid fa-chevron-left text-[10px]"></i>
+              </button>
+              <h3 id="statsPeriodTitle" class="text-xs sm:text-sm font-extrabold text-stone-900 min-w-[100px] text-center"></h3>
+              <button type="button" onclick="changeStatsPeriod(1)" class="w-7 h-7 rounded-lg border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-600 transition">
+                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+              </button>
             </div>
-            <span id="onThisDayCount" class="text-[10px] font-bold text-amber-800 bg-amber-200/70 px-2 py-0.5 rounded-full">0건</span>
-          </div>
-          <div id="onThisDayList" class="space-y-1.5"></div>
-        </div>
 
-        <div class="bg-white rounded-2xl border border-stone-200/80 shadow-xs p-3.5 sm:p-4">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <div class="flex items-center gap-2 min-w-0 flex-wrap">
-              <span class="w-2 h-2 rounded-full bg-stone-800 shrink-0"></span>
-              <h3 id="selectedDateTitle" class="font-bold text-stone-900 text-sm sm:text-base truncate leading-snug">선택한 날짜의 기록</h3>
-              <span id="selectedDateMetaBadges" class="inline-flex items-center gap-1 leading-none"></span>
+            <div class="flex items-center gap-1.5">
+              <div class="flex bg-stone-100 p-0.5 rounded-xl border border-stone-200/80">
+                <button type="button" id="statsModeMonthBtn" onclick="setStatsMode('month')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-600 text-white transition">월간</button>
+                <button type="button" id="statsModeYearBtn" onclick="setStatsMode('year')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-stone-500 transition">연간</button>
+              </div>
+              <button type="button" onclick="closeStatsModal()" class="w-8 h-8 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-sm"></i>
+              </button>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <span id="dayCountBadge" class="text-[11px] bg-stone-100 text-stone-600 font-semibold px-2 py-0.5 rounded-full leading-tight">0건</span>
-              <button id="monthDetailWriteBtn" onclick="openWriteForSelectedDate()" class="admin-only-el px-2.5 py-1 bg-stone-900 text-white rounded-xl text-xs font-semibold hover:bg-stone-800 transition flex items-center gap-1 shadow-xs">
+          </div>
+          <div id="familyStatsBody" class="p-4 overflow-y-auto custom-scrollbar space-y-4"></div>
                 <i class="fa-solid fa-plus text-[10px]"></i> 쓰기
               </button>
             </div>
@@ -1026,7 +1170,33 @@
             </div>
           </div>
 
-          <div data-cat-bar class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-0.5"></div>
+          <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-0.5">
+            <button type="button" data-cat="All" onclick="setBrowseCategoryFilter('All')" title="전체" class="browse-cat-btn cat-ui-btn cat-theme-All is-selected px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs whitespace-nowrap shrink-0">전체</button>
+            <button type="button" data-cat="Music" onclick="setBrowseCategoryFilter('Music')" title="Music" class="browse-cat-btn cat-ui-btn cat-theme-Music px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+              <span class="cat-ui-key w-4 h-4 text-[10px]">M</span>
+              <span class="hidden sm:inline">Music</span>
+            </button>
+            <button type="button" data-cat="Reading" onclick="setBrowseCategoryFilter('Reading')" title="Reading" class="browse-cat-btn cat-ui-btn cat-theme-Reading px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+              <span class="cat-ui-key w-4 h-4 text-[10px]">R</span>
+              <span class="hidden sm:inline">Reading</span>
+            </button>
+            <button type="button" data-cat="Food" onclick="setBrowseCategoryFilter('Food')" title="Food" class="browse-cat-btn cat-ui-btn cat-theme-Food px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+              <span class="cat-ui-key w-4 h-4 text-[10px]">F</span>
+              <span class="hidden sm:inline">Food</span>
+            </button>
+            <button type="button" data-cat="Training" onclick="setBrowseCategoryFilter('Training')" title="Training" class="browse-cat-btn cat-ui-btn cat-theme-Training px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+              <span class="cat-ui-key w-4 h-4 text-[10px]">T</span>
+              <span class="hidden sm:inline">Training</span>
+            </button>
+            <button type="button" data-cat="Ordinary" onclick="setBrowseCategoryFilter('Ordinary')" title="Ordinary" class="browse-cat-btn cat-ui-btn cat-theme-Ordinary px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+              <span class="cat-ui-key w-4 h-4 text-[10px]">O</span>
+              <span class="hidden sm:inline">Ordinary</span>
+            </button>
+            <button type="button" data-cat="etc" onclick="setBrowseCategoryFilter('etc')" title="etc" class="browse-cat-btn cat-ui-btn cat-theme-etc px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
+              <span class="cat-ui-key w-4 h-4 text-[10px]">E</span>
+              <span class="hidden sm:inline">etc</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1748,6 +1918,11 @@
         </div>
       </div>
 
+      <button type="button" onclick="downloadAppleTouchIconPng()" class="w-full py-2 px-3 rounded-xl border border-amber-300/90 bg-amber-50/70 hover:bg-amber-100 text-amber-900 text-xs font-semibold transition flex items-center justify-center gap-1.5 active:scale-95">
+        <i class="fa-solid fa-image text-[11px] text-amber-600"></i>
+        <span>아이콘 PNG 저장 (apple-touch-icon.png)</span>
+      </button>
+
       <div class="grid grid-cols-2 gap-2 pt-1">
         <button type="button" onclick="copyCurrentAppUrl()" class="py-2.5 rounded-xl border border-stone-300 text-xs font-semibold text-stone-700 hover:bg-stone-50 transition flex items-center justify-center gap-1.5">
           <i class="fa-regular fa-copy text-[11px]"></i>
@@ -1799,43 +1974,6 @@
     let originalEditFileUrl = '';
     let originalEditQuickEmoji = '';
     let fullArchiveSyncTimer = null;
-
-    function ymLabel(y, m) {
-      return (Number(y) === new Date().getFullYear() ? '' : `${y}년 `) + `${m}월`;
-    }
-
-    function mdLabel(d) {
-      const y = d.getFullYear();
-      return (y === new Date().getFullYear() ? '' : `${y}.`) + `${d.getMonth() + 1}.${d.getDate()}`;
-    }
-
-    const CATEGORY_BAR_HTML = `
-              <button type="button" data-cat="All" onclick="setBrowseCategoryFilter('All')" title="전체" class="browse-cat-btn cat-ui-btn cat-theme-All is-selected px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs whitespace-nowrap shrink-0">전체</button>
-              <button type="button" data-cat="Music" onclick="setBrowseCategoryFilter('Music')" title="Music" class="browse-cat-btn cat-ui-btn cat-theme-Music px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">M</span>
-                <span class="hidden sm:inline">Music</span>
-              </button>
-              <button type="button" data-cat="Reading" onclick="setBrowseCategoryFilter('Reading')" title="Reading" class="browse-cat-btn cat-ui-btn cat-theme-Reading px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">R</span>
-                <span class="hidden sm:inline">Reading</span>
-              </button>
-              <button type="button" data-cat="Food" onclick="setBrowseCategoryFilter('Food')" title="Food" class="browse-cat-btn cat-ui-btn cat-theme-Food px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">F</span>
-                <span class="hidden sm:inline">Food</span>
-              </button>
-              <button type="button" data-cat="Training" onclick="setBrowseCategoryFilter('Training')" title="Training" class="browse-cat-btn cat-ui-btn cat-theme-Training px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">T</span>
-                <span class="hidden sm:inline">Training</span>
-              </button>
-              <button type="button" data-cat="Ordinary" onclick="setBrowseCategoryFilter('Ordinary')" title="Ordinary" class="browse-cat-btn cat-ui-btn cat-theme-Ordinary px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">O</span>
-                <span class="hidden sm:inline">Ordinary</span>
-              </button>
-              <button type="button" data-cat="etc" onclick="setBrowseCategoryFilter('etc')" title="etc" class="browse-cat-btn cat-ui-btn cat-theme-etc px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">E</span>
-                <span class="hidden sm:inline">etc</span>
-              </button>`;
-    document.querySelectorAll('[data-cat-bar]').forEach(el => { el.innerHTML = CATEGORY_BAR_HTML; });
 
     function formatDate(d) {
       if (!(d instanceof Date) || isNaN(d.getTime())) d = new Date();
@@ -1997,7 +2135,7 @@
       if (shouldOpen) {
         const label = document.getElementById('calendarBgMonthLabel');
         if (label) {
-          label.innerText = `${ymLabel(currentDate.getFullYear(), currentDate.getMonth() + 1)} 배경`;
+          label.innerText = `${currentDate.getFullYear()}년 ${currentDate.getMonth() + 1}월 배경`;
         }
       }
     }
@@ -2091,7 +2229,9 @@
     const PWA_BANNER_DISMISS_KEY = 'layer_replay_pwa_banner_hide_v1';
     let deferredPwaInstallPrompt = null;
 
-    const LOGO_LAYERS_SVG = `<g stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    function renderLayerReplayLogoSvg(sizeCls = 'w-full h-full') {
+      return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="${sizeCls}">
+        <g stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
           <path d="M50 64 L89 79 L50 94 L11 79 Z" fill="#ffffff"/>
           <path d="M50 52 L89 67 L50 82 L11 67 Z" fill="#ffffff"/>
           <path d="M50 40 L87 55 L50 70 L13 55 Z" fill="#ffffff"/>
@@ -2107,19 +2247,31 @@
         <circle cx="39" cy="28" r="3.8" fill="#ffffff"/><circle cx="39" cy="28" r="1.6" fill="#38bdf8"/>
         <circle cx="61" cy="28" r="3.8" fill="#ffffff"/><circle cx="61" cy="28" r="1.6" fill="#38bdf8"/>
         <path d="M35 48 L38.5 39.5 L61.5 39.5 L65 48 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.9" stroke-linejoin="round"/>
-        <path d="M46.8 44 Q50 46.8 53.2 44" stroke="#0c4a6e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-
-    function renderLayerReplayLogoSvg(sizeCls = 'w-full h-full') {
-      return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="${sizeCls}">
-        ${LOGO_LAYERS_SVG}
+        <path d="M46.8 44 Q50 46.8 53.2 44" stroke="#0c4a6e" stroke-width="2" fill="none" stroke-linecap="round"/>
       </svg>`;
     }
 
     function buildFullAppIconSvgMarkup() {
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100">
         <rect width="100" height="100" rx="22" fill="#1e2433"/>
         <g transform="translate(6, 5) scale(0.88)">
-          ${LOGO_LAYERS_SVG}
+          <g stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M50 64 L89 79 L50 94 L11 79 Z" fill="#ffffff"/>
+            <path d="M50 52 L89 67 L50 82 L11 67 Z" fill="#ffffff"/>
+            <path d="M50 40 L87 55 L50 70 L13 55 Z" fill="#ffffff"/>
+            <rect x="21" y="9" width="58" height="39" rx="9.5" fill="#ffffff"/>
+          </g>
+          <path d="M50 64 L89 79 L50 94 L11 79 Z" fill="#34d399" stroke="#059669" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M50 52 L89 67 L50 82 L11 67 Z" fill="#fb7185" stroke="#e11d48" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M50 40 L87 55 L50 70 L13 55 Z" fill="#fde047" stroke="#d97706" stroke-width="2.3" stroke-linejoin="round"/>
+          <rect x="21" y="9" width="58" height="39" rx="9.5" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+          <rect x="27" y="14.5" width="46" height="21" rx="5" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.7"/>
+          <line x1="28" y1="19.5" x2="72" y2="19.5" stroke="#fb7185" stroke-width="3.6"/>
+          <rect x="31.5" y="22.5" width="37" height="11" rx="5.5" fill="#1e293b"/>
+          <circle cx="39" cy="28" r="3.8" fill="#ffffff"/><circle cx="39" cy="28" r="1.6" fill="#38bdf8"/>
+          <circle cx="61" cy="28" r="3.8" fill="#ffffff"/><circle cx="61" cy="28" r="1.6" fill="#38bdf8"/>
+          <path d="M35 48 L38.5 39.5 L61.5 39.5 L65 48 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M46.8 44 Q50 46.8 53.2 44" stroke="#0c4a6e" stroke-width="2" fill="none" stroke-linecap="round"/>
         </g>
       </svg>`;
     }
@@ -2242,6 +2394,23 @@
       ta.remove();
     }
 
+    function downloadAppleTouchIconPng() {
+      const pngDataUrl = typeof window.generateLayerReplayIconPng === 'function'
+        ? window.generateLayerReplayIconPng(512, true)
+        : '';
+      if (!pngDataUrl) {
+        showToast('아이콘 이미지를 생성하지 못했습니다.', true);
+        return;
+      }
+      const a = document.createElement('a');
+      a.href = pngDataUrl;
+      a.download = 'apple-touch-icon.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('apple-touch-icon.png 파일이 저장되었습니다.');
+    }
+
     async function initBrandLogosAndPwa() {
       const logoHtml = renderLayerReplayLogoSvg('w-full h-full');
       const gateBadge = document.getElementById('gateLogoBadge');
@@ -2271,14 +2440,23 @@
         const fav = document.getElementById('faviconLink');
         if (fav) fav.href = svgDataUri;
 
-        const [png180, png192, png512] = await Promise.all([
-          renderSvgToPngDataUrl(svgDataUri, 180),
-          renderSvgToPngDataUrl(svgDataUri, 192),
-          renderSvgToPngDataUrl(svgDataUri, 512)
-        ]);
+        const syncGen = typeof window.generateLayerReplayIconPng === 'function'
+          ? window.generateLayerReplayIconPng
+          : null;
+
+        const [png180, png192, png512] = syncGen
+          ? [syncGen(180, true), syncGen(192, false), syncGen(512, true)]
+          : await Promise.all([
+              renderSvgToPngDataUrl(svgDataUri, 180),
+              renderSvgToPngDataUrl(svgDataUri, 192),
+              renderSvgToPngDataUrl(svgDataUri, 512)
+            ]);
 
         const apple = document.getElementById('appleTouchIconLink');
-        if (apple) apple.href = png180 || svgDataUri;
+        if (apple && png180) {
+          apple.removeAttribute('type');
+          apple.href = png180;
+        }
 
         const cleanUrl = window.location.href.split('#')[0].split('?')[0];
         const baseScope = cleanUrl.endsWith('/')
@@ -2858,7 +3036,7 @@
       { text: '기록하지 않은 생각은 바람처럼 흩어지지만, 적어 둔 문장은 다시 나를 일으키는 힘이 된다.', author: '레오나르도 다 빈치' }
     ];
 
-    const lrBoot = function() {
+    window.onload = function() {
       initBrandLogosAndPwa();
       initThemeMode();
       initQuickActionSvgIcons();
@@ -2950,15 +3128,6 @@
         }
       });
     };
-
-    // 외부 리소스(글꼴·아이콘) 로드를 기다리지 않고 DOM이 준비되는 즉시 시작합니다.
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', lrBoot);
-    } else {
-      lrBoot();
-    }
-    // 글꼴·아이콘이 늦게 도착해 헤더 높이가 달라질 수 있으므로 로드 완료 후 레이아웃만 재보정합니다.
-    window.addEventListener('load', function() { adjustFixedLayoutOffsets(); });
 
     function jumpToTodaySmart() {
       const today = new Date();
@@ -3210,8 +3379,89 @@
     }
 
     async function requestVerifyAdminFromServer(passcode, timeoutMs = 12000) {
-      // 암호가 주소에 남지 않도록 POST로만 전송
-      return await sendPostActionToSheet(attachAuthParams({ action: 'verifyAdmin', passcode }), timeoutMs);
+      const paramsObj = attachAuthParams({ action: 'verifyAdmin', passcode });
+      const sep = DEFAULT_SHEET_URL.includes('?') ? '&' : '?';
+      const qs = new URLSearchParams({ ...paramsObj, _t: String(Date.now()) });
+      const url = `${DEFAULT_SHEET_URL}${sep}${qs.toString()}`;
+
+      try {
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const tId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+        const res = await fetch(url, {
+          method: 'GET',
+          mode: 'cors',
+          credentials: 'omit',
+          redirect: 'follow',
+          signal: controller ? controller.signal : undefined
+        });
+        if (tId) clearTimeout(tId);
+        if (res && res.ok) {
+          const text = await res.text();
+          if (text && !text.trim().startsWith('<')) {
+            try { return JSON.parse(text); } catch (e) {}
+          }
+        }
+      } catch (e) {}
+
+      return await sendJsonpRequest(paramsObj, timeoutMs);
+    }
+
+    async function verifyExistingSessionWithServer(interactiveOnInvalid = false) {
+      if (!adminSession.token) return false;
+      if (adminSession.expiresAt > 0 && Date.now() >= Number(adminSession.expiresAt)) {
+        if (interactiveOnInvalid) forceLockAndPromptLogin('세션이 만료되었습니다. 다시 로그인해 주세요.');
+        else persistSessionRecord(null);
+        return false;
+      }
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        return true;
+      }
+      const needRenew = adminSession.expiresAt > 0 && (Number(adminSession.expiresAt) - Date.now()) <= SESSION_RENEW_WINDOW_MS;
+      try {
+        const res = await sendActionToSheet(
+          attachAuthParams({ action: needRenew ? 'refreshSession' : 'verifyAdmin' }),
+          12000
+        );
+        if (res && res.verified === true && res.sessionToken) {
+          applyServerAuthPayload(res);
+          return true;
+        }
+        if (isServerAuthDenied(res)) {
+          if (interactiveOnInvalid) {
+            forceLockAndPromptLogin(res.message || '세션이 만료되어 다시 인증해 주세요.');
+          } else {
+            persistSessionRecord(null);
+            applyAuthUi();
+          }
+          return false;
+        }
+        return true;
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function handleGatePasscodeAutoInput() {
+      if (gateAutoVerifyTimer) {
+        clearTimeout(gateAutoVerifyTimer);
+        gateAutoVerifyTimer = null;
+      }
+      const errEl = document.getElementById('gateErrorMsg');
+      if (errEl) errEl.classList.add('hidden');
+
+      const fakeIdInput = document.getElementById('gateFakeIdInput');
+      if (fakeIdInput && !gateFakeIdTypedByHuman && fakeIdInput.value) {
+        fakeIdInput.value = '';
+      }
+      const passcode = (document.getElementById('gatePasscodeInput')?.value || '').trim();
+      if (!passcode || isAdminLoggedIn()) return;
+
+      if (passcode.length >= 4) {
+        gateAutoVerifyTimer = setTimeout(() => {
+          gateAutoVerifyTimer = null;
+          verifyAndUnlockGate(true);
+        }, 280);
+      }
     }
 
     async function handleSecurityGateSubmit(event) {
@@ -3273,7 +3523,17 @@
         persistSessionRecord({ token: tok, expiresAt: exp, deviceId: devId });
 
         if (errEl) errEl.classList.add('hidden');
-        resetAndBlurGateInputs(fakeIdInput, passInput);
+        if (fakeIdInput) {
+          fakeIdInput.value = '';
+          fakeIdInput.setAttribute('readonly', 'readonly');
+          fakeIdInput.style.pointerEvents = 'none';
+          fakeIdInput.blur();
+        }
+        if (passInput) {
+          passInput.value = '';
+          passInput.style.pointerEvents = 'none';
+          passInput.blur();
+        }
         applyAuthUi();
         syncFromSheet(false);
         showToast('잠금이 해제되었습니다.');
@@ -3376,13 +3636,10 @@
       }
 
       if (monthSticky && monthSection && !monthSection.classList.contains('hidden')) {
-        monthSticky.style.top = `${headerH}px`;
+        monthSticky.style.top = '';
         if (monthDetail) {
-          const detailDocTop = monthDetail.getBoundingClientRect().top + window.scrollY;
-          const monthStickyBottom = headerH + monthSticky.offsetHeight;
-          const neededMonthPad = Math.max(0, Math.round(monthStickyBottom + 10 - detailDocTop));
-          monthDetail.style.paddingTop = `${neededMonthPad}px`;
-          monthDetail.style.minHeight = 'calc(100dvh - 40px)';
+          monthDetail.style.paddingTop = '0px';
+          monthDetail.style.minHeight = '';
         }
       }
     }
@@ -3404,7 +3661,17 @@
 
       if (admin) {
         gateFakeIdTypedByHuman = false;
-        resetAndBlurGateInputs(fakeIdInput, passInput);
+        if (fakeIdInput) {
+          fakeIdInput.value = '';
+          fakeIdInput.setAttribute('readonly', 'readonly');
+          fakeIdInput.style.pointerEvents = 'none';
+          fakeIdInput.blur();
+        }
+        if (passInput) {
+          passInput.value = '';
+          passInput.style.pointerEvents = 'none';
+          passInput.blur();
+        }
         if (document.activeElement && typeof document.activeElement.blur === 'function') {
           document.activeElement.blur();
         }
@@ -3437,7 +3704,19 @@
       } else {
         postUnlockTapGuardUntil = 0;
         gateFakeIdTypedByHuman = false;
-        showLockedGate(gateOverlay, fakeIdInput);
+        if (gateOverlay) {
+          gateOverlay.classList.remove('hidden');
+          gateOverlay.style.display = '';
+          gateOverlay.style.visibility = '';
+          gateOverlay.style.opacity = '';
+          gateOverlay.style.zIndex = '';
+          gateOverlay.style.pointerEvents = '';
+        }
+        if (fakeIdInput) {
+          fakeIdInput.value = '';
+          fakeIdInput.setAttribute('readonly', 'readonly');
+          fakeIdInput.style.pointerEvents = '';
+        }
         if (passInput) {
           passInput.value = '';
           passInput.style.pointerEvents = '';
@@ -3568,7 +3847,7 @@
       const y = albumViewDate.getFullYear();
       const m = albumViewDate.getMonth() + 1;
       const ym = `${y}-${String(m).padStart(2, '0')}`;
-      if (titleEl) titleEl.innerText = albumShowAll ? '전체 추억 앨범' : `${ymLabel(y, m)} 추억 앨범`;
+      if (titleEl) titleEl.innerText = albumShowAll ? '전체 추억 앨범' : `${y}년 ${m}월 추억 앨범`;
       if (toggleBtn) toggleBtn.innerText = albumShowAll ? '이달 보기' : '전체 보기';
 
       const items = entries.filter(e => {
@@ -3762,7 +4041,19 @@
       isGateVerifying = false;
       gateFakeIdTypedByHuman = false;
       if (errEl) errEl.classList.add('hidden');
-      showLockedGate(gateOverlay, fakeIdInput);
+      if (gateOverlay) {
+        gateOverlay.classList.remove('hidden');
+        gateOverlay.style.display = '';
+        gateOverlay.style.visibility = '';
+        gateOverlay.style.opacity = '';
+        gateOverlay.style.zIndex = '';
+        gateOverlay.style.pointerEvents = '';
+      }
+      if (fakeIdInput) {
+        fakeIdInput.value = '';
+        fakeIdInput.setAttribute('readonly', 'readonly');
+        fakeIdInput.style.pointerEvents = '';
+      }
       if (passInput) {
         passInput.value = '';
         passInput.style.pointerEvents = '';
@@ -3853,7 +4144,7 @@
       rerenderCurrentBrowseViews();
 
       try {
-        const res = await sendWriteActionToSheet(attachAuthParams({
+        const res = await sendActionToSheet(attachAuthParams({
           action: 'toggleLike',
           entryId: eid,
           author: visitorClientId
@@ -3904,7 +4195,7 @@
       showToast('댓글이 등록되었습니다.');
 
       try {
-        const res = await sendWriteActionToSheet(attachAuthParams({
+        const res = await sendActionToSheet(attachAuthParams({
           action: 'addComment',
           id: newComment.id,
           entryId: newComment.entryId,
@@ -3925,7 +4216,7 @@
       showToast('댓글이 삭제되었습니다.');
 
       try {
-        const res = await sendWriteActionToSheet(attachAuthParams({
+        const res = await sendActionToSheet(attachAuthParams({
           action: 'deleteComment',
           id: String(commentId)
         }), 12000);
@@ -4022,8 +4313,6 @@
       } catch (e) {}
     }
 
-    let silentSyncActive = false; // 로컬 캐시가 있을 때 자동 동기화는 화면을 가리지 않음
-
     function setDbLoadingIndicator(isLoading) {
       const overlay = document.getElementById('dbLoadingModalOverlay');
       if (!overlay) return;
@@ -4033,7 +4322,7 @@
 
     function updateSyncStatusDot(state, tooltipMsg) {
       const dot = document.getElementById('syncStatusDot');
-      setDbLoadingIndicator(state === 'syncing' && !silentSyncActive);
+      setDbLoadingIndicator(state === 'syncing');
       if (!dot) return;
       if (tooltipMsg) dot.title = tooltipMsg;
       if (state === 'syncing') {
@@ -4470,7 +4759,7 @@
         startStr = `${y}-${String(m + 1).padStart(2, '0')}-01`;
         endStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
         if (periodLabel) {
-          periodLabel.innerText = ymLabel(y, m + 1);
+          periodLabel.innerText = `${y}년 ${m + 1}월`;
         }
       }
 
@@ -4495,7 +4784,7 @@
       const dayKor = ['일', '월', '화', '수', '목', '금', '토'];
       listEl.innerHTML = items.map(item => {
         const dObj = parseLocalDateStr(item.date);
-        const dateBadge = `${mdLabel(dObj)} (${dayKor[dObj.getDay()]})`;
+        const dateBadge = `${dObj.getMonth() + 1}월 ${dObj.getDate()}일 (${dayKor[dObj.getDay()]})`;
         const isCustom = isCustomMaximByThreshold(item.content);
         const typeBadge = isCustom
           ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">✨ 직접 필사</span>`
@@ -4659,7 +4948,7 @@
 
       try {
         const newId = 'sq_' + Date.now();
-        const res = await sendWriteActionToSheet(attachAuthParams({
+        const res = await sendActionToSheet(attachAuthParams({
           action: 'addQuote',
           id: newId,
           text: text,
@@ -4798,7 +5087,7 @@
         saveLocalEntries();
         updateMaximSaveButtonStyle(true);
 
-        const saveRes = await sendWriteActionToSheet(attachAuthParams({
+        const saveRes = await sendActionToSheet(attachAuthParams({
           action: isEdit ? 'edit' : 'add',
           id: maximEntry.id,
           date: maximEntry.date,
@@ -4833,7 +5122,7 @@
           }
           const newQuoteId = 'sq_' + Date.now();
           try {
-            const qRes = await sendWriteActionToSheet(attachAuthParams({
+            const qRes = await sendActionToSheet(attachAuthParams({
               action: 'addQuote',
               id: newQuoteId,
               text: quoteBody,
@@ -5132,12 +5421,6 @@
       return await sendJsonpRequest(paramsObj, timeoutMs);
     }
 
-    // 쓰기 작업 전용: POST로만 전송합니다. (주소 길이 제한 없음, 토큰·본문이 주소에 남지 않음,
-    // 응답 오류 시 JSONP로 같은 요청을 다시 보내지 않아 중복 저장을 막습니다.)
-    async function sendWriteActionToSheet(paramsObj, timeoutMs = 15000) {
-      return await sendPostActionToSheet(paramsObj, timeoutMs);
-    }
-
     async function sendPostActionToSheet(paramsObj, timeoutMs = 25000) {
       const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
       const timerId = controller && timeoutMs > 0 ? setTimeout(() => controller.abort(), timeoutMs) : null;
@@ -5219,9 +5502,9 @@
       return await sendActionToSheet(attachAuthParams(actionParams), timeoutMs);
     }
 
-    function mergeRecentEntriesIntoCache(recentList, windowDays = 15) {
+    function mergeRecentEntriesIntoCache(recentList) {
       if (!Array.isArray(recentList) || recentList.length === 0) return;
-      const cutoffDate = new Date(Date.now() - windowDays * 24 * 60 * 60 * 1000);
+      const cutoffDate = new Date(Date.now() - 15 * 24 * 60 * 60 * 1000);
       const cutoffYmd = formatDate(cutoffDate);
       const todayMd = formatDate(new Date()).slice(5, 10);
 
@@ -5258,27 +5541,6 @@
         renderMaximLibraryList();
         if (maximModalTab === 'sequential') renderSequentialMaxims();
       }
-    }
-
-    // bootstrap 응답의 interactions/quotes를 로컬 상태에 반영합니다. 변경이 있으면 true.
-    function applyBootstrapSecondary(raw, prevInterSig, prevQuotesSig) {
-      let changed = false;
-      if (computeInteractionsSignature(raw.interactions) !== prevInterSig) {
-        interactions = raw.interactions;
-        saveLocalInteractions();
-        changed = true;
-      }
-      const normalizedQuotes = raw.quotes.map(q => ({
-        id: String(q.id || ''),
-        text: String(q.text || '').trim(),
-        author: String(q.author || '').trim()
-      })).filter(q => q.text);
-      if (computeQuotesSignature(normalizedQuotes) !== prevQuotesSig) {
-        sheetQuotes = normalizedQuotes;
-        saveLocalSheetQuotes();
-        changed = true;
-      }
-      return changed;
     }
 
     async function syncFullArchiveInBackground() {
@@ -5371,7 +5633,6 @@
       }
 
       const useFastRecent = !manual;
-      silentSyncActive = !manual && entries.length > 0;
       updateSyncStatusDot('syncing', useFastRecent ? '최근 기록 우선 동기화 중...' : '전체 구글 시트 DB 불러오는 중...');
 
       try {
@@ -5382,17 +5643,10 @@
 
         const todayMd = formatDate(new Date()).slice(5, 10);
         const fastDays = entries.length > 0 ? 15 : 30;
-        const recentParams = { md: todayMd, days: fastDays };
-        let raw;
-        if (useFastRecent) {
-          // 최근 기록 + 반응 + 명언을 서버 1회 호출로 받습니다. (구버전 서버면 getRecent로 자동 대체)
-          raw = await fetchSheetActionPayload({ action: 'bootstrap', ...recentParams }, 10000);
-          if (raw && !Array.isArray(raw) && raw.status === 'error') {
-            raw = await fetchSheetActionPayload({ action: 'getRecent', ...recentParams }, 10000);
-          }
-        } else {
-          raw = await fetchSheetActionPayload({ action: 'get' }, 10000);
-        }
+        let raw = await fetchSheetActionPayload(
+          useFastRecent ? { action: 'getRecent', md: todayMd, days: fastDays } : { action: 'get' },
+          10000
+        );
         if (isServerAuthDenied(raw)) {
           forceLockAndPromptLogin(raw.message);
           return;
@@ -5414,7 +5668,7 @@
         }
 
         if (isPartial) {
-          mergeRecentEntriesIntoCache(parsed, Number(raw && raw.days) || 15);
+          mergeRecentEntriesIntoCache(parsed);
           if (computeEntriesSignature(entries) !== prevEntriesSig) hasAnyDataChanged = true;
         } else if (parsed.length > 0) {
           if (computeEntriesSignature(parsed) !== prevEntriesSig) {
@@ -5426,12 +5680,6 @@
 
         // 1차 일기 데이터 반영 후 로딩 모달은 즉시 닫아 화면 조작 지연을 줄입니다.
         setDbLoadingIndicator(false);
-
-        // bootstrap 응답에 함께 온 반응·명언을 즉시 반영 (별도 서버 호출 불필요)
-        const bootstrapSecondary = Boolean(raw && !Array.isArray(raw) && Array.isArray(raw.interactions) && Array.isArray(raw.quotes));
-        if (bootstrapSecondary && applyBootstrapSecondary(raw, prevInterSig, prevQuotesSig)) {
-          hasAnyDataChanged = true;
-        }
 
         if (hasAnyDataChanged) {
           rerenderActiveViewsAfterSync(manual);
@@ -5446,13 +5694,11 @@
           showToast(`전체 동기화 완료 (${entries.length}건)`);
         } else {
           updateSyncStatusDot('ok', isPartial ? '최근 기록 동기화됨 · 전체 기록 백그라운드 병합 중' : `구글 시트 연결됨 (${entries.length}건)`);
-          if (!bootstrapSecondary) {
-            setTimeout(() => {
-              syncSecondarySheetData(prevInterSig, prevQuotesSig).then(secChanged => {
-                if (secChanged) rerenderActiveViewsAfterSync(false);
-              }).catch(() => {});
-            }, 400);
-          }
+          setTimeout(() => {
+            syncSecondarySheetData(prevInterSig, prevQuotesSig).then(secChanged => {
+              if (secChanged) rerenderActiveViewsAfterSync(false);
+            }).catch(() => {});
+          }, 400);
 
           if (isPartial) {
             fullArchiveSyncTimer = setTimeout(() => {
@@ -5464,7 +5710,6 @@
         updateSyncStatusDot('error', `동기화 실패: ${err.message}`);
         if (manual) showToast(`동기화 실패: ${err.message}`, true);
       } finally {
-        silentSyncActive = false;
         icons.forEach(ic => ic.classList.remove('fa-spin'));
         setDbLoadingIndicator(false);
       }
@@ -5605,9 +5850,9 @@
         const sM = sunday.getMonth() + 1, sD = sunday.getDate();
         const eM = saturday.getMonth() + 1, eD = saturday.getDate();
         if (sM === eM) {
-          rangeEl.innerText = `${mdLabel(sunday)} ~ ${mdLabel(saturday)}`;
+          rangeEl.innerText = `${sM}월 ${sD}일 ~ ${eD}일`;
         } else {
-          rangeEl.innerText = `${mdLabel(sunday)} ~ ${mdLabel(saturday)}`;
+          rangeEl.innerText = `${sM}월 ${sD}일 ~ ${eM}월 ${eD}일`;
         }
       }
 
@@ -5900,7 +6145,7 @@
       const quickEmojis = getDayQuickEmojis(selectedDateStr);
       const joinedEmojis = formatQuickEmojisJoined(quickEmojis);
       const quickSuffix = joinedEmojis ? ` ${joinedEmojis}` : '';
-      if (titleEl) titleEl.innerHTML = `${mdLabel(selDateObj)} (${dowStr}) 기록${quickSuffix}`;
+      if (titleEl) titleEl.innerHTML = `${parseInt(m)}월 ${parseInt(d)}일 (${dowStr}) 기록${quickSuffix}`;
 
       const items = getFilteredNormalEntriesForDate(selectedDateStr);
       if (metaBadgesEl) {
@@ -5997,7 +6242,7 @@
         const lunar = solarStrToLunar(datePart);
         if (lunar) {
           previewBox.classList.remove('hidden');
-          previewText.innerText = `선택한 양력(${mdLabel(parseLocalDateStr(datePart))})은 음력 ${lunar.isLeap ? '윤' : ''}${lunar.month}.${lunar.day}이며, 매년 음력 ${lunar.month}.${lunar.day}에 표시됩니다.`;
+          previewText.innerText = `선택한 양력(${datePart})은 음력 ${lunar.isLeap ? '윤' : ''}${lunar.month}월 ${lunar.day}일이며, 매년 음력 ${lunar.month}월 ${lunar.day}일에 표시됩니다.`;
           return;
         }
       }
@@ -6505,9 +6750,20 @@
           fileName: extractFileNameFromEntry({ file: data.file || '' })
         });
 
-        upsertEntryAndReturn(entryObj, isEdit ? entries.findIndex(e => String(e.id) === entryObj.id) : -1);
+        if (isEdit) {
+          const idx = entries.findIndex(e => String(e.id) === entryObj.id);
+          if (idx !== -1) entries[idx] = entryObj;
+        } else {
+          entries.push(entryObj);
+        }
 
-        const res = await sendWriteActionToSheet(attachAuthParams({
+        saveLocalEntries();
+        selectedDateStr = entryObj.date;
+        currentDate = parseLocalDateStr(entryObj.date);
+        resetWriteForm(false);
+        switchTab(lastBrowseMode);
+
+        const res = await sendActionToSheet(attachAuthParams({
           action: isEdit ? 'edit' : 'add',
           id: entryObj.id,
           date: entryObj.date,
@@ -6805,7 +7061,7 @@
           ? originalEditFileUrl
           : '';
 
-        const saveRes = await sendWriteActionToSheet(attachAuthParams({
+        const saveRes = await sendActionToSheet(attachAuthParams({
           action: editId ? 'edit' : 'add',
           id: entryObj.id,
           date: entryObj.date,
@@ -6823,7 +7079,18 @@
         }
         applyServerAuthPayload(saveRes);
 
-        upsertEntryAndReturn(entryObj, editId ? entries.findIndex(e => String(e.id) === String(editId)) : -1);
+        if (editId) {
+          const idx = entries.findIndex(e => String(e.id) === String(editId));
+          if (idx !== -1) entries[idx] = entryObj;
+        } else {
+          entries.push(entryObj);
+        }
+
+        saveLocalEntries();
+        selectedDateStr = entryObj.date;
+        currentDate = parseLocalDateStr(entryObj.date);
+        resetWriteForm(false);
+        switchTab(lastBrowseMode);
         if (isAnniversary) {
           showToast(anniversaryType === 'LUNAR' && lunarObj
             ? `음력 기념일(음력 ${lunarObj.month}.${lunarObj.day})이 저장되었습니다.`
@@ -6902,7 +7169,7 @@
       }
 
       try {
-        const res = await sendWriteActionToSheet(attachAuthParams({
+        const res = await sendActionToSheet(attachAuthParams({
           action: 'delete',
           id: String(id),
           fileUrl: targetFileUrl
@@ -7032,7 +7299,7 @@
       const year = statsViewDate.getFullYear();
       const month = statsViewDate.getMonth();
       const ymPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
-      if (titleEl) titleEl.innerText = `${ymLabel(year, month + 1)} 리포트`;
+      if (titleEl) titleEl.innerText = `${year}년 ${month + 1}월 리포트`;
 
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const today = new Date();
@@ -7267,7 +7534,7 @@
             cells.push(`<button type="button" title="${escapeHtml(tip)}" onclick="closeStatsModal(); jumpToMonthDate('${dStr}')" class="w-2.5 h-2.5 rounded-[2px] ${cellCls} hover:scale-125 transition cursor-pointer"></button>`);
           }
 
-          let insightText = `${ymLabel(year, month + 1)} 총 ${totalNormal}건의 기록과 ${totalTrain}회의 운동 층(Layer)이 쌓였습니다.`;
+          let insightText = `${year}년 ${month + 1}월 총 ${totalNormal}건의 기록과 ${totalTrain}회의 운동 층(Layer)이 쌓였습니다.`;
           if (totalNormal > 0) {
             const catWeatherMap = {};
             normalEntries.forEach(ev => {
@@ -7413,7 +7680,7 @@
       if (!chip || !label) return;
       if (searchMonthFilter && /^\d{4}-\d{2}$/.test(searchMonthFilter)) {
         const [y, m] = searchMonthFilter.split('-');
-        label.innerText = ymLabel(y, parseInt(m, 10));
+        label.innerText = `${y}년 ${parseInt(m, 10)}월`;
         chip.classList.remove('hidden');
       } else {
         chip.classList.add('hidden');
@@ -8308,47 +8575,7 @@
       updateBgmSleepTimerUi();
     }
 
-function resetAndBlurGateInputs(fakeIdInput, passInput) {
-        if (fakeIdInput) {
-          fakeIdInput.value = '';
-          fakeIdInput.setAttribute('readonly', 'readonly');
-          fakeIdInput.style.pointerEvents = 'none';
-          fakeIdInput.blur();
-        }
-        if (passInput) {
-          passInput.value = '';
-          passInput.style.pointerEvents = 'none';
-          passInput.blur();
-        }
-}
-
-function showLockedGate(gateOverlay, fakeIdInput) {
-        if (gateOverlay) {
-          gateOverlay.classList.remove('hidden');
-          gateOverlay.style.display = '';
-          gateOverlay.style.visibility = '';
-          gateOverlay.style.opacity = '';
-          gateOverlay.style.zIndex = '';
-          gateOverlay.style.pointerEvents = '';
-        }
-        if (fakeIdInput) {
-          fakeIdInput.value = '';
-          fakeIdInput.setAttribute('readonly', 'readonly');
-          fakeIdInput.style.pointerEvents = '';
-        }
-}
-
-    function upsertEntryAndReturn(entryObj, idx) {
-  if (idx !== -1) entries[idx] = entryObj;
-  else entries.push(entryObj);
-        saveLocalEntries();
-        selectedDateStr = entryObj.date;
-        currentDate = parseLocalDateStr(entryObj.date);
-        resetWriteForm(false);
-        switchTab(lastBrowseMode);
-}
-
-function escapeHtml(text) {
+    function escapeHtml(text) {
       if (text === null || text === undefined) return '';
       return String(text)
         .replace(/&/g, '&amp;')
