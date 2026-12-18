@@ -4475,10 +4475,13 @@
       const isOrdinaryCommuteOrHoliday =
         String(item.category || '').trim() === 'Ordinary' &&
         (em === '🚗' || em === '👟' || em === '🎉');
+      // 운동(Training) 빠른 기록은 카테고리 배지(💪)가 이미 있으므로 달리기 아이콘 배지를 중복 표시하지 않음
+      const isTrainingQuick =
+        String(item.category || '').trim() === 'Training' && (em === '🏃_AM' || em === '🏃_PM');
       let quickBadgeHtml = '';
       if (em && !isOrdinaryCommuteOrHoliday) {
         bodyText = bodyText.replace(/^(🏃|🚗|👟|👣|🚶‍♂?|🎉|도보\s*출근)\s*/, '').trim();
-        quickBadgeHtml = `<span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-stone-100 border border-stone-200/80 shrink-0">${renderQuickTokenHtml(em, 'w-3.5 h-3.5')}</span>`;
+        if (!isTrainingQuick) quickBadgeHtml = `<span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-stone-100 border border-stone-200/80 shrink-0">${renderQuickTokenHtml(em, 'w-3.5 h-3.5')}</span>`;
       }
       return {
         categoryBadgeHtml,
