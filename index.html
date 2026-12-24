@@ -961,6 +961,19 @@
 
   <!-- Main Content -->
   <main id="mainContent" class="max-w-4xl mx-auto px-3 sm:px-4 pt-[58px] pb-6 w-full flex-1 flex flex-col gap-3">
+    <!-- 아직 서버로 보내지 못한 기록 -->
+    <div id="pendingBar" class="hidden mt-1.5 rounded-2xl border border-amber-200 bg-amber-50 px-3 py-2 flex items-center justify-between gap-2">
+      <p class="min-w-0 text-[11px] sm:text-xs font-semibold text-amber-800 leading-snug"><i class="fa-solid fa-cloud-arrow-up mr-1"></i><span id="pendingBarText"></span></p>
+      <button type="button" onclick="flushPendingOps()" class="shrink-0 px-2.5 py-1 rounded-lg bg-amber-500 text-stone-900 text-[11px] font-bold">지금 보내기</button>
+    </div>
+
+    <!-- 음력 기념일 확인 -->
+    <div id="lunarCheckCard" class="hidden mt-1.5 rounded-2xl border border-indigo-200/80 bg-white p-3 space-y-2">
+      <p class="text-xs font-bold text-stone-800"><i class="fa-solid fa-moon text-indigo-600 mr-1"></i>음력 기념일을 확인해 주세요</p>
+      <p class="text-[11px] text-stone-500 leading-relaxed">예전 음력 계산이 하루씩 틀린 날이 있었습니다. 어느 쪽이 맞는지 눌러 주세요.</p>
+      <div id="lunarCheckList" class="space-y-1.5"></div>
+    </div>
+
     <div id="pwaInstallBanner" class="hidden mt-1.5 bg-white rounded-2xl border border-amber-300/80 shadow-2xs px-3 py-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
@@ -1219,7 +1232,19 @@
               </div>
               <span id="writeCharCounter" class="text-[10px] sm:text-[11px] text-stone-400 tabular-nums ml-auto">0자 (공백 제외 0자)</span>
             </div>
-            <textarea id="writeContent" rows="3" oninput="handleWriteContentInput()" required placeholder="기억하고 싶은 순간, 생각, 감상을 자유롭게 적어주세요... (#해시태그 지원)" class="w-full border border-stone-300 rounded-xl p-2.5 text-xs sm:text-[13px] text-stone-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-stone-800 resize-none"></textarea>
+            <textarea id="writeContent" rows="3" oninput="handleWriteContentInput()" required placeholder="기억하고 싶은 순간, 생각, 감상을 자유롭게 적어주세요... (예: 어제 저녁 친구랑 파스타 먹음)" class="w-full border border-stone-300 rounded-xl p-2.5 text-xs sm:text-[13px] text-stone-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-stone-800 resize-none"></textarea>
+            <!-- 말하듯 입력 제안 -->
+            <div id="quickFillBox" class="hidden mt-1">
+              <button type="button" id="quickFillBtn" onclick="applyQuickFill()" class="hidden w-full px-2.5 py-2 rounded-xl border border-dashed border-amber-400 bg-amber-50 hover:bg-amber-100 text-left flex items-center gap-2 transition active:scale-[0.99]">
+                <i class="fa-solid fa-wand-magic-sparkles text-amber-600 text-xs shrink-0"></i>
+                <span class="min-w-0 flex-1">
+                  <span id="quickFillText" class="block text-xs font-bold text-amber-800 break-words"></span>
+                  <span id="quickFillBody" class="block text-[11px] text-stone-500 truncate"></span>
+                </span>
+                <span class="shrink-0 px-2 py-1 rounded-lg bg-amber-500 text-stone-900 text-[11px] font-bold">채우기</span>
+              </button>
+              <button type="button" id="quickFillUndoBtn" onclick="undoQuickFill()" class="hidden px-2 py-1 rounded-lg text-[11px] font-semibold text-stone-500 hover:text-stone-800 underline">방금 채운 것 되돌리기</button>
+            </div>
             <div class="mt-1 flex items-center gap-1.5 overflow-x-auto pb-0.5">
               <button type="button" onclick="insertHashtagAtCursor('#')" class="px-2 py-0.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-[11px] font-bold shrink-0 transition active:scale-95" title="해시태그 기호(#) 삽입">
                 # 태그
@@ -1954,6 +1979,7 @@
     const AUTH_IDB_DB_NAME = 'layer_replay_auth_db_v1';
     const AUTH_IDB_STORE_NAME = 'auth_store';
     const SESSION_RENEW_WINDOW_MS = 1000 * 60 * 60 * 24 * 7;
+    const AUTH_LOGGED_OUT_KEY = 'layer_replay_logged_out_v1'; // 직접 로그아웃한 뒤 남은 사본으로 되살아나지 않게 하는 표시
     const memoryAuthFallback = {};
 
     let entries = [];
@@ -1962,6 +1988,7 @@
     let currentCategoryFilter = 'All';
     let lastBrowseMode = 'view';
     let isSubmitting = false;
+    let isAttachmentPreparing = false;
     let pendingUploadFile = null;
     let originalEditFileUrl = '';
     let originalEditQuickEmoji = '';
@@ -2590,7 +2617,14 @@
       });
     }
 
-    async function writeAuthIdb(val) {
+    // 저장과 삭제가 뒤바뀌지 않도록 차례대로 처리합니다.
+    let authIdbChain = Promise.resolve();
+    function writeAuthIdb(val) {
+      authIdbChain = authIdbChain.then(() => runAuthIdbWrite(val));
+      return authIdbChain;
+    }
+
+    async function runAuthIdbWrite(val) {
       try {
         const db = await openAuthIdb();
         if (!db) return;
@@ -2608,6 +2642,7 @@
     }
 
     async function readAuthIdb() {
+      if (readAuthStorage('local', AUTH_LOGGED_OUT_KEY) === '1') return null;
       try {
         const db = await openAuthIdb();
         if (!db) return null;
@@ -2668,6 +2703,7 @@
       const devId = ensureClientDeviceId();
       if (!record || !record.token) {
         adminSession = { loggedIn: false, token: '', expiresAt: 0, deviceId: devId };
+        writeAuthStorage('local', AUTH_LOGGED_OUT_KEY, '1');
         removeAuthStorage('local', AUTH_SESSION_STORAGE_KEY);
         removeAuthStorage('session', AUTH_SESSION_STORAGE_KEY);
         clearAuthCookie();
@@ -2676,6 +2712,7 @@
         return;
       }
 
+      removeAuthStorage('local', AUTH_LOGGED_OUT_KEY);
       const cleanRecord = {
         token: String(record.token).trim(),
         expiresAt: Number(record.expiresAt || 0),
@@ -2697,6 +2734,7 @@
 
     function restoreSessionFromStores() {
       const devId = ensureClientDeviceId();
+      if (readAuthStorage('local', AUTH_LOGGED_OUT_KEY) === '1') return { token: '', expiresAt: 0, deviceId: devId };
       for (const st of ['local', 'session']) {
         const parsed = parseValidSessionRecord(readAuthStorage(st, AUTH_SESSION_STORAGE_KEY));
         if (parsed) return parsed;
@@ -2710,13 +2748,20 @@
 
     function applyServerAuthPayload(res) {
       if (!res || typeof res !== 'object') return;
-      if (res.sessionToken) {
-        persistSessionRecord({
-          token: res.sessionToken,
-          expiresAt: res.expiresAt || adminSession.expiresAt || 0,
-          deviceId: res.deviceId || ensureClientDeviceId()
-        });
-      }
+      if (res.apiVersion) serverApiVersion = Number(res.apiVersion) || serverApiVersion;
+      // 로그아웃한 뒤 늦게 도착한 응답이 로그인을 되살리지 못하게, 지금 쓰는 토큰의 응답만 받아들입니다.
+      if (!res.sessionToken || !adminSession.token || res.sessionToken !== adminSession.token) return;
+      persistSessionRecord({
+        token: res.sessionToken,
+        expiresAt: res.expiresAt || adminSession.expiresAt || 0,
+        deviceId: res.deviceId || ensureClientDeviceId()
+      });
+    }
+
+    // 요청을 보낸 뒤 로그아웃하거나 새로 로그인했으면, 그 응답은 버립니다.
+    function assertSameSession(paramsObj) {
+      if (paramsObj.action === 'logout' || paramsObj.action === 'verifyAdmin' || !paramsObj.sessionToken) return;
+      if (paramsObj.sessionToken !== adminSession.token) throw new Error('로그인 상태가 바뀌어 이전 요청을 취소했습니다.');
     }
 
     function isServerAuthDenied(res) {
@@ -2769,68 +2814,88 @@
       } catch (e) {}
     }
 
-    const LUNAR_INFO_2020_2035 = {
-      2020: { start: [2020, 0, 25], leap: 4,  months: [29,30,30,29,30,29,30,29,30,29,30,29], leapDays: 29 },
-      2021: { start: [2021, 1, 12], leap: 0,  months: [30,29,30,29,30,30,29,30,29,30,29,30], leapDays: 0 },
-      2022: { start: [2022, 1, 1],  leap: 0,  months: [29,30,29,30,29,30,30,29,30,30,29,30], leapDays: 0 },
-      2023: { start: [2023, 0, 22], leap: 2,  months: [30,29,29,30,29,30,30,29,30,30,29,30], leapDays: 29 },
-      2024: { start: [2024, 1, 10], leap: 0,  months: [29,30,29,29,30,29,30,29,30,30,30,29], leapDays: 0 },
-      2025: { start: [2025, 0, 29], leap: 6,  months: [30,29,30,29,29,30,29,30,29,30,30,30], leapDays: 29 },
-      2026: { start: [2026, 1, 17], leap: 0,  months: [29,30,30,29,30,29,29,30,29,30,30,29], leapDays: 0 },
-      2027: { start: [2027, 1, 6],  leap: 0,  months: [30,29,30,29,30,29,29,30,29,30,29,30], leapDays: 0 },
-      2028: { start: [2028, 0, 26], leap: 5,  months: [30,30,29,30,29,30,29,29,30,29,30,30], leapDays: 29 },
-      2029: { start: [2029, 1, 13], leap: 0,  months: [30,30,29,30,30,29,30,29,29,30,29,30], leapDays: 0 },
-      2030: { start: [2030, 1, 3],  leap: 0,  months: [29,30,29,30,30,29,30,30,29,29,30,29], leapDays: 0 },
-      2031: { start: [2031, 0, 23], leap: 3,  months: [30,29,30,29,30,29,30,30,29,30,29,30], leapDays: 29 },
-      2032: { start: [2032, 1, 11], leap: 0,  months: [29,30,29,29,30,29,30,30,29,30,30,29], leapDays: 0 },
-      2033: { start: [2033, 0, 31], leap: 11, months: [30,29,30,29,29,30,29,30,29,30,30,30], leapDays: 29 },
-      2034: { start: [2034, 1, 19], leap: 0,  months: [29,30,29,30,29,29,30,29,30,29,30,30], leapDays: 0 },
-      2035: { start: [2035, 1, 8],  leap: 0,  months: [30,29,30,29,30,29,29,30,29,29,30,30], leapDays: 0 }
-    };
+    const LUNAR_TABLE_START_YEAR = 1920;
+    const LUNAR_TABLE_END_YEAR = 2050;
+    const lunarDateCache = new Map();
+    const lunarToSolarCache = new Map();
 
-    function getLunarMonthDay(year, monthIndex, day) {
-      const targetUtc = Date.UTC(year, monthIndex, day);
-      for (const yKey of [year, year - 1]) {
-        const info = LUNAR_INFO_2020_2035[yKey];
-        if (!info) continue;
-        const startUtc = Date.UTC(info.start[0], info.start[1], info.start[2]);
-        let diffDays = Math.floor((targetUtc - startUtc) / 86400000);
-        if (diffDays < 0) continue;
+    // 한국 음력 1920~2050년. 한 해당 8자리: 설날 월(1) + 설날 일(2) + 윤달(1, 16진수) + 달별 크기(4, 16진수 · 1=30일, 0=29일)
+    const LUNAR_TABLE = (
+      '22000936 20801496 1285164b 21600d52 205015a8 124416b5 2130056c 202012b6 12320937 2100092e ' +
+      '13060c96 21701c94 20601d4a 12650da9 21400b6a 2040056c 124312ae 2110125c 1317192d 2190192a ' +
+      '20801a94 12761b4a 215016d2 20500ada 1264055b 213004ba 2020125a 1222192b 2100152a 12971a95 ' +
+      '21701694 206016aa 12750ad5 214009b6 204004b6 12431257 21200a56 1318152b 21900d2a 20800d54 ' +
+      '128615aa 2150156a 2050096c 125414ae 213014ae 20200a4e 12230d26 20901b2a 13070d55 21700ad4 ' +
+      '2060135a 1275095d 2150095c 2030149c 12341a4d 21101a4a 13181aa9 218016a8 20701ad4 128612da ' +
+      '216012b6 20500936 1254149b 21301496 202a164b 22000d4a 20900da8 129616b5 2180056c 206012b6 ' +
+      '12750937 2150092e 20400c96 12330d4a 21001d4a 13180da9 21900b5a 2080056c 1285126e 2160125c ' +
+      '2050192c 12441c95 21201a94 20101b4a 12220b55 20900ad8 1297155b 218004ba 2070125a 1265192b ' +
+      '2140152a 20301694 1233174a 210016aa 13190ab5 21900974 208014b6 12850a57 21600a56 2050152a ' +
+      '12541695 21200d54 201015aa 12220ab5 2100096c 129614ae 217014ae 20700a4e 12750d26 21301b26 ' +
+      '20300b54 1233156a 211012da 131b095d 2190095c 2080149a 12861a4d 21501a4a 20401aa4 12451b54 ' +
+      '212016d4 201012da 1222095b 21000936 13071497 21701496 2060164a 126516a5 21400da8 202015b4 ' +
+      '123312b7'
+    ).split(' ').map(code => ({
+      month: Number(code[0]),
+      day: Number(code.slice(1, 3)),
+      leap: parseInt(code[3], 16),
+      sizes: parseInt(code.slice(4), 16)
+    }));
 
-        const totalYearDays = info.months.reduce((a, b) => a + b, 0) + (info.leap > 0 ? info.leapDays : 0);
-        if (diffDays >= totalYearDays) continue;
+    let dangiFormatter = null;
 
-        for (let m = 1; m <= 12; m++) {
-          const mDays = info.months[m - 1];
-          if (diffDays < mDays) {
-            return { lunarYear: yKey, month: m, day: diffDays + 1, isLeap: false };
-          }
-          diffDays -= mDays;
-          if (info.leap === m) {
-            if (diffDays < info.leapDays) {
-              return { lunarYear: yKey, month: m, day: diffDays + 1, isLeap: true };
-            }
-            diffDays -= info.leapDays;
-          }
-        }
-      }
-
-      const d = new Date(year, monthIndex, day, 12, 0, 0);
+    // 표 범위를 벗어난 연도는 브라우저에 내장된 한국 음력(dangi)으로 계산
+    function getLunarFromBrowser(year, monthIndex, day) {
       try {
-        const fmt = new Intl.DateTimeFormat('en-US-u-ca-chinese', { year: 'numeric', month: 'numeric', day: 'numeric' });
-        const parts = fmt.formatToParts(d);
-        const monthPart = parts.find(p => p.type === 'month');
-        const dayPart = parts.find(p => p.type === 'day');
-        if (monthPart && dayPart) {
-          const isLeap = monthPart.value.includes('bis');
-          const mNum = parseInt(monthPart.value.replace(/\D/g, ''), 10);
-          const dNum = parseInt(dayPart.value.replace(/\D/g, ''), 10);
-          if (!isNaN(mNum) && !isNaN(dNum) && mNum >= 1 && mNum <= 12) {
-            return { lunarYear: year, month: mNum, day: dNum, isLeap };
-          }
+        if (!dangiFormatter) {
+          dangiFormatter = new Intl.DateTimeFormat('en-US-u-ca-dangi', {
+            timeZone: 'Asia/Seoul',
+            year: 'numeric',
+            month: 'numeric',
+            day: 'numeric'
+          });
+        }
+        const parts = dangiFormatter.formatToParts(new Date(Date.UTC(year, monthIndex, day, 3, 0, 0)));
+        const monthText = (parts.find(p => p.type === 'month') || {}).value || '';
+        const month = parseInt(monthText, 10);
+        const lunarDay = parseInt((parts.find(p => p.type === 'day') || {}).value, 10);
+        if (month >= 1 && month <= 12 && lunarDay >= 1) {
+          return { month, day: lunarDay, isLeap: monthText.includes('bis') };
         }
       } catch (e) {}
       return null;
+    }
+
+    function getLunarFromTable(year, monthIndex, day) {
+      const targetUtc = Date.UTC(year, monthIndex, day);
+      for (const lunarYear of [year, year - 1]) {
+        const info = LUNAR_TABLE[lunarYear - LUNAR_TABLE_START_YEAR];
+        if (!info) continue;
+        let restDays = Math.round((targetUtc - Date.UTC(lunarYear, info.month - 1, info.day)) / 86400000);
+        if (restDays < 0) continue;
+
+        const monthCount = info.leap ? 13 : 12;
+        for (let i = 0; i < monthCount; i++) {
+          const size = (info.sizes >> (12 - i)) & 1 ? 30 : 29;
+          if (restDays < size) {
+            const isLeap = info.leap > 0 && i === info.leap;
+            const month = info.leap > 0 && i >= info.leap ? i : i + 1;
+            return { month, day: restDays + 1, isLeap };
+          }
+          restDays -= size;
+        }
+      }
+      return null;
+    }
+
+    function getLunarMonthDay(year, monthIndex, day) {
+      const cacheKey = `${year}-${monthIndex}-${day}`;
+      if (lunarDateCache.has(cacheKey)) return lunarDateCache.get(cacheKey);
+
+      const inTable = year <= LUNAR_TABLE_END_YEAR;
+      const result = (inTable && getLunarFromTable(year, monthIndex, day)) || getLunarFromBrowser(year, monthIndex, day);
+      lunarDateCache.set(cacheKey, result);
+      return result;
     }
 
     function solarStrToLunar(solarDateStr) {
@@ -2840,15 +2905,20 @@
     }
 
     function lunarToSolarInYear(targetSolarYear, lunarM, lunarD) {
+      const cacheKey = `${targetSolarYear}-${lunarM}-${lunarD}`;
+      if (lunarToSolarCache.has(cacheKey)) return lunarToSolarCache.get(cacheKey);
       for (let m = 0; m < 12; m++) {
         const daysInM = new Date(targetSolarYear, m + 1, 0).getDate();
         for (let d = 1; d <= daysInM; d++) {
           const l = getLunarMonthDay(targetSolarYear, m, d);
           if (l && !l.isLeap && l.month === lunarM && l.day === lunarD) {
-            return `${targetSolarYear}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            const res = `${targetSolarYear}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            lunarToSolarCache.set(cacheKey, res);
+            return res;
           }
         }
       }
+      lunarToSolarCache.set(cacheKey, null);
       return null;
     }
 
@@ -3009,7 +3079,13 @@
           if (!lunarToday || lunarToday.isLeap) return false;
           const targetM = item.lunarMonth || parseInt(String(item.date || '').slice(5, 7), 10);
           const targetD = item.lunarDay || parseInt(String(item.date || '').slice(8, 10), 10);
-          return lunarToday.month === targetM && lunarToday.day === targetD;
+          if (lunarToday.month !== targetM) return false;
+          if (lunarToday.day === targetD) return true;
+          // 음력 30일생인데 그해 그 달이 29일까지면 마지막 날에 표시
+          if (targetD !== 30 || lunarToday.day !== 29) return false;
+          const nextDay = new Date(Number(yStr), Number(mStr) - 1, Number(dStr) + 1);
+          const nextLunar = getLunarMonthDay(nextDay.getFullYear(), nextDay.getMonth(), nextDay.getDate());
+          return Boolean(nextLunar && nextLunar.day === 1);
         }
         return String(item.date || '').slice(5, 10) === dateStr.slice(5, 10);
       }
@@ -3037,6 +3113,8 @@
       loadLocalEntries();
       loadLocalSheetQuotes();
       loadLocalInteractions();
+      initAttachmentImages();
+      initPendingQueue();
 
       const restoredSession = restoreSessionFromStores();
       if (restoredSession.token) {
@@ -3612,6 +3690,7 @@
 
     function applyAuthUi() {
       const admin = isAdminLoggedIn();
+      updatePendingBar();
       const gateOverlay = document.getElementById('securityGateOverlay');
       const fakeIdInput = document.getElementById('gateFakeIdInput');
       const passInput = document.getElementById('gatePasscodeInput');
@@ -3764,19 +3843,29 @@
       `;
     }
 
-    function openImageLightbox(thumbSrc, href) {
+    async function openImageLightbox(ref) {
       const modal = document.getElementById('imageLightboxModal');
       const img = document.getElementById('lightboxImg');
       const link = document.getElementById('lightboxDriveLink');
-      if (!modal || !img) return;
-      img.src = thumbSrc;
-      if (link) link.href = href || thumbSrc;
+      const info = parseFileRef(ref);
+      if (!modal || !img || !info) return;
+      img.src = BLANK_IMAGE;
+      img.dataset.openRef = info.ref;
+      if (link) {
+        link.href = info.href || '#';
+        link.classList.toggle('hidden', !info.href);
+      }
       modal.classList.remove('hidden');
+      const src = await resolveImageSrc(info.ref);
+      if (src && img.dataset.openRef === info.ref) img.src = src;
     }
 
     function closeImageLightbox() {
       const img = document.getElementById('lightboxImg');
-      if (img) img.src = '';
+      if (img) {
+        img.src = BLANK_IMAGE;
+        img.dataset.openRef = '';
+      }
       document.getElementById('imageLightboxModal')?.classList.add('hidden');
       stabilizeMobileViewportAfterModal();
     }
@@ -3828,21 +3917,19 @@
       }
 
       bodyEl.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">` + items.map(item => {
-        const val = String(item.file || '').trim();
-        const href = val.startsWith('http') ? val : `https://drive.google.com/file/d/${val}/view`;
-        const idMatch = href.match(/\/d\/([a-zA-Z0-9_-]+)/) || href.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-        const driveFileId = idMatch ? idMatch[1] : (!val.startsWith('http') ? val : '');
-        const thumbSrc = driveFileId ? `https://drive.google.com/thumbnail?id=${driveFileId}&sz=w600` : href;
+        const info = parseFileRef(item.file);
+        if (!info) return '';
+        const safeRef = escapeHtml(info.ref);
         const caption = formatSearchDisplayContent(item) || extractFileNameFromEntry(item) || '첨부 기록';
         return `
           <div onclick="closeMemoryAlbumModal(); jumpToMonthDate('${escapeHtml(item.date)}')" class="relative rounded-xl border border-stone-200/80 bg-stone-50/60 overflow-hidden cursor-pointer hover:border-stone-500 transition flex flex-col group">
             <div class="relative w-full h-28 bg-stone-200/40 flex items-center justify-center overflow-hidden">
-              <img src="${escapeHtml(thumbSrc)}" alt="추억 사진" loading="lazy" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover">
-              <div class="hidden w-full h-full flex flex-col items-center justify-center gap-1 text-stone-400 px-2 text-center">
+              ${info.isImage ? `<img src="${BLANK_IMAGE}" data-lr-file="${safeRef}" alt="추억 사진" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover">` : ''}
+              <div class="${info.isImage ? 'hidden ' : ''}w-full h-full flex flex-col items-center justify-center gap-1 text-stone-400 px-2 text-center">
                 <i class="fa-solid fa-file-lines text-xl"></i>
                 <span class="text-[10px] font-semibold truncate max-w-full">${escapeHtml(extractFileNameFromEntry(item) || '첨부 문서')}</span>
               </div>
-              <button type="button" data-thumb="${escapeHtml(thumbSrc)}" data-href="${escapeHtml(href)}" onclick="event.stopPropagation(); openImageLightbox(this.dataset.thumb, this.dataset.href);" title="이미지 크게 보기" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-lg bg-stone-900/65 hover:bg-stone-900/90 text-white flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition">
+              <button type="button" data-ref="${safeRef}" onclick="event.stopPropagation(); ${info.isImage ? 'openImageLightbox' : 'openAttachmentFile'}(this.dataset.ref);" title="크게 보기" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-lg bg-stone-900/65 hover:bg-stone-900/90 text-white flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition">
                 <i class="fa-solid fa-expand text-[10px]"></i>
               </button>
             </div>
@@ -3931,55 +4018,75 @@
       showToast('JSON 백업 파일이 다운로드되었습니다.');
     }
 
-    function importEntriesJson(event) {
+    async function importEntriesJson(event) {
       const file = event.target.files && event.target.files[0];
       event.target.value = '';
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          const importedEntries = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.entries) ? parsed.entries : []);
-          const map = new Map(entries.map(e => [String(e.id), e]));
-          importedEntries.forEach(item => {
-            if (item && item.id) map.set(String(item.id), hydrateEntryAnniversary(item));
-          });
-          entries = Array.from(map.values());
-          saveLocalEntries();
+      if (!isAdminLoggedIn()) { openAdminLoginModal(); return; }
 
-          if (parsed && Array.isArray(parsed.interactions)) {
-            const interMap = new Map(interactions.map(it => [String(it.id), it]));
-            parsed.interactions.forEach(it => {
-              if (it && it.id) interMap.set(String(it.id), it);
-            });
-            interactions = Array.from(interMap.values());
-            saveLocalInteractions();
+      let backup;
+      try {
+        backup = JSON.parse(await file.text());
+      } catch (err) {
+        showToast('올바른 JSON 백업 파일이 아닙니다.', true);
+        return;
+      }
+      const listOf = key => (backup && Array.isArray(backup[key]) ? backup[key] : []);
+      const isGoodId = id => /^[A-Za-z0-9_-]{1,60}$/.test(String(id || ''));
+      const backupEntries = (Array.isArray(backup) ? backup : listOf('entries'))
+        .filter(e => e && isGoodId(e.id) && /^\d{4}-\d{2}-\d{2}$/.test(String(e.date || '')) && (e.content || e.file))
+        .map(e => ({
+          id: String(e.id),
+          date: e.date,
+          time: /^\d{2}:\d{2}$/.test(String(e.time || '')) ? e.time : '09:00',
+          weather: String(e.weather || ''),
+          category: String(e.category || 'Ordinary'),
+          content: String(e.content || ''),
+          file: String(e.file || '').startsWith(PENDING_FILE_PREFIX) ? '' : String(e.file || '')
+        }));
+      if (backupEntries.length === 0) {
+        showToast('백업 파일에 복원할 기록이 없습니다.', true);
+        return;
+      }
+
+      try {
+        // 서버에 지금 있는 기록과 비교해 빠진 것과 달라진 것을 나눕니다.
+        showToast('시트의 기록과 비교하는 중입니다...');
+        await flushPendingOps();
+        const raw = await fetchSheetActionPayload({ action: 'get' }, 30000);
+        if (isServerAuthDenied(raw)) { forceLockAndPromptLogin(raw.message); return; }
+        if (!raw || raw.status !== 'ok') throw new Error((raw && raw.message) || '서버 응답 오류');
+        applyServerAuthPayload(raw);
+        if (serverApiVersion < 2) throw new Error('code.gs도 새 버전으로 바꿔야 복원할 수 있습니다');
+        const current = new Map(overlayEntries(normalizeSheetRows(raw), 0).map(e => [String(e.id), e]));
+        const signature = e => [e.date, e.time, e.weather || '☀️', e.category, String(e.content || '').trim(), e.file || ''].join('|');
+        const missing = backupEntries.filter(e => !current.has(e.id));
+        const changed = backupEntries.filter(e => current.has(e.id) && signature(current.get(e.id)) !== signature(e));
+        const overwrite = changed.length > 0 && window.confirm(
+          `백업과 지금 내용이 다른 기록이 ${changed.length}건 있습니다.\n\n[확인] 백업 내용으로 되돌립니다.\n[취소] 지금 내용을 그대로 두고, 빠진 기록 ${missing.length}건만 되살립니다.`
+        );
+
+        const jobs = [
+          ['entries', missing.concat(overwrite ? changed : [])],
+          ['interactions', listOf('interactions').filter(it => it && isGoodId(it.id) && it.entryId)],
+          ['quotes', listOf('sheetQuotes').filter(q => q && isGoodId(q.id) && q.text)]
+        ];
+        let restored = 0;
+        for (const [kind, items] of jobs) {
+          for (let i = 0; i < items.length; i += 100) {
+            if (kind === 'entries') showToast(`복원 중... ${Math.min(i + 100, items.length)}/${items.length}건`);
+            const res = await sendPostActionToSheet(attachAuthParams({ action: 'importBatch', kind, items: items.slice(i, i + 100), overwrite: overwrite ? '1' : '0' }), 60000);
+            if (isServerAuthDenied(res)) { forceLockAndPromptLogin(res.message); return; }
+            if (!res || res.status !== 'ok') throw new Error((res && res.message) || '서버 응답 오류');
+            if (kind === 'entries') restored += Number(res.added || 0) + Number(res.updated || 0);
           }
-
-          if (parsed && Array.isArray(parsed.sheetQuotes)) {
-            const quoteMap = new Map(sheetQuotes.map(q => [String(q.id || q.text), q]));
-            parsed.sheetQuotes.forEach(q => {
-              if (q && q.text) {
-                const key = String(q.id || q.text);
-                quoteMap.set(key, {
-                  id: String(q.id || ''),
-                  text: String(q.text || '').trim(),
-                  author: String(q.author || '').trim()
-                });
-              }
-            });
-            sheetQuotes = Array.from(quoteMap.values());
-            saveLocalSheetQuotes();
-          }
-
-          rerenderActiveViewsAfterSync(false);
-          closeBackupModal();
-          showToast(`${importedEntries.length}건의 기록이 병합되었습니다.`);
-        } catch (err) {
-          showToast('올바른 JSON 백업 파일이 아닙니다.', true);
         }
-      };
-      reader.readAsText(file);
+        closeBackupModal();
+        await syncFromSheet(true);
+        showToast(restored > 0 ? `${restored}건을 구글 시트까지 복원했습니다.` : '빠진 기록이 없어 그대로 두었습니다.');
+      } catch (err) {
+        showToast(`복원 실패: ${err.message}. 백업 파일로 다시 시도해 주세요.`, true);
+      }
     }
 
     function handleAdminLockClick() {
@@ -4037,11 +4144,15 @@
       gateVerifySeq++;
       isGateVerifying = false;
       gateFakeIdTypedByHuman = false;
+      const pendingCount = loadPendingOps().length;
       persistSessionRecord(null);
+      clearFileCache();
       applyAuthUi();
       const passInput = document.getElementById('gatePasscodeInput');
       if (passInput) passInput.value = '';
-      showToast('로그아웃되어 기기가 잠금 처리되었습니다.');
+      showToast(pendingCount > 0
+        ? `로그아웃했습니다. 아직 보내지 못한 ${pendingCount}건은 이 기기에 남아 있다가 다시 로그인하면 보냅니다.`
+        : '로그아웃되어 기기가 잠금 처리되었습니다.');
 
       if (prevToken || prevDevId) {
         try {
@@ -4109,15 +4220,12 @@
       saveLocalInteractions();
       rerenderCurrentBrowseViews();
 
-      try {
-        const res = await sendWriteActionToSheet(attachAuthParams({
-          action: 'toggleLike',
-          entryId: eid,
-          author: visitorClientId
-        }), 10000);
-        if (isServerAuthDenied(res)) forceLockAndPromptLogin(res.message);
-        else applyServerAuthPayload(res);
-      } catch (e) {}
+      enqueueOp({
+        action: 'toggleLike',
+        id: `like:${eid}`,
+        payload: { entryId: eid, author: visitorClientId, liked: isEntryLikedByMe(eid) ? '1' : '0' }
+      });
+      await flushPendingOps();
     }
 
     function toggleCommentDrawer(entryId) {
@@ -4158,20 +4266,12 @@
       openCommentEntryIds.add(String(entryId));
       saveLocalInteractions();
       rerenderCurrentBrowseViews();
-      showToast('댓글이 등록되었습니다.');
-
-      try {
-        const res = await sendWriteActionToSheet(attachAuthParams({
-          action: 'addComment',
-          id: newComment.id,
-          entryId: newComment.entryId,
-          author: newComment.author,
-          text: newComment.text,
-          createdAt: newComment.createdAt
-        }), 12000);
-        if (isServerAuthDenied(res)) forceLockAndPromptLogin(res.message);
-        else applyServerAuthPayload(res);
-      } catch (e) {}
+      const k = enqueueOp({
+        action: 'addComment',
+        id: newComment.id,
+        payload: { id: newComment.id, entryId: newComment.entryId, author: newComment.author, text: newComment.text, createdAt: newComment.createdAt }
+      });
+      await flushAndNotify(k, '댓글이 등록되었습니다.');
     }
 
     async function deleteEntryComment(commentId) {
@@ -4179,16 +4279,8 @@
       interactions = interactions.filter(it => String(it.id) !== String(commentId));
       saveLocalInteractions();
       rerenderCurrentBrowseViews();
-      showToast('댓글이 삭제되었습니다.');
-
-      try {
-        const res = await sendWriteActionToSheet(attachAuthParams({
-          action: 'deleteComment',
-          id: String(commentId)
-        }), 12000);
-        if (isServerAuthDenied(res)) forceLockAndPromptLogin(res.message);
-        else applyServerAuthPayload(res);
-      } catch (e) {}
+      const k = enqueueOp({ action: 'deleteComment', id: String(commentId), payload: { id: String(commentId) } });
+      await flushAndNotify(k, '댓글이 삭제되었습니다.');
     }
 
     function renderInteractionBarHtml(entryId) {
@@ -4277,6 +4369,563 @@
       try {
         localStorage.setItem('layer_replay_entries_v2', JSON.stringify(entries));
       } catch (e) {}
+    }
+
+    // ==================== 저장 대기열 (인터넷이 끊겨도 기록이 사라지지 않게) ====================
+    // 모든 저장·수정·삭제는 먼저 이 기기에 보관하고, 순서대로 서버에 보냅니다.
+    // 서버가 확인해 준 것만 대기열에서 지웁니다. 같은 기록이 다시 가도 서버가 번호(id)로 걸러 두 번 저장되지 않습니다.
+    const PENDING_OPS_KEY = 'layer_replay_pending_ops_v1';
+    const PENDING_RETRY_MS = 30000;
+    let memoryPendingOps = null; // 기기 저장소를 못 쓸 때만 사용
+    let recentDoneOps = [];
+    let pendingFlushPromise = null;
+    let pendingRetryTimer = null;
+    let lastFlushFailed = false;
+    let serverApiVersion = 0;
+
+    function loadPendingOps() {
+      if (memoryPendingOps) return memoryPendingOps.slice();
+      try {
+        const parsed = JSON.parse(localStorage.getItem(PENDING_OPS_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePendingOps(list) {
+      try {
+        localStorage.setItem(PENDING_OPS_KEY, JSON.stringify(list));
+        memoryPendingOps = null;
+      } catch (e) {
+        memoryPendingOps = list.slice();
+      }
+      updatePendingBar();
+    }
+
+    function updatePendingBar() {
+      const bar = document.getElementById('pendingBar');
+      const text = document.getElementById('pendingBarText');
+      if (!bar || !text) return;
+      const ops = loadPendingOps();
+      const failed = ops.find(op => op.err);
+      // 평소 저장 중 잠깐은 보이지 않게, 보내기에 실패했거나 오래 걸릴 때만 표시
+      const oldestAt = Math.min(...ops.map(op => Number(op.k.split('_')[1]) || 0));
+      const isJustSending = !lastFlushFailed && Date.now() - oldestAt < 8000;
+      bar.classList.toggle('hidden', ops.length === 0 || isJustSending || !isAdminLoggedIn());
+      text.innerText = failed
+        ? `서버에 저장하지 못한 것이 ${ops.length}건 있습니다. (${failed.err})`
+        : `아직 보내지 못한 것이 ${ops.length}건 있습니다. 이 기기에 보관 중이며 연결되면 자동으로 보냅니다.`;
+    }
+
+    // op: { action, id, entry?, payload? } — id는 같은 기록끼리 묶는 열쇠입니다.
+    function enqueueOp(op) {
+      let ops = loadPendingOps();
+      const k = `op_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      const isUnsent = o => o.id === op.id && !o.tried;
+
+      if (op.action === 'edit') {
+        const prev = ops.filter(o => o.id === op.id && (o.action === 'add' || o.action === 'edit')).pop();
+        if (prev && !prev.tried) {
+          prev.entry = op.entry;
+          delete prev.err;
+          savePendingOps(ops);
+          return prev.k;
+        }
+      }
+      if (op.action === 'delete') {
+        const wasOnlyLocal = ops.some(o => isUnsent(o) && o.action === 'add');
+        ops = ops.filter(o => o.id !== op.id && !(o.payload && String(o.payload.entryId || '') === op.id));
+        if (wasOnlyLocal) {
+          savePendingOps(ops);
+          return k;
+        }
+      }
+      if (op.action === 'toggleLike' || op.action === 'deleteComment') {
+        const hadUnsent = ops.some(isUnsent);
+        ops = ops.filter(o => !isUnsent(o));
+        if (hadUnsent && op.action === 'deleteComment') {
+          savePendingOps(ops);
+          return k;
+        }
+      }
+      ops.push({ ...op, k });
+      savePendingOps(ops);
+      return k;
+    }
+
+    function isOpPending(k) {
+      return loadPendingOps().some(op => op.k === k);
+    }
+
+    function patchPendingOp(k, changes) {
+      const ops = loadPendingOps();
+      const target = ops.find(op => op.k === k);
+      if (!target) return;
+      Object.assign(target, changes);
+      savePendingOps(ops);
+    }
+
+    function schedulePendingRetry(delayMs = PENDING_RETRY_MS) {
+      if (pendingRetryTimer) clearTimeout(pendingRetryTimer);
+      pendingRetryTimer = setTimeout(() => {
+        pendingRetryTimer = null;
+        flushPendingOps();
+      }, delayMs);
+    }
+
+    function flushPendingOps() {
+      if (pendingFlushPromise) return pendingFlushPromise;
+      if (!isAdminLoggedIn() || loadPendingOps().length === 0) {
+        updatePendingBar();
+        return Promise.resolve();
+      }
+      pendingFlushPromise = runPendingFlush().catch(() => {}).finally(() => {
+        pendingFlushPromise = null;
+        const ops = loadPendingOps();
+        lastFlushFailed = ops.length > 0;
+        if (ops.length > 0 && isAdminLoggedIn() && !pendingRetryTimer) schedulePendingRetry();
+        updatePendingBar();
+      });
+      return pendingFlushPromise;
+    }
+
+    async function runPendingFlush() {
+      const blockedIds = new Set();
+      while (isAdminLoggedIn()) {
+        const op = loadPendingOps().find(o => !blockedIds.has(o.id));
+        if (!op) return;
+        patchPendingOp(op.k, { tried: true });
+
+        let entry = op.entry;
+        if (entry && String(entry.file || '').startsWith(PENDING_FILE_PREFIX)) {
+          const uploaded = await uploadPendingFile(entry.file); // 연결 실패면 예외로 빠져나가 대기열에 그대로 남음
+          entry = { ...entry, file: uploaded };
+        }
+
+        const params = entry
+          ? { action: op.action, id: entry.id, date: entry.date, time: entry.time, weather: entry.weather, category: entry.category, content: entry.content, file: entry.file }
+          : { action: op.action, ...(op.payload || {}) };
+        const res = await sendWriteActionToSheet(attachAuthParams(params), 20000);
+
+        if (isServerAuthDenied(res)) {
+          forceLockAndPromptLogin(res.message);
+          return;
+        }
+        applyServerAuthPayload(res);
+
+        if (res && res.status === 'ok') {
+          savePendingOps(loadPendingOps().filter(o => o.k !== op.k));
+          recentDoneOps.push({ op: { ...op, entry }, doneAt: Date.now() });
+          recentDoneOps = recentDoneOps.filter(d => Date.now() - d.doneAt < 120000);
+          continue;
+        }
+
+        const message = String((res && res.message) || '알 수 없는 오류');
+        if (/진행 중/.test(message)) {
+          schedulePendingRetry(5000);
+          return;
+        }
+        if (op.action === 'edit' && /찾지 못/.test(message)) {
+          // 다른 기기에서 지운 기록을 고친 경우: 쓴 글을 잃지 않도록 새 기록으로 저장
+          patchPendingOp(op.k, { action: 'add', tried: false });
+          continue;
+        }
+        patchPendingOp(op.k, { err: message });
+        blockedIds.add(op.id);
+      }
+    }
+
+    // 서버에서 받은 목록 위에 '아직 안 보낸 것'과 '받는 도중에 저장된 것'을 다시 얹습니다.
+    function getOpsToOverlay(requestStartedAt) {
+      const done = recentDoneOps.filter(d => d.doneAt >= requestStartedAt).map(d => d.op);
+      return done.concat(loadPendingOps());
+    }
+
+    function overlayEntries(list, requestStartedAt) {
+      const ops = getOpsToOverlay(requestStartedAt).filter(op => op.entry || op.action === 'delete');
+      if (ops.length === 0) return list;
+      const map = new Map(list.map(e => [String(e.id), e]));
+      ops.forEach(op => {
+        if (op.action === 'delete') map.delete(op.id);
+        else map.set(String(op.entry.id), hydrateEntryAnniversary({ ...op.entry }));
+      });
+      return Array.from(map.values());
+    }
+
+    function overlayInteractions(list, requestStartedAt) {
+      let next = list.slice();
+      getOpsToOverlay(requestStartedAt).forEach(op => {
+        const p = op.payload || {};
+        if (op.action === 'addComment' && !next.some(it => String(it.id) === p.id)) {
+          next.push({ id: p.id, entryId: p.entryId, type: 'comment', author: p.author, text: p.text, createdAt: p.createdAt });
+        } else if (op.action === 'deleteComment') {
+          next = next.filter(it => String(it.id) !== p.id);
+        } else if (op.action === 'toggleLike') {
+          next = next.filter(it => !(it.type === 'like' && String(it.entryId) === p.entryId && String(it.author) === p.author));
+          if (p.liked === '1') next.push({ id: `like_${p.entryId}`, entryId: p.entryId, type: 'like', author: p.author, text: '1', createdAt: '' });
+        }
+      });
+      return next;
+    }
+
+    function overlayQuotes(list, requestStartedAt) {
+      const added = getOpsToOverlay(requestStartedAt)
+        .filter(op => op.action === 'addQuote' && !list.some(q => String(q.id) === op.payload.id))
+        .map(op => ({ id: op.payload.id, text: op.payload.text, author: op.payload.author }));
+      return added.length > 0 ? added.concat(list) : list;
+    }
+
+    // 기록을 화면과 기기에 먼저 반영하고 대기열에 넣습니다. 대기열 열쇠를 돌려줍니다.
+    function commitEntryLocally(entryObj, isEdit) {
+      const idx = entries.findIndex(e => String(e.id) === String(entryObj.id));
+      if (idx !== -1) entries[idx] = entryObj;
+      else entries.push(entryObj);
+      saveLocalEntries();
+      return enqueueOp({ action: isEdit ? 'edit' : 'add', id: String(entryObj.id), entry: { ...entryObj } });
+    }
+
+    async function flushAndNotify(k, okMessage) {
+      if (pendingRetryTimer) { clearTimeout(pendingRetryTimer); pendingRetryTimer = null; }
+      await flushPendingOps();
+      if (isOpPending(k) && isAdminLoggedIn()) await flushPendingOps();
+      const left = loadPendingOps().find(op => op.k === k);
+      if (!left) showToast(okMessage);
+      else if (left.err) showToast(`서버 저장 실패: ${left.err}`, true);
+      else if (isAdminLoggedIn()) showToast('이 기기에 보관했습니다. 인터넷이 연결되면 자동으로 보냅니다.');
+      return !left;
+    }
+
+    function initPendingQueue() {
+      window.addEventListener('online', () => flushPendingOps());
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') flushPendingOps();
+      });
+      updatePendingBar();
+    }
+
+    // ==================== 비공개 첨부 파일 ====================
+    // 사진은 드라이브에서 '나만 보기'로 두고, 로그인한 이 앱만 서버를 거쳐 받아 옵니다. 한 번 받은 사진은 기기에 저장해 둡니다.
+    const PENDING_FILE_PREFIX = 'pending:';
+    const FILE_DB_NAME = 'layer_replay_files_v1';
+    const RESOLVED_FILES_KEY = 'layer_replay_resolved_files_v1';
+    const BLANK_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+    const memoryPendingFiles = new Map();
+    const fileUrlCache = new Map(); // 드라이브 파일 id → { url, blob }
+    let fileDbPromise = null;
+    let fileFetchWaiters = new Map();
+    let fileFetchTimer = null;
+
+    function openFileDb() {
+      if (!fileDbPromise) {
+        fileDbPromise = new Promise(resolve => {
+          try {
+            const req = window.indexedDB.open(FILE_DB_NAME, 1);
+            req.onupgradeneeded = () => {
+              req.result.createObjectStore('pending');
+              req.result.createObjectStore('cache');
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (e) { resolve(null); }
+        });
+      }
+      return fileDbPromise;
+    }
+
+    async function fileDbRun(storeName, mode, work) {
+      const db = await openFileDb();
+      if (!db) return undefined;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction(storeName, mode);
+          const req = work(tx.objectStore(storeName));
+          tx.oncomplete = () => resolve(mode === 'readonly' ? req.result : true);
+          tx.onerror = () => resolve(undefined);
+          tx.onabort = () => resolve(undefined);
+        } catch (e) { resolve(undefined); }
+      });
+    }
+
+    function loadResolvedFiles() {
+      try { return JSON.parse(localStorage.getItem(RESOLVED_FILES_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+
+    async function storePendingFile(fileObj) {
+      const key = `f_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      memoryPendingFiles.set(key, fileObj);
+      const saved = await fileDbRun('pending', 'readwrite', st => st.put(fileObj, key));
+      if (!saved) showToast('이 기기에 사진을 보관할 수 없어, 저장이 끝날 때까지 앱을 닫지 마세요.', true);
+      return `${PENDING_FILE_PREFIX}${key}#${encodeURIComponent(fileObj.fileName)}`;
+    }
+
+    function getPendingFileKey(ref) {
+      return String(ref).slice(PENDING_FILE_PREFIX.length).split('#')[0];
+    }
+
+    async function readPendingFile(ref) {
+      const key = getPendingFileKey(ref);
+      return memoryPendingFiles.get(key) || await fileDbRun('pending', 'readonly', st => st.get(key));
+    }
+
+    async function uploadPendingFile(ref) {
+      const key = getPendingFileKey(ref);
+      let url = loadResolvedFiles()[key];
+      if (!url) {
+        const fileObj = await readPendingFile(ref);
+        if (!fileObj) {
+          showToast('보관해 둔 첨부 파일을 찾지 못해 글만 저장합니다.', true);
+          url = '';
+        } else {
+          const res = await sendPostActionToSheet(attachAuthParams({
+            action: 'uploadFileDirect',
+            fileName: fileObj.fileName,
+            mimeType: fileObj.mimeType,
+            base64Data: fileObj.base64Data,
+            clientKey: key,
+            isPrivate: '1'
+          }), 45000);
+          if (isServerAuthDenied(res)) {
+            forceLockAndPromptLogin(res.message);
+            throw new Error('세션 만료');
+          }
+          applyServerAuthPayload(res);
+          if (!res || res.status !== 'ok' || !res.viewUrl) throw new Error((res && res.message) || '파일 전송 실패');
+          url = `${res.viewUrl}#${encodeURIComponent(fileObj.fileName)}`;
+          const map = loadResolvedFiles();
+          map[key] = url;
+          try { localStorage.setItem(RESOLVED_FILES_KEY, JSON.stringify(Object.fromEntries(Object.entries(map).slice(-30)))); } catch (e) {}
+        }
+      }
+
+      // 화면·대기열에 남은 임시 주소를 실제 주소로 바꿈
+      const fix = e => { if (e && e.file && getPendingFileKey(e.file) === key && String(e.file).startsWith(PENDING_FILE_PREFIX)) e.file = url; };
+      entries.forEach(fix);
+      saveLocalEntries();
+      const ops = loadPendingOps();
+      ops.forEach(op => fix(op.entry));
+      savePendingOps(ops);
+      const formUrl = document.getElementById('writeFileUrl');
+      if (formUrl && formUrl.value.startsWith(PENDING_FILE_PREFIX) && getPendingFileKey(formUrl.value) === key) formUrl.value = url;
+      memoryPendingFiles.delete(key);
+      fileDbRun('pending', 'readwrite', st => st.delete(key));
+      // '보내기 대기 중' 표시를 지움 (댓글 등을 입력하는 중이면 건드리지 않음)
+      if (!document.activeElement || !document.activeElement.matches('#mainContent input, #mainContent textarea')) rerenderCurrentBrowseViews();
+      return url;
+    }
+
+    function parseFileRef(fileUrl) {
+      let val = String(fileUrl || '').trim();
+      // 화면에 남은 임시 주소라도 이미 보냈으면 실제 주소로 봅니다.
+      if (val.startsWith(PENDING_FILE_PREFIX)) val = loadResolvedFiles()[getPendingFileKey(val)] || val;
+      if (!val || val === 'undefined' || val === 'null') return null;
+      const name = extractFileNameFromEntry({ file: val });
+      const looksLikeDocument = /\.(pdf|docx?|xlsx?|pptx?|hwpx?|txt|csv|zip)$/i.test(name);
+      if (val.startsWith(PENDING_FILE_PREFIX)) return { ref: val, name, href: '', driveId: '', isPending: true, isImage: !looksLikeDocument };
+      const href = val.startsWith('http') ? val : `https://drive.google.com/file/d/${val}/view`;
+      const idMatch = href.match(/\/d\/([a-zA-Z0-9_-]+)/) || href.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      const driveId = idMatch ? idMatch[1] : '';
+      const isDirectImage = /\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(href);
+      return { ref: val, name, href, driveId, isPending: false, isImage: !looksLikeDocument && Boolean(driveId || isDirectImage) };
+    }
+
+    function base64ToBlob(base64, mimeType) {
+      const bin = atob(base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Blob([bytes], { type: mimeType || 'application/octet-stream' });
+    }
+
+    function rememberFileBlob(driveId, blob) {
+      const item = { url: URL.createObjectURL(blob), blob };
+      fileUrlCache.set(driveId, item);
+      return item;
+    }
+
+    async function fetchDriveFile(driveId) {
+      if (fileUrlCache.has(driveId)) return fileUrlCache.get(driveId);
+      const cached = await fileDbRun('cache', 'readonly', st => st.get(driveId));
+      if (fileUrlCache.has(driveId)) return fileUrlCache.get(driveId);
+      if (cached) return rememberFileBlob(driveId, cached);
+      if (serverApiVersion < 2 || !isAdminLoggedIn()) return null;
+      return new Promise(resolve => {
+        if (!fileFetchWaiters.has(driveId)) fileFetchWaiters.set(driveId, []);
+        fileFetchWaiters.get(driveId).push(resolve);
+        if (!fileFetchTimer) fileFetchTimer = setTimeout(runFileFetch, 60);
+      });
+    }
+
+    // 가까이 요청된 사진을 6장씩 묶어 한 번에 받습니다.
+    async function runFileFetch() {
+      const ids = Array.from(fileFetchWaiters.keys()).slice(0, 6);
+      const waiters = ids.map(id => fileFetchWaiters.get(id));
+      ids.forEach(id => fileFetchWaiters.delete(id));
+      fileFetchTimer = fileFetchWaiters.size > 0 ? setTimeout(runFileFetch, 60) : null;
+      let files = {};
+      try {
+        const res = await sendPostActionToSheet(attachAuthParams({ action: 'getFiles', ids: ids.join(',') }), 40000);
+        if (isServerAuthDenied(res)) forceLockAndPromptLogin(res.message);
+        else files = (res && res.files) || {};
+      } catch (e) {}
+      ids.forEach((id, i) => {
+        let item = null;
+        if (files[id] && files[id].data && isAdminLoggedIn()) {
+          const blob = base64ToBlob(files[id].data, files[id].mimeType);
+          item = rememberFileBlob(id, blob);
+          fileDbRun('cache', 'readwrite', st => st.put(blob, id));
+        }
+        waiters[i].forEach(resolve => resolve(item));
+      });
+    }
+
+    function clearFileCache() {
+      fileUrlCache.forEach(item => URL.revokeObjectURL(item.url));
+      fileUrlCache.clear();
+      fileDbRun('cache', 'readwrite', st => st.clear());
+    }
+
+    async function resolveImageSrc(ref) {
+      const info = parseFileRef(ref);
+      if (!info) return '';
+      if (info.isPending) {
+        const fileObj = await readPendingFile(info.ref);
+        return fileObj ? `data:${fileObj.mimeType};base64,${fileObj.base64Data}` : '';
+      }
+      if (!info.driveId) return info.href;
+      const item = await fetchDriveFile(info.driveId);
+      if (item) return item.url;
+      return `https://drive.google.com/thumbnail?id=${info.driveId}&sz=w800`;
+    }
+
+    // data-lr-file이 붙은 그림이 화면에 가까워지면 실제 사진을 채웁니다.
+    function initAttachmentImages() {
+      const load = async img => {
+        const ref = img.dataset.lrFile;
+        const src = await resolveImageSrc(ref);
+        if (!img.isConnected || img.dataset.lrFile !== ref) return;
+        if (src) img.src = src;
+        else img.dispatchEvent(new Event('error'));
+      };
+      const io = typeof IntersectionObserver === 'function'
+        ? new IntersectionObserver(list => list.forEach(it => {
+          if (!it.isIntersecting) return;
+          io.unobserve(it.target);
+          load(it.target);
+        }), { rootMargin: '300px' })
+        : null;
+      const scan = root => {
+        if (root.nodeType !== 1) return;
+        const imgs = Array.from(root.querySelectorAll('img[data-lr-file]'));
+        if (root.matches('img[data-lr-file]')) imgs.push(root);
+        imgs.forEach(img => (io ? io.observe(img) : load(img)));
+      };
+      new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(scan))).observe(document.body, { childList: true, subtree: true });
+      scan(document.body);
+    }
+
+    // 문서 파일 열기: 비공개라 서버에서 받아 보여 줍니다.
+    async function openAttachmentFile(ref) {
+      const info = parseFileRef(ref);
+      if (!info) return;
+      if (!info.isPending && (!info.driveId || serverApiVersion < 2)) {
+        window.open(info.href, '_blank', 'noopener');
+        return;
+      }
+      showToast('파일을 여는 중입니다...');
+      let blob = null;
+      if (info.isPending) {
+        const fileObj = await readPendingFile(info.ref);
+        if (fileObj) blob = base64ToBlob(fileObj.base64Data, fileObj.mimeType);
+      } else {
+        const item = await fetchDriveFile(info.driveId);
+        if (item) blob = item.blob;
+      }
+      if (!blob) {
+        showToast('파일을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.', true);
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = info.name || 'file';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      showToast('파일을 내려받았습니다.');
+    }
+
+    // 예전에 '링크가 있으면 누구나 보기'로 저장된 첨부를 '나만 보기'로 조금씩 바꿉니다.
+    async function lockOldAttachments() {
+      if (serverApiVersion < 2 || !isAdminLoggedIn()) return;
+      try {
+        if (localStorage.getItem('layer_replay_files_locked_v1') === '1') return;
+        for (let i = 0; i < 40; i++) {
+          const res = await sendPostActionToSheet(attachAuthParams({ action: 'lockFiles' }), 60000);
+          if (isServerAuthDenied(res) || !res || res.status !== 'ok') return;
+          if (res.done) {
+            localStorage.setItem('layer_replay_files_locked_v1', '1');
+            return;
+          }
+        }
+      } catch (e) {}
+    }
+
+    // ==================== 음력 기념일 확인 ====================
+    // 예전 음력표가 하루씩 틀린 날이 있어, 그때 저장된 기념일 중 어긋나는 것만 직접 확인받습니다.
+    const LUNAR_CHECK_KEY = 'layer_replay_lunar_checked_v1';
+
+    function loadLunarChecked() {
+      try { return JSON.parse(localStorage.getItem(LUNAR_CHECK_KEY) || '[]') || []; } catch (e) { return []; }
+    }
+
+    function markLunarChecked(id) {
+      try { localStorage.setItem(LUNAR_CHECK_KEY, JSON.stringify([...new Set([...loadLunarChecked(), String(id)])])); } catch (e) {}
+      renderLunarCheckCard();
+    }
+
+    function formatLunarLabel(l) {
+      return `음력 ${l.isLeap ? '윤' : ''}${l.month}월 ${l.day}일`;
+    }
+
+    function getLunarMismatches() {
+      const checked = loadLunarChecked();
+      return entries.filter(e => e.isAnniversary && e.anniversaryType === 'LUNAR' && !checked.includes(String(e.id)))
+        .map(e => ({ entry: e, right: solarStrToLunar(e.date) }))
+        .filter(({ entry, right }) => right && (right.month !== entry.lunarMonth || right.day !== entry.lunarDay));
+    }
+
+    function renderLunarCheckCard() {
+      const card = document.getElementById('lunarCheckCard');
+      const list = document.getElementById('lunarCheckList');
+      if (!card || !list) return;
+      const items = getLunarMismatches();
+      card.classList.toggle('hidden', items.length === 0);
+      list.innerHTML = items.map(({ entry, right }) => {
+        const saved = { month: entry.lunarMonth, day: entry.lunarDay, isLeap: entry.lunarIsLeap };
+        return `
+          <div class="p-2 rounded-xl border border-stone-200/80 bg-stone-50/60 space-y-1.5">
+            <p class="text-xs font-bold text-stone-800">${escapeHtml(getAnniversaryDisplayTitle(entry))}</p>
+            <p class="text-[11px] text-stone-500">저장된 양력 ${escapeHtml(entry.date)}</p>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="fixLunarAnniversary('${escapeHtml(entry.id)}')" class="px-2 py-1.5 rounded-lg bg-amber-500 text-stone-900 text-[11px] font-bold">${formatLunarLabel(right)}이 맞아요</button>
+              <button type="button" onclick="markLunarChecked('${escapeHtml(entry.id)}')" class="px-2 py-1.5 rounded-lg border border-stone-300 text-stone-600 text-[11px] font-semibold">${formatLunarLabel(saved)}이 맞아요</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function fixLunarAnniversary(id) {
+      const target = entries.find(e => String(e.id) === String(id));
+      if (!target) return;
+      const right = solarStrToLunar(target.date);
+      const body = parseAnniversaryFromContent(target.content, target.date).cleanContent;
+      const fixed = hydrateEntryAnniversary({ ...target, content: encodeAnniversaryContent(body, true, 'LUNAR', right) });
+      const k = commitEntryLocally(fixed, true);
+      rerenderActiveViewsAfterSync(false);
+      renderLunarCheckCard();
+      flushAndNotify(k, `${formatLunarLabel(right)}로 고쳤습니다.`);
     }
 
     let silentSyncActive = false; // 로컬 캐시가 있을 때 자동 동기화는 화면을 가리지 않음
@@ -4912,40 +5561,21 @@
         return;
       }
 
-      if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
-      }
+      if (btn) btn.disabled = true;
+      const k = commitQuoteLocally(text, author);
+      updateSheetQuotesBadge();
+      if (textInput) textInput.value = '';
+      if (authorInput) authorInput.value = '';
+      renderMaximLibraryList();
+      await flushAndNotify(k, '구글 시트(Quotes)에 새 문장이 등록되었습니다.');
+      if (btn) btn.disabled = false;
+    }
 
-      try {
-        const newId = 'sq_' + Date.now();
-        const res = await sendWriteActionToSheet(attachAuthParams({
-          action: 'addQuote',
-          id: newId,
-          text: text,
-          author: author
-        }), 12000);
-        if (isServerAuthDenied(res)) {
-          forceLockAndPromptLogin(res.message);
-          return;
-        }
-        applyServerAuthPayload(res);
-
-        sheetQuotes.unshift({ id: newId, text, author });
-        saveLocalSheetQuotes();
-        updateSheetQuotesBadge();
-        if (textInput) textInput.value = '';
-        if (authorInput) authorInput.value = '';
-        renderMaximLibraryList();
-        showToast('구글 시트(Quotes)에 새 문장이 등록되었습니다.');
-      } catch (err) {
-        showToast(`시트 등록 실패: ${err.message}`, true);
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = '<i class="fa-solid fa-plus text-[10px]"></i><span>시트 등록</span>';
-        }
-      }
+    function commitQuoteLocally(text, author) {
+      const id = 'sq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      sheetQuotes.unshift({ id, text, author });
+      saveLocalSheetQuotes();
+      return enqueueOp({ action: 'addQuote', id, payload: { id, text, author } });
     }
 
     function getSavedMaximEntry(dateStr) {
@@ -5050,31 +5680,8 @@
           fileName: ''
         };
 
-        if (isEdit) {
-          const idx = entries.findIndex(e => String(e.id) === maximEntry.id);
-          if (idx !== -1) entries[idx] = maximEntry;
-        } else {
-          entries.push(maximEntry);
-        }
-
-        saveLocalEntries();
+        const k = commitEntryLocally(maximEntry, isEdit);
         updateMaximSaveButtonStyle(true);
-
-        const saveRes = await sendWriteActionToSheet(attachAuthParams({
-          action: isEdit ? 'edit' : 'add',
-          id: maximEntry.id,
-          date: maximEntry.date,
-          time: maximEntry.time,
-          weather: maximEntry.weather,
-          category: maximEntry.category,
-          content: maximEntry.content,
-          file: ''
-        }));
-        if (isServerAuthDenied(saveRes)) {
-          forceLockAndPromptLogin(saveRes.message);
-          return;
-        }
-        applyServerAuthPayload(saveRes);
 
         const pool = getActiveQuotesPool();
         const normInput = normalizeForCompare(text);
@@ -5093,28 +5700,13 @@
             quoteBody = dashSplit[1].trim();
             quoteAuthor = dashSplit[2].trim();
           }
-          const newQuoteId = 'sq_' + Date.now();
-          try {
-            const qRes = await sendWriteActionToSheet(attachAuthParams({
-              action: 'addQuote',
-              id: newQuoteId,
-              text: quoteBody,
-              author: quoteAuthor
-            }), 12000);
-            if (!isServerAuthDenied(qRes)) {
-              applyServerAuthPayload(qRes);
-              sheetQuotes.unshift({ id: newQuoteId, text: quoteBody, author: quoteAuthor });
-              saveLocalSheetQuotes();
-              syncedToQuotes = true;
-            }
-          } catch (qErr) {}
+          commitQuoteLocally(quoteBody, quoteAuthor);
+          syncedToQuotes = true;
         }
 
-        if (syncedToQuotes) {
-          showToast('오늘의 글귀 저장 및 Quotes 시트에도 자동 등록되었습니다.');
-        } else {
-          showToast(isEdit ? '오늘의 글귀가 수정 저장되었습니다.' : '오늘의 글귀가 구글 시트에 저장되었습니다.');
-        }
+        await flushAndNotify(k, syncedToQuotes
+          ? '오늘의 글귀 저장 및 Quotes 시트에도 자동 등록되었습니다.'
+          : (isEdit ? '오늘의 글귀가 수정 저장되었습니다.' : '오늘의 글귀가 구글 시트에 저장되었습니다.'));
       } catch (err) {
         showToast(`명언 저장 실패: ${err.message}`, true);
       } finally {
@@ -5363,7 +5955,7 @@
       });
     }
 
-    async function sendActionToSheet(paramsObj, timeoutMs = 15000) {
+    async function requestActionFromSheet(paramsObj, timeoutMs = 15000) {
       const sep = DEFAULT_SHEET_URL.includes('?') ? '&' : '?';
       const qs = new URLSearchParams({
         ...paramsObj,
@@ -5394,6 +5986,12 @@
       return await sendJsonpRequest(paramsObj, timeoutMs);
     }
 
+    async function sendActionToSheet(paramsObj, timeoutMs = 15000) {
+      const res = await requestActionFromSheet(paramsObj, timeoutMs);
+      assertSameSession(paramsObj);
+      return res;
+    }
+
     // 쓰기 작업 전용: POST로만 전송합니다. (주소 길이 제한 없음, 토큰·본문이 주소에 남지 않음,
     // 응답 오류 시 JSONP로 같은 요청을 다시 보내지 않아 중복 저장을 막습니다.)
     async function sendWriteActionToSheet(paramsObj, timeoutMs = 15000) {
@@ -5420,7 +6018,9 @@
         if (!text || text.trim().startsWith('<')) {
           throw new Error('올바르지 않은 서버 응답');
         }
-        return JSON.parse(text.trim());
+        const parsed = JSON.parse(text.trim());
+        assertSameSession(paramsObj);
+        return parsed;
       } finally {
         if (timerId) clearTimeout(timerId);
       }
@@ -5481,7 +6081,7 @@
       return await sendActionToSheet(attachAuthParams(actionParams), timeoutMs);
     }
 
-    function mergeRecentEntriesIntoCache(recentList, windowDays = 15) {
+    function mergeRecentEntriesIntoCache(recentList, windowDays = 15, requestStartedAt = Date.now()) {
       if (!Array.isArray(recentList) || recentList.length === 0) return;
       const cutoffDate = new Date(Date.now() - windowDays * 24 * 60 * 60 * 1000);
       const cutoffYmd = formatDate(cutoffDate);
@@ -5498,7 +6098,7 @@
       const mergedMap = new Map();
       retainedOlder.forEach(item => mergedMap.set(String(item.id), item));
       recentList.forEach(item => mergedMap.set(String(item.id), item));
-      entries = Array.from(mergedMap.values());
+      entries = overlayEntries(Array.from(mergedMap.values()), requestStartedAt);
       saveLocalEntries();
     }
 
@@ -5523,18 +6123,19 @@
     }
 
     // bootstrap 응답의 interactions/quotes를 로컬 상태에 반영합니다. 변경이 있으면 true.
-    function applyBootstrapSecondary(raw, prevInterSig, prevQuotesSig) {
+    function applyBootstrapSecondary(raw, prevInterSig, prevQuotesSig, requestStartedAt) {
       let changed = false;
-      if (computeInteractionsSignature(raw.interactions) !== prevInterSig) {
-        interactions = raw.interactions;
+      const nextInteractions = overlayInteractions(raw.interactions, requestStartedAt);
+      if (computeInteractionsSignature(nextInteractions) !== prevInterSig) {
+        interactions = nextInteractions;
         saveLocalInteractions();
         changed = true;
       }
-      const normalizedQuotes = raw.quotes.map(q => ({
+      const normalizedQuotes = overlayQuotes(raw.quotes.map(q => ({
         id: String(q.id || ''),
         text: String(q.text || '').trim(),
         author: String(q.author || '').trim()
-      })).filter(q => q.text);
+      })).filter(q => q.text), requestStartedAt);
       if (computeQuotesSignature(normalizedQuotes) !== prevQuotesSig) {
         sheetQuotes = normalizedQuotes;
         saveLocalSheetQuotes();
@@ -5546,15 +6147,17 @@
     async function syncFullArchiveInBackground() {
       if (!isAdminLoggedIn()) return;
       try {
-        const prevSig = computeEntriesSignature(entries);
+        const startedAt = Date.now();
         const rawAll = await fetchSheetActionPayload({ action: 'get' }, 20000);
         if (isServerAuthDenied(rawAll)) {
           forceLockAndPromptLogin(rawAll.message);
           return;
         }
         applyServerAuthPayload(rawAll);
-        const parsedAll = normalizeSheetRows(rawAll);
-        if (parsedAll.length > 0) {
+        const receivedAll = normalizeSheetRows(rawAll);
+        const prevSig = computeEntriesSignature(entries);
+        const parsedAll = overlayEntries(receivedAll, startedAt);
+        if (receivedAll.length > 0) {
           const nextSig = computeEntriesSignature(parsedAll);
           if (nextSig !== prevSig) {
             entries = parsedAll;
@@ -5569,6 +6172,7 @@
     async function syncSecondarySheetData(prevInterSig, prevQuotesSig) {
       if (!isAdminLoggedIn()) return false;
       let changed = false;
+      const startedAt = Date.now();
 
       const [interSettled, quotesSettled] = await Promise.allSettled([
         sendActionToSheet(attachAuthParams({ action: 'getInteractions' }), 8000),
@@ -5583,7 +6187,8 @@
         }
         if (interRaw && !isServerAuthDenied(interRaw)) {
           applyServerAuthPayload(interRaw);
-          const interList = Array.isArray(interRaw) ? interRaw : (interRaw && Array.isArray(interRaw.data) ? interRaw.data : null);
+          const interReceived = Array.isArray(interRaw) ? interRaw : (interRaw && Array.isArray(interRaw.data) ? interRaw.data : null);
+          const interList = interReceived ? overlayInteractions(interReceived, startedAt) : null;
           if (Array.isArray(interList) && computeInteractionsSignature(interList) !== prevInterSig) {
             interactions = interList;
             saveLocalInteractions();
@@ -5602,11 +6207,11 @@
           applyServerAuthPayload(quotesRaw);
           const qList = Array.isArray(quotesRaw) ? quotesRaw : (quotesRaw && Array.isArray(quotesRaw.data) ? quotesRaw.data : null);
           if (Array.isArray(qList)) {
-            const normalizedQuotes = qList.map(q => ({
+            const normalizedQuotes = overlayQuotes(qList.map(q => ({
               id: String(q.id || ''),
               text: String(q.text || '').trim(),
               author: String(q.author || '').trim()
-            })).filter(q => q.text);
+            })).filter(q => q.text), startedAt);
             if (computeQuotesSignature(normalizedQuotes) !== prevQuotesSig) {
               sheetQuotes = normalizedQuotes;
               saveLocalSheetQuotes();
@@ -5635,6 +6240,9 @@
       const useFastRecent = !manual;
       silentSyncActive = !manual && entries.length > 0;
       updateSyncStatusDot('syncing', useFastRecent ? '최근 기록 우선 동기화 중...' : '전체 구글 시트 DB 불러오는 중...');
+
+      let startedAt = Date.now();
+      flushPendingOps();
 
       try {
         const prevEntriesSig = computeEntriesSignature(entries);
@@ -5665,6 +6273,7 @@
         let parsed = normalizeSheetRows(raw);
 
         if (useFastRecent && parsed.length === 0 && entries.length === 0) {
+          startedAt = Date.now();
           raw = await fetchSheetActionPayload({ action: 'get' }, 15000);
           if (isServerAuthDenied(raw)) {
             forceLockAndPromptLogin(raw.message);
@@ -5676,10 +6285,11 @@
         }
 
         if (isPartial) {
-          mergeRecentEntriesIntoCache(parsed, Number(raw && raw.days) || 15);
+          mergeRecentEntriesIntoCache(parsed, Number(raw && raw.days) || 15, startedAt);
           if (computeEntriesSignature(entries) !== prevEntriesSig) hasAnyDataChanged = true;
         } else if (parsed.length > 0) {
-          if (computeEntriesSignature(parsed) !== prevEntriesSig) {
+          parsed = overlayEntries(parsed, startedAt);
+          if (computeEntriesSignature(parsed) !== computeEntriesSignature(entries)) {
             entries = parsed;
             saveLocalEntries();
             hasAnyDataChanged = true;
@@ -5689,9 +6299,12 @@
         // 1차 일기 데이터 반영 후 로딩 모달은 즉시 닫아 화면 조작 지연을 줄입니다.
         setDbLoadingIndicator(false);
 
+        renderLunarCheckCard();
+        lockOldAttachments();
+
         // bootstrap 응답에 함께 온 반응·명언을 즉시 반영 (별도 서버 호출 불필요)
         const bootstrapSecondary = Boolean(raw && !Array.isArray(raw) && Array.isArray(raw.interactions) && Array.isArray(raw.quotes));
-        if (bootstrapSecondary && applyBootstrapSecondary(raw, prevInterSig, prevQuotesSig)) {
+        if (bootstrapSecondary && applyBootstrapSecondary(raw, prevInterSig, prevQuotesSig, startedAt)) {
           hasAnyDataChanged = true;
         }
 
@@ -5820,35 +6433,31 @@
     }
 
     function renderFileAttachmentBadge(fileUrl) {
-      const val = String(fileUrl || '').trim();
-      if (!val || val === 'undefined' || val === 'null') return '';
-      const href = val.startsWith('http') ? val : `https://drive.google.com/file/d/${val}/view`;
-      const idMatch = href.match(/\/d\/([a-zA-Z0-9_-]+)/) || href.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      const driveFileId = idMatch ? idMatch[1] : (!val.startsWith('http') ? val : '');
-      const isDirectImage = /\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(href);
-      const thumbSrc = driveFileId
-        ? `https://drive.google.com/thumbnail?id=${driveFileId}&sz=w800`
-        : (isDirectImage ? href : '');
+      const info = parseFileRef(fileUrl);
+      if (!info) return '';
+      const safeRef = escapeHtml(info.ref);
+      const waiting = info.isPending ? '<span class="block text-[10px] text-amber-700 font-semibold mt-0.5">보내기 대기 중</span>' : '';
 
-      if (thumbSrc) {
-        const safeThumb = escapeHtml(thumbSrc);
-        const safeHref = escapeHtml(href);
+      if (info.isImage) {
         return `
           <div class="mt-1.5">
-            <button type="button" onclick="event.stopPropagation(); openImageLightbox('${safeThumb}', '${safeHref}')" title="클릭하여 크게 보기" class="inline-block group text-left">
-              <img src="${safeThumb}" alt="첨부 이미지 미리보기" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" class="max-h-24 sm:max-h-32 max-w-full rounded-xl border border-stone-200 object-cover shadow-2xs group-hover:opacity-90 transition">
+            <button type="button" data-ref="${safeRef}" onclick="event.stopPropagation(); openImageLightbox(this.dataset.ref)" title="클릭하여 크게 보기" class="inline-block group text-left">
+              <img src="${BLANK_IMAGE}" data-lr-file="${safeRef}" alt="첨부 이미지 미리보기" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" class="h-24 sm:h-32 min-w-[72px] max-w-full rounded-xl border border-stone-200 object-cover shadow-2xs group-hover:opacity-90 transition">
               <span style="display:none;" class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 hover:bg-sky-100 transition shadow-2xs">
                 <i class="fa-solid fa-paperclip text-xs"></i>
               </span>
+              ${waiting}
             </button>
           </div>
         `;
       }
 
       return `
-        <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="첨부 파일 보기" aria-label="첨부 파일 보기" class="mt-1 inline-flex items-center justify-center w-7 h-7 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 hover:bg-sky-100 transition shadow-2xs">
-          <i class="fa-solid fa-paperclip text-xs"></i>
-        </a>
+        <button type="button" data-ref="${safeRef}" onclick="event.stopPropagation(); openAttachmentFile(this.dataset.ref)" title="첨부 파일 열기" class="mt-1 max-w-full inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 hover:bg-sky-100 transition shadow-2xs text-left">
+          <i class="fa-solid fa-paperclip text-xs shrink-0"></i>
+          <span class="text-[11px] font-semibold truncate">${escapeHtml(info.name || '첨부 파일')}</span>
+          ${waiting}
+        </button>
       `;
     }
 
@@ -6221,6 +6830,7 @@
       const noSpaces = val.replace(/\s/g, '').length;
       counter.innerText = `${withSpaces}자 (공백 제외 ${noSpaces}자)`;
       autoResizeWriteTextarea();
+      updateQuickFill();
     }
 
     function autoResizeWriteTextarea() {
@@ -6369,6 +6979,265 @@
       updateLunarDatePreview();
       document.getElementById('lateNightDateHintBar')?.classList.add('hidden');
       showToast('어제 날짜로 변경되었습니다.');
+    }
+
+    // ==================== 말하듯 입력 (다이어리용) ====================
+    // "어제 저녁에 비 옴 친구랑 파스타 먹음" → 날짜·시간대·날씨·카테고리를 찾아 제안합니다.
+    // 제안을 눌렀을 때만 채워지고, 바로 되돌릴 수 있습니다. 글 앞머리의 날짜·시간 말만 본문에서 덜어냅니다.
+    const SPOKEN_NATIVE_DAYS = { 하루: 1, 이틀: 2, 사흘: 3, 나흘: 4, 닷새: 5, 엿새: 6, 이레: 7, 일주일: 7, 여드레: 8, 아흐레: 9, 열흘: 10, 보름: 15 };
+    const SPOKEN_WEATHER_RULES = [
+      ['❄️', /(?:^|\s)(?:첫\s*|함박)?눈(?:이|도)?\s*(?:많이\s*|펑펑\s*|조금\s*)?(?:오|옴|와|왔|온|내리|내림|내려|내렸)|폭설|함박눈/],
+      ['☔', /(?:^|\s)비(?:가|도)?\s*(?:많이\s*|조금\s*|계속\s*)?(?:오|옴|와|왔|온|내리|내림|내려|내렸)|소나기|장마|장대비|이슬비|보슬비|비바람/],
+      ['☁️', /흐림|흐렸|흐린|흐리고|구름\s*(?:많|낀|꼈)|우중충/],
+      ['☀️', /맑음|맑았|맑은\s*(?:날|하늘)|맑고|화창|햇살|햇볕|쨍쨍|날씨(?:가)?\s*좋/]
+    ];
+    const SPOKEN_CATEGORY_RULES = [
+      ['Training', /운동|헬스|러닝|런닝|조깅|달리기|마라톤|요가|필라테스|수영|등산|자전거|스쿼트|벤치\s*프레스|데드리프트|홈트|웨이트|배드민턴|테니스|축구|농구|탁구|클라이밍|\d\s*(?:km|킬로)(?![가-힣]*\s*빠)/gi],
+      ['Reading', /(?:^|\s)책(?=\s|$|을|이|은|도|만|에서|으로)|독서|읽음|읽었|읽고|읽는|읽기|소설|시집|에세이|완독|도서관|서점|북카페/g],
+      ['Music', /음악|노래|앨범|콘서트|뮤지컬|플레이리스트|선곡|연주|피아노|기타\s*(?:를|치|쳤|연습)|바이올린|드럼|합창/g],
+      ['Food', /맛집|(?:^|[^약])\s(?:먹음|먹었|먹고|먹은|먹다|먹는)|카페|커피|요리|디저트|브런치|외식|파스타|치킨|피자|삼겹살|고기|국밥|라면|떡볶이|초밥|케이크|빵(?=\s|$|을|이|도|집)|맥주|와인/g],
+      ['etc', /모임|회식|결혼식|돌잔치|생신|생일|가족\s*행사|제사|동창회/g]
+    ];
+
+    function parseSpokenDiary(rawText, todayStr) {
+      const raw = String(rawText || '');
+      const nl = raw.indexOf('\n');
+      let head = (nl === -1 ? raw : raw.slice(0, nl)).trim();
+      const tailText = nl === -1 ? '' : raw.slice(nl);
+      if (!head) return null;
+
+      const base = parseLocalDateStr(todayStr);
+      const mondayOffset = (base.getDay() + 6) % 7; // 한 주는 월요일~일요일로 봅니다
+      const WEEK = '월화수목금토일';
+      const shift = n => formatDate(new Date(base.getFullYear(), base.getMonth(), base.getDate() + n));
+      const toDs = (y, m, d) => (m >= 1 && m <= 12 && d >= 1 && d <= new Date(y, m, 0).getDate()
+        ? `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}` : '');
+      // 연도가 없으면 지난 날로 봅니다. 단, 앞으로 한 달 안의 날짜는 다가올 날로 봅니다.
+      const guessYear = (m, d) => {
+        const thisYear = toDs(base.getFullYear(), m, d);
+        const nextYear = toDs(base.getFullYear() + 1, m, d);
+        const limit = shift(31);
+        if (thisYear && thisYear <= limit) return thisYear <= todayStr && nextYear && nextYear <= limit ? nextYear : thisYear;
+        return toDs(base.getFullYear() - 1, m, d);
+      };
+      const monthShift = (n, d) => {
+        const mBase = new Date(base.getFullYear(), base.getMonth() + n, 1);
+        return toDs(mBase.getFullYear(), mBase.getMonth() + 1, d);
+      };
+      const end = '(?:에는|에|은|는)?(?=\\s|$|,)';
+
+      // 각 규칙: [정규식 본문, 날짜 계산]
+      const dateRules = [
+        ['(\\d{4})\\s*[년.\\-/]\\s*(\\d{1,2})\\s*[월.\\-/]\\s*(\\d{1,2})\\s*일?', m => toDs(+m[1], +m[2], +m[3])],
+        ['(재작년|작년|지난해|올해)\\s*(\\d{1,2})\\s*월\\s*(\\d{1,2})\\s*일', m => toDs(base.getFullYear() - ({ 재작년: 2, 작년: 1, 지난해: 1, 올해: 0 })[m[1]], +m[2], +m[3])],
+        ['(재작년|작년)\\s*오늘', m => toDs(base.getFullYear() - (m[1] === '작년' ? 1 : 2), base.getMonth() + 1, base.getDate())],
+        ['(\\d{1,2})\\s*월\\s*(\\d{1,2})\\s*일', m => guessYear(+m[1], +m[2])],
+        ['(\\d{1,2})/(\\d{1,2})(?!\\s*(?:정도|만|쯤|컵|분량|남))', m => guessYear(+m[1], +m[2])],
+        ['(지지난|지난|저번|이번)\\s*달\\s*(\\d{1,2})\\s*일', m => monthShift(({ 지지난: -2, 지난: -1, 저번: -1, 이번: 0 })[m[1]], +m[2])],
+        ['(지지난|저저번|지난|저번|이번|다음|다다음|담)\\s*주\\s*(?:([월화수목금토일])요일|(주말))', m => shift(({ 지지난: -14, 저저번: -14, 지난: -7, 저번: -7, 이번: 0, 다음: 7, 담: 7, 다다음: 14 })[m[1]] - mondayOffset + (m[3] ? 5 : WEEK.indexOf(m[2])))],
+        ['(\\d{1,2})\\s*주\\s*전\\s*([월화수목금토일])요일', m => shift(-7 * m[1] - mondayOffset + WEEK.indexOf(m[2]))],
+        ['(\\d{1,3})\\s*(일|주)\\s*(전|뒤|후)', m => shift(m[1] * (m[2] === '주' ? 7 : 1) * (m[3] === '전' ? -1 : 1))],
+        [`(${Object.keys(SPOKEN_NATIVE_DAYS).join('|')})\\s*(전|뒤|후)`, m => shift(SPOKEN_NATIVE_DAYS[m[1]] * (m[2] === '전' ? -1 : 1))],
+        ['(?:지난|저번)\\s*주말', () => { const n = (base.getDay() + 1) % 7; return shift(-(n === 0 ? 7 : n === 1 ? 8 : n)); }],
+        ['(?:지난|저번)\\s*([월화수목금토일])요일', m => { const n = (mondayOffset - WEEK.indexOf(m[1]) + 7) % 7; return shift(-(n || 7)); }],
+        ['([월화수목금토일])요일', m => shift(-((mondayOffset - WEEK.indexOf(m[1]) + 7) % 7))],
+        ['(그끄저께|그끄제|엊그저께|엊그제|그저께|그제|어저께|어제|오늘|내일|모레|글피)', m => shift(({ 그끄저께: -3, 그끄제: -3, 엊그저께: -2, 엊그제: -2, 그저께: -2, 그제: -2, 어저께: -1, 어제: -1, 오늘: 0, 내일: 1, 모레: 2, 글피: 3 })[m[1]])],
+        ['(\\d{1,2})일(?!\\s*(?:동안|간|째|차|만|연속|정도|이나|내내))', m => { const cur = monthShift(0, +m[1]); return cur && cur <= todayStr ? cur : monthShift(-1, +m[1]); }]
+      ];
+      const timeBody = '(?:(오전|오후|아침|점심|저녁|밤|새벽|낮)\\s*)?(?:(\\d{1,2})\\s*시(?!간)(?:\\s*(반|\\d{1,2}\\s*분))?|(\\d{1,2}):(\\d{2}))(?:쯤|경)?(?:에|부터|까지)?(?=\\s|$|,)';
+      const readTime = m => {
+        const word = m[1] || '';
+        let h = Number(m[2] || m[4]);
+        const min = m[3] ? (m[3] === '반' ? 30 : parseInt(m[3], 10)) : Number(m[5] || 0);
+        if (h > 24 || min > 59) return '';
+        if ((word === '오후' || word === '저녁') && h < 12) h += 12;
+        else if ((word === '낮' || word === '점심') && h < 6) h += 12;
+        else if (word === '밤' && h >= 6 && h < 12) h += 12;
+        else if (['오전', '새벽', '밤'].includes(word) && h === 12) h = 0;
+        else if (!word && m[2] && h >= 1 && h <= 6) h += 12; // 그냥 '3시'는 보통 오후
+        return `${String(h % 24).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
+      };
+
+      const out = { date: '', time: '', period: '', weather: '', category: '', commute: '', text: '' };
+      const eat = m => { head = head.slice(m[0].length).replace(/^[\s,]+/, ''); };
+      const tryDate = (prefix, take) => {
+        for (const [body, calc] of dateRules) {
+          const m = head.match(new RegExp(prefix + body + end));
+          if (!m) continue;
+          const ds = calc(m);
+          if (!ds) continue;
+          out.date = ds;
+          if (take) eat(m);
+          return true;
+        }
+        return false;
+      };
+
+      // 1) 글 앞머리: 날짜 → 시간·시간대 (이 말들은 본문에서 덜어냅니다)
+      for (let i = 0; i < 4; i++) {
+        let m;
+        if (!out.date && (m = head.match(/^(?:어젯밤|간밤|지난밤)(?:에는|에|은|는)?(?=\s|$|,)/))) {
+          out.date = shift(-1); out.period = '밤'; eat(m); continue;
+        }
+        if (!out.date && tryDate('^', true)) continue;
+        if (!out.time && (m = head.match(new RegExp('^' + timeBody)))) {
+          const t = readTime(m);
+          if (t) { out.time = t; out.period = ''; eat(m); continue; }
+        }
+        if (!out.time && !out.period && (m = head.match(/^(새벽|오전|아침|점심|낮|오후|저녁|밤)(에는|에)?(?=\s|$|,)/))) {
+          const word = m[1];
+          if (['아침', '점심', '저녁', '밤'].includes(word)) out.period = word;
+          else if (word === '낮') out.period = '점심';
+          else out.time = { 새벽: '05:00', 오전: '10:00', 오후: '15:00' }[word];
+          // '아침 먹음', '저녁 운동'처럼 뒤 낱말과 한 덩어리면 본문에 남겨 둡니다
+          const next = head.slice(m[0].length).trim();
+          if (m[2] || (out.date && next && !/^(?:먹|식사|밥|메뉴|운동|산책|약속|회식|모임|도시락|굶|거르|겸)/.test(next))) { eat(m); continue; }
+        }
+        break;
+      }
+
+      // 2) 앞머리에 없으면 짧은 첫 줄 안에서만 찾습니다 (본문은 그대로 둡니다)
+      const isShort = head.length <= 40;
+      if (isShort && !out.date) tryDate('(?:^|\\s)', false);
+      if (isShort && !out.time && !out.period) {
+        const m = head.match(new RegExp('\\s' + timeBody));
+        if (m) out.time = readTime(m);
+      }
+      if (!out.time && !out.period && /^(?:하루\s*)?종일(?=\s|$)/.test(head)) out.period = '종일';
+
+      // 3) 날씨 · 카테고리 · 출근
+      const loneWeather = head.match(/^(?:날씨\s*(?:는|:)?\s*)?(맑음|흐림|비\s*옴|눈\s*옴|비|눈)(?=\s*(?:,|$))[\s,]*/) ||
+        head.match(/^(?:날씨\s*(?:는|:)?\s*)?(맑음|흐림|비\s*옴|눈\s*옴)(?=\s)[\s,]*/);
+      if (loneWeather) {
+        out.weather = { 맑: '☀️', 흐: '☁️', 비: '☔', 눈: '❄️' }[loneWeather[1].charAt(0)];
+        const rest = head.slice(loneWeather[0].length);
+        if (rest) head = rest;
+      } else {
+        const hit = SPOKEN_WEATHER_RULES.find(([, re]) => re.test(head));
+        if (hit) out.weather = hit[0];
+      }
+
+      const scanText = ` ${head} ${tailText.slice(0, 200)}`;
+      let best = null;
+      SPOKEN_CATEGORY_RULES.forEach(([cat, re]) => {
+        const hits = scanText.match(re);
+        if (!hits) return;
+        const at = scanText.search(re);
+        if (!best || hits.length > best.n || (hits.length === best.n && at < best.at)) best = { cat, n: hits.length, at };
+      });
+      if (best) out.category = best.cat;
+
+      if (/출근(?!\s*(?:안|못|길에|하기\s*싫))/.test(head)) {
+        if (/걸어서|도보|걸어\s*(?:갔|감)/.test(head)) out.commute = '👟';
+        else if (/운전|차\s*(?:타고|로|를)|자가용|자동차/.test(head)) out.commute = '🚗';
+        if (out.commute) {
+          out.category = 'Ordinary';
+          if (!out.time && !out.period) out.time = '07:30';
+          head = `${out.commute} ${head.replace(/^(?:🚗|👟)\s*/, '')}`;
+        }
+      }
+
+      // '@여수' 같은 장소는 이 앱의 해시태그로 바꿔 나중에 눌러서 모아볼 수 있게 합니다
+      head = head.replace(/(^|\s)@(?=[가-힣a-zA-Z0-9_])/g, '$1#');
+      out.text = head + tailText;
+      return out;
+    }
+
+    let quickFill = null;
+    let quickFillUndo = null;
+
+    function findWeatherBtn(weather) {
+      return Array.from(document.querySelectorAll('.weather-btn')).find(b => (b.textContent || '').includes(weather)) || null;
+    }
+
+    // 지금 쓰기 창과 비교해 실제로 달라지는 것만 남깁니다.
+    function buildQuickFillPlan() {
+      if (document.getElementById('editEntryId')?.value) return null;
+      const text = document.getElementById('writeContent')?.value || '';
+      const q = parseSpokenDiary(text, formatDate(new Date()));
+      if (!q) return null;
+      const [curDate, curTime] = (document.getElementById('writeDateTime')?.value || 'T').split('T');
+      const parts = [];
+      if (q.date && q.date !== curDate) {
+        const d = parseLocalDateStr(q.date);
+        const yearLabel = d.getFullYear() !== new Date().getFullYear() ? `${d.getFullYear()}년 ` : '';
+        parts.push(`${yearLabel}${d.getMonth() + 1}월 ${d.getDate()}일(${'일월화수목금토'[d.getDay()]})`);
+      }
+      if (q.period) {
+        const isOn = q.period === '종일' ? writeAllDay : (writePeriodSet.length === 1 && writePeriodSet[0] === q.period);
+        if (!isOn) parts.push(q.period);
+      } else if (q.time && q.time !== curTime) {
+        parts.push(formatKoreanTime(q.time));
+      }
+      if (q.weather && q.weather !== document.getElementById('writeWeather')?.value) parts.push(q.weather);
+      if (q.category && q.category !== document.getElementById('writeCategory')?.value) parts.push(q.category);
+      if (q.commute && !text.trim().startsWith(q.commute)) parts.push(`${q.commute} 출근`);
+      return parts.length > 0 ? { ...q, parts } : null;
+    }
+
+    function updateQuickFill() {
+      const box = document.getElementById('quickFillBox');
+      if (!box) return;
+      quickFill = buildQuickFillPlan();
+      quickFillUndo = null;
+      document.getElementById('quickFillUndoBtn')?.classList.add('hidden');
+      document.getElementById('quickFillBtn')?.classList.toggle('hidden', !quickFill);
+      box.classList.toggle('hidden', !quickFill);
+      if (!quickFill) return;
+      document.getElementById('quickFillText').innerText = quickFill.parts.join(' · ');
+      document.getElementById('quickFillBody').innerText = quickFill.text.split('\n')[0].trim() || '(본문 없음)';
+    }
+
+    function applyQuickFill() {
+      const q = quickFill;
+      const dtEl = document.getElementById('writeDateTime');
+      const contentEl = document.getElementById('writeContent');
+      if (!q || !dtEl || !contentEl) return;
+      const before = {
+        text: contentEl.value,
+        dateTime: dtEl.value,
+        periods: writePeriodSet.slice(),
+        allDay: writeAllDay,
+        weather: document.getElementById('writeWeather').value,
+        category: document.getElementById('writeCategory').value
+      };
+
+      let [datePart, timePart] = dtEl.value.split('T');
+      if (q.date) datePart = q.date;
+      if (q.period || q.time) {
+        writeAllDay = q.period === '종일';
+        writePeriodSet = q.period && !writeAllDay ? [q.period] : [];
+        timePart = writeAllDay ? '00:00' : (WRITE_PERIOD_TIMES[q.period] || q.time);
+      }
+      dtEl.value = `${datePart || selectedDateStr}T${timePart || getNowTimePart()}`;
+      setWriteTimePart(timePart || getNowTimePart());
+      syncWritePeriodUi();
+      if (q.weather) selectWeather(q.weather, findWeatherBtn(q.weather));
+      if (q.category) selectCategory(q.category, document.querySelector(`.cat-btn[data-category="${q.category}"]`));
+      contentEl.value = q.text;
+      handleWriteContentInput();
+
+      quickFill = null;
+      quickFillUndo = before;
+      document.getElementById('quickFillBtn').classList.add('hidden');
+      document.getElementById('quickFillUndoBtn').classList.remove('hidden');
+      document.getElementById('quickFillBox').classList.remove('hidden');
+      if (!q.text.trim()) contentEl.focus();
+      showToast('채웠습니다. 확인하고 저장해 주세요.');
+    }
+
+    function undoQuickFill() {
+      const u = quickFillUndo;
+      if (!u) return;
+      writePeriodSet = u.periods;
+      writeAllDay = u.allDay;
+      document.getElementById('writeDateTime').value = u.dateTime;
+      setWriteTimePart(u.dateTime.split('T')[1] || getNowTimePart());
+      syncWritePeriodUi();
+      selectWeather(u.weather, findWeatherBtn(u.weather));
+      selectCategory(u.category, document.querySelector(`.cat-btn[data-category="${u.category}"]`));
+      document.getElementById('writeContent').value = u.text;
+      handleWriteContentInput();
     }
 
     const WRITE_DRAFT_KEY = 'layer_replay_write_draft_v1';
@@ -6746,8 +7615,9 @@
         if (previewIcon) previewIcon.classList.remove('hidden');
         if (previewTitle) previewTitle.innerText = existingName;
         if (previewLink) {
-          previewLink.href = target.file;
-          previewLink.classList.remove('hidden');
+          const isDriveLink = !String(target.file).startsWith(PENDING_FILE_PREFIX);
+          previewLink.href = isDriveLink ? target.file : '#';
+          previewLink.classList.toggle('hidden', !isDriveLink);
         }
       }
 
@@ -6770,7 +7640,7 @@
       const memo = rawMemo.replace(/^🏃\s*/, '').trim();
       const content = memo ? `🏃 ${memo}` : '🏃';
       const weather = document.getElementById('writeWeather').value || '☀️';
-      const fileUrl = editId ? (document.getElementById('writeFileUrl').value || '').trim() : '';
+      const fileUrl = (document.getElementById('writeFileUrl').value || '').trim();
       await saveEntryDirectly({ id: editId, date: datePart, time: timePart, weather, category: 'Training', content, file: fileUrl });
     }
 
@@ -6784,16 +7654,20 @@
       const memo = rawMemo.replace(/^(🚗|👟|👣|🚶|🎉)\s*/, '').trim();
       const content = memo ? `${icon} ${memo}` : icon;
       const weather = document.getElementById('writeWeather').value || '☀️';
-      const fileUrl = editId ? (document.getElementById('writeFileUrl').value || '').trim() : '';
+      const fileUrl = (document.getElementById('writeFileUrl').value || '').trim();
       await saveEntryDirectly({ id: editId, date: datePart, time: timePart, weather, category: 'Ordinary', content, file: fileUrl });
     }
 
     async function saveEntryDirectly(data) {
       if (!isAdminLoggedIn()) { openAdminLoginModal(); return; }
       if (isSubmitting) return;
+      if (isAttachmentPreparing) { showToast('사진을 준비하는 중입니다. 잠시 후 다시 눌러 주세요.', true); return; }
       isSubmitting = true;
+      let k = '';
+      const isEdit = Boolean(data.id);
       try {
-        const isEdit = Boolean(data.id);
+        // 고른 사진이 있으면 빠른 기록에도 함께 저장합니다.
+        const fileUrl = pendingUploadFile ? await storePendingFile(pendingUploadFile) : (data.file || '');
         const entryObj = hydrateEntryAnniversary({
           id: isEdit ? String(data.id) : String(Date.now()),
           date: data.date,
@@ -6801,44 +7675,20 @@
           weather: data.weather,
           category: data.category,
           content: data.content,
-          file: data.file || '',
-          fileName: extractFileNameFromEntry({ file: data.file || '' })
+          file: fileUrl,
+          fileName: extractFileNameFromEntry({ file: fileUrl })
         });
-
-        if (isEdit) {
-          const idx = entries.findIndex(e => String(e.id) === entryObj.id);
-          if (idx !== -1) entries[idx] = entryObj;
-        } else {
-          entries.push(entryObj);
-        }
-
-        saveLocalEntries();
+        k = commitEntryLocally(entryObj, isEdit);
         selectedDateStr = entryObj.date;
         currentDate = parseLocalDateStr(entryObj.date);
         resetWriteForm(false);
         switchTab(lastBrowseMode);
-
-        const res = await sendWriteActionToSheet(attachAuthParams({
-          action: isEdit ? 'edit' : 'add',
-          id: entryObj.id,
-          date: entryObj.date,
-          time: entryObj.time,
-          weather: entryObj.weather,
-          category: entryObj.category,
-          content: entryObj.content,
-          file: entryObj.file
-        }), 15000);
-        if (isServerAuthDenied(res)) {
-          forceLockAndPromptLogin(res.message);
-          return;
-        }
-        applyServerAuthPayload(res);
-        showToast(isEdit ? '기록이 수정되었습니다.' : '빠른 기록이 저장되었습니다.');
       } catch (e) {
         showToast(`저장 중 오류: ${e.message}`, true);
       } finally {
         isSubmitting = false;
       }
+      if (k) await flushAndNotify(k, isEdit ? '기록이 수정되었습니다.' : '빠른 기록이 저장되었습니다.');
     }
 
     function clearSelectedFile() {
@@ -6928,6 +7778,7 @@
       const previewLink = document.getElementById('filePreviewLink');
 
       if (nameEl) nameEl.innerText = '파일 최적화 중...';
+      isAttachmentPreparing = true;
 
       try {
         const isImage = file.type.startsWith('image/');
@@ -6971,94 +7822,19 @@
       } catch (err) {
         showToast(`파일 처리 오류: ${err.message}`, true);
         clearSelectedFile();
+      } finally {
+        isAttachmentPreparing = false;
       }
-    }
-
-    async function uploadFileToGoogleDrive(fileObj, onProgress) {
-      if (!isAdminLoggedIn()) {
-        throw new Error('로그인 세션이 필요합니다.');
-      }
-      if (onProgress) onProgress(1, 1);
-
-      try {
-        const directRes = await sendPostActionToSheet(attachAuthParams({
-          action: 'uploadFileDirect',
-          fileName: fileObj.fileName,
-          mimeType: fileObj.mimeType,
-          base64Data: fileObj.base64Data
-        }), 25000);
-
-        if (isServerAuthDenied(directRes)) {
-          forceLockAndPromptLogin(directRes.message);
-          throw new Error(directRes.message || '세션 인증이 만료되었습니다.');
-        }
-        applyServerAuthPayload(directRes);
-        if (directRes && directRes.status === 'ok' && directRes.viewUrl) {
-          return `${directRes.viewUrl}#${encodeURIComponent(fileObj.fileName)}`;
-        }
-      } catch (postErr) {
-        if (!adminSession.loggedIn) throw postErr;
-      }
-
-      const uploadId = 'up_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-      const chunkSize = 6000;
-      const totalChunks = Math.ceil(fileObj.base64Data.length / chunkSize);
-      const batchSize = 3;
-      let completed = 0;
-
-      for (let start = 0; start < totalChunks; start += batchSize) {
-        const batchPromises = [];
-        for (let i = start; i < Math.min(start + batchSize, totalChunks); i++) {
-          const slice = fileObj.base64Data.slice(i * chunkSize, (i + 1) * chunkSize);
-          batchPromises.push(
-            sendJsonpRequest(attachAuthParams({
-              action: 'uploadChunk',
-              uploadId: uploadId,
-              index: String(i),
-              data: slice
-            }), 15000).then(res => {
-              if (isServerAuthDenied(res)) {
-                forceLockAndPromptLogin(res.message);
-                throw new Error(res.message || '세션 인증이 만료되었습니다.');
-              }
-              applyServerAuthPayload(res);
-              if (!res || res.status !== 'ok') {
-                throw new Error((res && res.message) || `조각(${i + 1}/${totalChunks}) 전송 실패`);
-              }
-              completed++;
-              if (onProgress) onProgress(completed, totalChunks);
-            })
-          );
-        }
-        await Promise.all(batchPromises);
-      }
-
-      const finishRes = await sendJsonpRequest(attachAuthParams({
-        action: 'uploadFinish',
-        uploadId: uploadId,
-        total: String(totalChunks),
-        fileName: fileObj.fileName,
-        mimeType: fileObj.mimeType
-      }), 25000);
-
-      if (isServerAuthDenied(finishRes)) {
-        forceLockAndPromptLogin(finishRes.message);
-        throw new Error(finishRes.message || '세션 인증이 만료되었습니다.');
-      }
-      applyServerAuthPayload(finishRes);
-
-      if (!finishRes || finishRes.status !== 'ok' || !finishRes.viewUrl) {
-        throw new Error((finishRes && finishRes.message) || '구글 드라이브 최종 파일 생성 실패');
-      }
-
-      return `${finishRes.viewUrl}#${encodeURIComponent(fileObj.fileName)}`;
     }
 
     async function handleDiarySubmit(event) {
       event.preventDefault();
       if (!isAdminLoggedIn()) { openAdminLoginModal(); return; }
       if (isSubmitting) return;
+      if (isAttachmentPreparing) { showToast('사진을 준비하는 중입니다. 잠시 후 다시 눌러 주세요.', true); return; }
       isSubmitting = true;
+      let k = '';
+      let doneMessage = '';
 
       const submitBtn = document.getElementById('submitDiaryBtn');
       const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
@@ -7088,17 +7864,9 @@
 
         let fileUrl = document.getElementById('writeFileUrl').value.trim();
 
-        if (pendingUploadFile) {
-          fileUrl = await uploadFileToGoogleDrive(pendingUploadFile, (cur, tot) => {
-            if (submitBtn) {
-              submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 드라이브 전송 중 (${cur}/${tot})...`;
-            }
-          });
-        }
-
-        if (submitBtn) {
-          submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 시트에 저장 중...`;
-        }
+        if (content.length > 49000) throw new Error('본문이 너무 깁니다. 나눠서 저장해 주세요.');
+        if (!content && !fileUrl && !pendingUploadFile) throw new Error('내용을 입력해 주세요.');
+        if (pendingUploadFile) fileUrl = await storePendingFile(pendingUploadFile);
 
         const entryId = editId ? editId : String(Date.now());
         const entryObj = hydrateEntryAnniversary({
@@ -7112,56 +7880,24 @@
           fileName: extractFileNameFromEntry({ file: fileUrl })
         });
 
-        const oldFileToTrash = (editId && originalEditFileUrl && originalEditFileUrl !== fileUrl)
-          ? originalEditFileUrl
-          : '';
-
-        const saveRes = await sendWriteActionToSheet(attachAuthParams({
-          action: editId ? 'edit' : 'add',
-          id: entryObj.id,
-          date: entryObj.date,
-          time: entryObj.time,
-          weather: entryObj.weather,
-          category: entryObj.category,
-          content: entryObj.content,
-          file: entryObj.file,
-          oldFileUrl: oldFileToTrash
-        }), 15000);
-
-        if (isServerAuthDenied(saveRes)) {
-          forceLockAndPromptLogin(saveRes.message);
-          return;
-        }
-        applyServerAuthPayload(saveRes);
-
-        if (editId) {
-          const idx = entries.findIndex(e => String(e.id) === String(editId));
-          if (idx !== -1) entries[idx] = entryObj;
-        } else {
-          entries.push(entryObj);
-        }
-
-        saveLocalEntries();
+        k = commitEntryLocally(entryObj, Boolean(editId));
         selectedDateStr = entryObj.date;
         currentDate = parseLocalDateStr(entryObj.date);
         resetWriteForm(false);
         switchTab(lastBrowseMode);
-        if (isAnniversary) {
-          showToast(anniversaryType === 'LUNAR' && lunarObj
-            ? `음력 기념일(음력 ${lunarObj.month}.${lunarObj.day})이 저장되었습니다.`
-            : '기념일이 저장되었습니다.');
-        } else {
-          showToast(fileUrl ? '구글 드라이브 업로드 및 기록 저장 완료!' : '기록이 저장되었습니다.');
-        }
+        doneMessage = isAnniversary
+          ? (anniversaryType === 'LUNAR' && lunarObj ? `음력 기념일(음력 ${lunarObj.month}.${lunarObj.day})이 저장되었습니다.` : '기념일이 저장되었습니다.')
+          : (fileUrl.startsWith(PENDING_FILE_PREFIX) ? '구글 드라이브 업로드 및 기록 저장 완료!' : '기록이 저장되었습니다.');
       } catch (err) {
         showToast(`저장 실패: ${err.message}`, true);
       } finally {
         isSubmitting = false;
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = originalBtnHtml;
+          if (!k) submitBtn.innerHTML = originalBtnHtml;
         }
       }
+      if (k) await flushAndNotify(k, doneMessage);
     }
 
     function requestDeleteEntry(id) {
@@ -7209,9 +7945,6 @@
 
     async function deleteEntry(id) {
       if (!isAdminLoggedIn()) { openAdminLoginModal(); return; }
-      const target = entries.find(e => String(e.id) === String(id));
-      const targetFileUrl = target && target.file ? String(target.file).trim() : '';
-
       entries = entries.filter(e => String(e.id) !== String(id));
       saveLocalEntries();
       renderCalendar();
@@ -7223,21 +7956,8 @@
         performSearch();
       }
 
-      try {
-        const res = await sendWriteActionToSheet(attachAuthParams({
-          action: 'delete',
-          id: String(id),
-          fileUrl: targetFileUrl
-        }), 12000);
-        if (isServerAuthDenied(res)) {
-          forceLockAndPromptLogin(res.message);
-          return;
-        }
-        applyServerAuthPayload(res);
-        showToast('기록이 삭제되었습니다.');
-      } catch (e) {
-        showToast('삭제 동기화 중 오류가 발생했습니다.', true);
-      }
+      const k = enqueueOp({ action: 'delete', id: String(id), payload: { id: String(id) } });
+      await flushAndNotify(k, '기록이 삭제되었습니다.');
     }
 
     function normalizeForCompare(str) {
