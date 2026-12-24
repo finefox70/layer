@@ -412,6 +412,7 @@
       border-color: #2b2725 !important;
     }
     body.dark-mode input,
+    body.dark-mode select,
     body.dark-mode textarea {
       background-color: #24211f !important;
       color: #e7e5e4 !important;
@@ -891,7 +892,42 @@
     }
   </style>
   <!-- 화면 스타일 (Tailwind 3.4에서 이 앱이 쓰는 것만 뽑아 넣음) -->
-  <style id="tailwindCss">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.-right-0\.5{right:-.125rem}.-top-0\.5{top:-.125rem}.bottom-20{bottom:5rem}.bottom-5{bottom:1.25rem}.left-0{left:0}.left-3{left:.75rem}.left-4{left:1rem}.right-0{right:0}.right-1\.5{right:.375rem}.right-3{right:.75rem}.right-4{right:1rem}.top-0{top:0}.top-1\.5{top:.375rem}.top-2\.5{top:.625rem}.top-\[106px\]{top:106px}.top-\[52px\]{top:52px}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[60\]{z-index:60}.z-\[80\]{z-index:80}.order-1{order:1}.order-2{order:2}.order-3{order:3}.order-4{order:4}.order-5{order:5}.order-6{order:6}.order-7{order:7}.order-8{order:8}.order-9{order:9}.col-span-1{grid-column:span 1/span 1}.col-span-2{grid-column:span 2/span 2}.-mx-0\.5{margin-left:-.125rem;margin-right:-.125rem}.mx-0\.5{margin-left:.125rem;margin-right:.125rem}.mx-auto{margin-left:auto;margin-right:auto}.-mt-1{margin-top:-.25rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.ml-0\.5{margin-left:.125rem}.ml-auto{margin-left:auto}.mr-0\.5{margin-right:.125rem}.mr-1{margin-right:.25rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-6{margin-top:1.5rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-24{height:6rem}.h-28{height:7rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-52{max-height:13rem}.max-h-60{max-height:15rem}.max-h-72{max-height:18rem}.max-h-\[52vh\]{max-height:52vh}.max-h-\[78vh\]{max-height:78vh}.max-h-\[88vh\]{max-height:88vh}.max-h-\[90vh\]{max-height:90vh}.min-h-0{min-height:0}.min-h-\[100dvh\]{min-height:100dvh}.min-h-\[14px\]{min-height:14px}.min-h-\[30px\]{min-height:30px}.min-h-\[36px\]{min-height:36px}.w-0{width:0}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-24{width:6rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-64{width:16rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[92px\]{width:92px}.w-\[calc\(100vw-24px\)\]{width:calc(100vw - 24px)}.w-auto{width:auto}.w-full{width:100%}.w-max{width:-moz-max-content;width:max-content}.min-w-0{min-width:0}.min-w-\[115px\]{min-width:115px}.min-w-\[125px\]{min-width:125px}.min-w-\[130px\]{min-width:130px}.min-w-\[28px\]{min-width:28px}.min-w-\[34px\]{min-width:34px}.min-w-\[72px\]{min-width:72px}.min-w-\[96px\]{min-width:96px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-\[115px\]{max-width:115px}.max-w-\[230px\]{max-width:230px}.max-w-\[300px\]{max-width:300px}.max-w-\[330px\]{max-width:330px}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-default{cursor:default}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-none{resize:none}.resize{resize:both}.list-none{list-style-type:none}.appearance-none{-webkit-appearance:none;-moz-appearance:none;appearance:none}.grid-flow-col{grid-auto-flow:column}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.grid-rows-7{grid-template-rows:repeat(7,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.flex-nowrap{flex-wrap:nowrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-2{-moz-column-gap:.5rem;column-gap:.5rem}.gap-y-0\.5{row-gap:.125rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.divide-x>:not([hidden])~:not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px*var(--tw-divide-x-reverse));border-left-width:calc(1px*(1 - var(--tw-divide-x-reverse)))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-stone-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(245 245 244/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2px\]{border-radius:2px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t{border-top-left-radius:.25rem;border-top-right-radius:.25rem}.rounded-t-sm{border-top-left-radius:.125rem;border-top-right-radius:.125rem}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-200\/80{border-color:hsla(48,97%,77%,.8)}.border-amber-200\/90{border-color:hsla(48,97%,77%,.9)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-300\/80{border-color:rgba(252,211,77,.8)}.border-amber-300\/90{border-color:rgba(252,211,77,.9)}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-200\/80{border-color:rgba(167,243,208,.8)}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254/var(--tw-border-opacity,1))}.border-indigo-200\/80{border-color:rgba(199,210,254,.8)}.border-indigo-600{--tw-border-opacity:1;border-color:rgb(79 70 229/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-200\/70{border-color:rgba(254,205,211,.7)}.border-rose-200\/80{border-color:rgba(254,205,211,.8)}.border-rose-200\/90{border-color:rgba(254,205,211,.9)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-200\/70{border-color:rgba(186,230,253,.7)}.border-sky-200\/80{border-color:rgba(186,230,253,.8)}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.border-stone-100{--tw-border-opacity:1;border-color:rgb(245 245 244/var(--tw-border-opacity,1))}.border-stone-200{--tw-border-opacity:1;border-color:rgb(231 229 228/var(--tw-border-opacity,1))}.border-stone-200\/40{border-color:hsla(20,6%,90%,.4)}.border-stone-200\/60{border-color:hsla(20,6%,90%,.6)}.border-stone-200\/70{border-color:hsla(20,6%,90%,.7)}.border-stone-200\/80{border-color:hsla(20,6%,90%,.8)}.border-stone-200\/90{border-color:hsla(20,6%,90%,.9)}.border-stone-300{--tw-border-opacity:1;border-color:rgb(214 211 209/var(--tw-border-opacity,1))}.border-stone-700{--tw-border-opacity:1;border-color:rgb(68 64 60/var(--tw-border-opacity,1))}.border-stone-800{--tw-border-opacity:1;border-color:rgb(41 37 36/var(--tw-border-opacity,1))}.border-stone-900{--tw-border-opacity:1;border-color:rgb(28 25 23/var(--tw-border-opacity,1))}.border-violet-200{--tw-border-opacity:1;border-color:rgb(221 214 254/var(--tw-border-opacity,1))}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-l-amber-400{--tw-border-opacity:1;border-left-color:rgb(251 191 36/var(--tw-border-opacity,1))}.bg-\[\#1a1817\]{--tw-bg-opacity:1;background-color:rgb(26 24 23/var(--tw-bg-opacity,1))}.bg-\[\#1e2433\]{--tw-bg-opacity:1;background-color:rgb(30 36 51/var(--tw-bg-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-200{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.bg-amber-200\/70{background-color:hsla(48,97%,77%,.7)}.bg-amber-200\/85{background-color:hsla(48,97%,77%,.85)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/55{background-color:rgba(255,251,235,.55)}.bg-amber-50\/70{background-color:rgba(255,251,235,.7)}.bg-amber-50\/75{background-color:rgba(255,251,235,.75)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-50\/70{background-color:rgba(236,253,245,.7)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-indigo-50\/40{background-color:rgba(238,242,255,.4)}.bg-indigo-50\/50{background-color:rgba(238,242,255,.5)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-50\/30{background-color:rgba(255,241,242,.3)}.bg-rose-50\/40{background-color:rgba(255,241,242,.4)}.bg-rose-50\/70{background-color:rgba(255,241,242,.7)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-sky-200\/50{background-color:rgba(186,230,253,.5)}.bg-sky-300\/75{background-color:rgba(125,211,252,.75)}.bg-sky-400\/85{background-color:rgba(56,189,248,.85)}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-50\/70{background-color:rgba(240,249,255,.7)}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-slate-500{--tw-bg-opacity:1;background-color:rgb(100 116 139/var(--tw-bg-opacity,1))}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244/var(--tw-bg-opacity,1))}.bg-stone-100\/90{background-color:hsla(60,5%,96%,.9)}.bg-stone-200{--tw-bg-opacity:1;background-color:rgb(231 229 228/var(--tw-bg-opacity,1))}.bg-stone-200\/40{background-color:hsla(20,6%,90%,.4)}.bg-stone-200\/70{background-color:hsla(20,6%,90%,.7)}.bg-stone-200\/75{background-color:hsla(20,6%,90%,.75)}.bg-stone-200\/80{background-color:hsla(20,6%,90%,.8)}.bg-stone-400{--tw-bg-opacity:1;background-color:rgb(168 162 158/var(--tw-bg-opacity,1))}.bg-stone-50{--tw-bg-opacity:1;background-color:rgb(250 250 249/var(--tw-bg-opacity,1))}.bg-stone-50\/40{background-color:hsla(60,9%,98%,.4)}.bg-stone-50\/50{background-color:hsla(60,9%,98%,.5)}.bg-stone-50\/60{background-color:hsla(60,9%,98%,.6)}.bg-stone-50\/70{background-color:hsla(60,9%,98%,.7)}.bg-stone-50\/80{background-color:hsla(60,9%,98%,.8)}.bg-stone-50\/90{background-color:hsla(60,9%,98%,.9)}.bg-stone-50\/95{background-color:hsla(60,9%,98%,.95)}.bg-stone-700{--tw-bg-opacity:1;background-color:rgb(68 64 60/var(--tw-bg-opacity,1))}.bg-stone-800{--tw-bg-opacity:1;background-color:rgb(41 37 36/var(--tw-bg-opacity,1))}.bg-stone-900{--tw-bg-opacity:1;background-color:rgb(28 25 23/var(--tw-bg-opacity,1))}.bg-stone-900\/10{background-color:rgba(28,25,23,.1)}.bg-stone-900\/45{background-color:rgba(28,25,23,.45)}.bg-stone-900\/5{background-color:rgba(28,25,23,.05)}.bg-stone-900\/50{background-color:rgba(28,25,23,.5)}.bg-stone-900\/55{background-color:rgba(28,25,23,.55)}.bg-stone-900\/65{background-color:rgba(28,25,23,.65)}.bg-stone-950\/30{background-color:rgba(12,10,9,.3)}.bg-stone-950\/85{background-color:rgba(12,10,9,.85)}.bg-transparent{background-color:transparent}.bg-violet-100{--tw-bg-opacity:1;background-color:rgb(237 233 254/var(--tw-bg-opacity,1))}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-violet-500{--tw-bg-opacity:1;background-color:rgb(139 92 246/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/70{background-color:hsla(0,0%,100%,.7)}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-white\/85{background-color:hsla(0,0%,100%,.85)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-0\.5{padding-left:.125rem;padding-right:.125rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-0\.5{padding-bottom:.125rem}.pb-1{padding-bottom:.25rem}.pb-1\.5{padding-bottom:.375rem}.pb-10{padding-bottom:2.5rem}.pb-12{padding-bottom:3rem}.pb-2{padding-bottom:.5rem}.pb-2\.5{padding-bottom:.625rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pl-8{padding-left:2rem}.pl-9{padding-left:2.25rem}.pr-0\.5{padding-right:.125rem}.pr-2{padding-right:.5rem}.pr-3{padding-right:.75rem}.pr-8{padding-right:2rem}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.pt-1\.5{padding-top:.375rem}.pt-16{padding-top:4rem}.pt-2{padding-top:.5rem}.pt-6{padding-top:1.5rem}.pt-\[58px\]{padding-top:58px}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-middle{vertical-align:middle}.align-text-bottom{vertical-align:text-bottom}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[7px\]{font-size:7px}.text-\[8px\]{font-size:8px}.text-\[9\.5px\]{font-size:9.5px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-\[1\.4\]{line-height:1.4}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-600\/90{color:rgba(225,29,72,.9)}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-stone-100{--tw-text-opacity:1;color:rgb(245 245 244/var(--tw-text-opacity,1))}.text-stone-300{--tw-text-opacity:1;color:rgb(214 211 209/var(--tw-text-opacity,1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158/var(--tw-text-opacity,1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108/var(--tw-text-opacity,1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78/var(--tw-text-opacity,1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60/var(--tw-text-opacity,1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23/var(--tw-text-opacity,1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.decoration-sky-300{text-decoration-color:#7dd3fc}.accent-amber-500{accent-color:#f59e0b}.accent-stone-800{accent-color:#292524}.opacity-0{opacity:0}.opacity-45{opacity:.45}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-75{opacity:.75}.opacity-85{opacity:.85}.opacity-90{opacity:.9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-1,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-inset{--tw-ring-inset:inset}.ring-amber-300\/80{--tw-ring-color:rgba(252,211,77,.8)}.ring-amber-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36/var(--tw-ring-opacity,1))}.ring-stone-800{--tw-ring-opacity:1;--tw-ring-color:rgb(41 37 36/var(--tw-ring-opacity,1))}.ring-violet-500{--tw-ring-opacity:1;--tw-ring-color:rgb(139 92 246/var(--tw-ring-opacity,1))}.ring-white{--tw-ring-opacity:1;--tw-ring-color:rgb(255 255 255/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.invert{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.invert{--tw-invert:invert(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-\[3px\]{--tw-backdrop-blur:blur(3px)}.backdrop-blur-\[3px\],.backdrop-blur-md{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}@media (hover:hover) and (pointer:fine){.hover\:scale-125:hover{--tw-scale-x:1.25;--tw-scale-y:1.25;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-emerald-500:hover{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.hover\:border-emerald-600:hover{--tw-border-opacity:1;border-color:rgb(5 150 105/var(--tw-border-opacity,1))}.hover\:border-indigo-400:hover{--tw-border-opacity:1;border-color:rgb(129 140 248/var(--tw-border-opacity,1))}.hover\:border-rose-400:hover{--tw-border-opacity:1;border-color:rgb(251 113 133/var(--tw-border-opacity,1))}.hover\:border-sky-600:hover{--tw-border-opacity:1;border-color:rgb(2 132 199/var(--tw-border-opacity,1))}.hover\:border-stone-400:hover{--tw-border-opacity:1;border-color:rgb(168 162 158/var(--tw-border-opacity,1))}.hover\:border-stone-500:hover{--tw-border-opacity:1;border-color:rgb(120 113 108/var(--tw-border-opacity,1))}.hover\:border-stone-800:hover{--tw-border-opacity:1;border-color:rgb(41 37 36/var(--tw-border-opacity,1))}.hover\:border-violet-400:hover{--tw-border-opacity:1;border-color:rgb(167 139 250/var(--tw-border-opacity,1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-rose-500\/20:hover{background-color:rgba(244,63,94,.2)}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60/var(--tw-bg-opacity,1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.hover\:bg-sky-600:hover{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.hover\:bg-stone-100:hover{--tw-bg-opacity:1;background-color:rgb(245 245 244/var(--tw-bg-opacity,1))}.hover\:bg-stone-100\/90:hover{background-color:hsla(60,5%,96%,.9)}.hover\:bg-stone-200:hover{--tw-bg-opacity:1;background-color:rgb(231 229 228/var(--tw-bg-opacity,1))}.hover\:bg-stone-200\/60:hover{background-color:hsla(20,6%,90%,.6)}.hover\:bg-stone-200\/70:hover{background-color:hsla(20,6%,90%,.7)}.hover\:bg-stone-200\/80:hover{background-color:hsla(20,6%,90%,.8)}.hover\:bg-stone-50:hover{--tw-bg-opacity:1;background-color:rgb(250 250 249/var(--tw-bg-opacity,1))}.hover\:bg-stone-800:hover{--tw-bg-opacity:1;background-color:rgb(41 37 36/var(--tw-bg-opacity,1))}.hover\:bg-stone-900:hover{--tw-bg-opacity:1;background-color:rgb(28 25 23/var(--tw-bg-opacity,1))}.hover\:bg-stone-900\/90:hover{background-color:rgba(28,25,23,.9)}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:bg-white\/25:hover{background-color:hsla(0,0%,100%,.25)}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.hover\:text-rose-500:hover{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.hover\:text-sky-700:hover{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.hover\:text-sky-900:hover{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.hover\:text-stone-700:hover{--tw-text-opacity:1;color:rgb(68 64 60/var(--tw-text-opacity,1))}.hover\:text-stone-800:hover{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.hover\:decoration-sky-600:hover{text-decoration-color:#0284c7}.hover\:ring-2:hover{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.hover\:ring-stone-400:hover{--tw-ring-opacity:1;--tw-ring-color:rgb(168 162 158/var(--tw-ring-opacity,1))}}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-0:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(var(--tw-ring-offset-width)) var(--tw-ring-color)}.focus\:ring-0:focus,.focus\:ring-1:focus{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-amber-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36/var(--tw-ring-opacity,1))}.focus\:ring-rose-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(244 63 94/var(--tw-ring-opacity,1))}.focus\:ring-stone-700:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(68 64 60/var(--tw-ring-opacity,1))}.focus\:ring-stone-800:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(41 37 36/var(--tw-ring-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.active\:scale-\[0\.99\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99}@media (hover:hover) and (pointer:fine){.group:hover .group-hover\:text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.group:hover .group-hover\:text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.group:hover .group-hover\:opacity-90{opacity:.9}}@media (min-width:640px){.sm\:absolute{position:absolute}.sm\:left-auto{left:auto}.sm\:right-0{right:0}.sm\:right-4{right:1rem}.sm\:right-6{right:1.5rem}.sm\:top-3{top:.75rem}.sm\:top-\[62px\]{top:62px}.sm\:top-full{top:100%}.sm\:order-1{order:1}.sm\:order-2{order:2}.sm\:order-3{order:3}.sm\:order-4{order:4}.sm\:order-5{order:5}.sm\:order-6{order:6}.sm\:order-7{order:7}.sm\:order-8{order:8}.sm\:col-span-2{grid-column:span 2/span 2}.sm\:mt-0{margin-top:0}.sm\:mt-1{margin-top:.25rem}.sm\:mt-1\.5{margin-top:.375rem}.sm\:block{display:block}.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:hidden{display:none}.sm\:h-28{height:7rem}.sm\:h-32{height:8rem}.sm\:h-4{height:1rem}.sm\:h-5{height:1.25rem}.sm\:h-8{height:2rem}.sm\:h-9{height:2.25rem}.sm\:h-\[26px\]{height:26px}.sm\:h-\[30px\]{height:30px}.sm\:max-h-\[520px\]{max-height:520px}.sm\:min-h-\[60px\]{min-height:60px}.sm\:w-20{width:5rem}.sm\:w-28{width:7rem}.sm\:w-4{width:1rem}.sm\:w-5{width:1.25rem}.sm\:w-8{width:2rem}.sm\:w-9{width:2.25rem}.sm\:w-\[26px\]{width:26px}.sm\:min-w-\[36px\]{min-width:36px}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-end{justify-content:flex-end}.sm\:gap-1{gap:.25rem}.sm\:gap-1\.5{gap:.375rem}.sm\:gap-2{gap:.5rem}.sm\:gap-3\.5{gap:.875rem}.sm\:space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.sm\:space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.sm\:overflow-y-auto{overflow-y:auto}.sm\:rounded-lg{border-radius:.5rem}.sm\:p-1{padding:.25rem}.sm\:p-1\.5{padding:.375rem}.sm\:p-2\.5{padding:.625rem}.sm\:p-3{padding:.75rem}.sm\:p-3\.5{padding:.875rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-1\.5{padding-left:.375rem;padding-right:.375rem}.sm\:px-2{padding-left:.5rem;padding-right:.5rem}.sm\:px-2\.5{padding-left:.625rem;padding-right:.625rem}.sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.sm\:py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.sm\:py-2{padding-top:.5rem;padding-bottom:.5rem}.sm\:py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.sm\:pr-1{padding-right:.25rem}.sm\:pt-20{padding-top:5rem}.sm\:pt-4{padding-top:1rem}.sm\:text-\[10px\]{font-size:10px}.sm\:text-\[11px\]{font-size:11px}.sm\:text-\[13px\]{font-size:13px}.sm\:text-\[9px\]{font-size:9px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}.sm\:opacity-0{opacity:0}.sm\:backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}@media (hover:hover) and (pointer:fine){.group:hover .sm\:group-hover\:opacity-100{opacity:1}}}@media (prefers-color-scheme:dark){.dark\:text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}}</style>
+  <style id="tailwindCss">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.-right-0\.5{right:-.125rem}.-top-0\.5{top:-.125rem}.bottom-0\.5{bottom:.125rem}.bottom-20{bottom:5rem}.bottom-5{bottom:1.25rem}.left-0{left:0}.left-0\.5{left:.125rem}.left-1{left:.25rem}.left-3{left:.75rem}.left-4{left:1rem}.right-0{right:0}.right-0\.5{right:.125rem}.right-1{right:.25rem}.right-1\.5{right:.375rem}.right-3{right:.75rem}.right-4{right:1rem}.top-0{top:0}.top-0\.5{top:.125rem}.top-1\.5{top:.375rem}.top-1\/2{top:50%}.top-2\.5{top:.625rem}.top-\[106px\]{top:106px}.top-\[52px\]{top:52px}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[60\]{z-index:60}.z-\[80\]{z-index:80}.order-1{order:1}.order-2{order:2}.order-3{order:3}.order-4{order:4}.order-5{order:5}.order-6{order:6}.order-7{order:7}.order-8{order:8}.order-9{order:9}.col-span-1{grid-column:span 1/span 1}.col-span-2{grid-column:span 2/span 2}.-mx-0\.5{margin-left:-.125rem;margin-right:-.125rem}.mx-0\.5{margin-left:.125rem;margin-right:.125rem}.mx-auto{margin-left:auto;margin-right:auto}.-mt-1{margin-top:-.25rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.ml-0\.5{margin-left:.125rem}.ml-auto{margin-left:auto}.mr-0\.5{margin-right:.125rem}.mr-1{margin-right:.25rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-6{margin-top:1.5rem}.line-clamp-2{-webkit-line-clamp:2}.line-clamp-2,.line-clamp-4{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical}.line-clamp-4{-webkit-line-clamp:4}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.\!grid{display:grid!important}.grid{display:grid}.hidden{display:none}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-20{height:5rem}.h-24{height:6rem}.h-28{height:7rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-52{max-height:13rem}.max-h-60{max-height:15rem}.max-h-72{max-height:18rem}.max-h-\[52vh\]{max-height:52vh}.max-h-\[78vh\]{max-height:78vh}.max-h-\[88vh\]{max-height:88vh}.max-h-\[90vh\]{max-height:90vh}.min-h-0{min-height:0}.min-h-\[100dvh\]{min-height:100dvh}.min-h-\[14px\]{min-height:14px}.min-h-\[30px\]{min-height:30px}.min-h-\[36px\]{min-height:36px}.w-0{width:0}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-24{width:6rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-64{width:16rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[92px\]{width:92px}.w-\[calc\(100vw-24px\)\]{width:calc(100vw - 24px)}.w-auto{width:auto}.w-full{width:100%}.w-max{width:-moz-max-content;width:max-content}.min-w-0{min-width:0}.min-w-\[115px\]{min-width:115px}.min-w-\[125px\]{min-width:125px}.min-w-\[130px\]{min-width:130px}.min-w-\[28px\]{min-width:28px}.min-w-\[34px\]{min-width:34px}.min-w-\[72px\]{min-width:72px}.min-w-\[96px\]{min-width:96px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-\[115px\]{max-width:115px}.max-w-\[230px\]{max-width:230px}.max-w-\[300px\]{max-width:300px}.max-w-\[330px\]{max-width:330px}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-default{cursor:default}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-none{resize:none}.resize{resize:both}.list-none{list-style-type:none}.appearance-none{-webkit-appearance:none;-moz-appearance:none;appearance:none}.grid-flow-col{grid-auto-flow:column}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.grid-rows-7{grid-template-rows:repeat(7,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.flex-nowrap{flex-wrap:nowrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-2{-moz-column-gap:.5rem;column-gap:.5rem}.gap-y-0\.5{row-gap:.125rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.divide-x>:not([hidden])~:not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px*var(--tw-divide-x-reverse));border-left-width:calc(1px*(1 - var(--tw-divide-x-reverse)))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-stone-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(245 245 244/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2px\]{border-radius:2px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t{border-top-left-radius:.25rem;border-top-right-radius:.25rem}.rounded-t-sm{border-top-left-radius:.125rem;border-top-right-radius:.125rem}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-200\/80{border-color:hsla(48,97%,77%,.8)}.border-amber-200\/90{border-color:hsla(48,97%,77%,.9)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-300\/80{border-color:rgba(252,211,77,.8)}.border-amber-300\/90{border-color:rgba(252,211,77,.9)}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-200\/80{border-color:rgba(167,243,208,.8)}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254/var(--tw-border-opacity,1))}.border-indigo-200\/80{border-color:rgba(199,210,254,.8)}.border-indigo-600{--tw-border-opacity:1;border-color:rgb(79 70 229/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-200\/70{border-color:rgba(254,205,211,.7)}.border-rose-200\/80{border-color:rgba(254,205,211,.8)}.border-rose-200\/90{border-color:rgba(254,205,211,.9)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-200\/70{border-color:rgba(186,230,253,.7)}.border-sky-200\/80{border-color:rgba(186,230,253,.8)}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.border-stone-100{--tw-border-opacity:1;border-color:rgb(245 245 244/var(--tw-border-opacity,1))}.border-stone-200{--tw-border-opacity:1;border-color:rgb(231 229 228/var(--tw-border-opacity,1))}.border-stone-200\/40{border-color:hsla(20,6%,90%,.4)}.border-stone-200\/60{border-color:hsla(20,6%,90%,.6)}.border-stone-200\/70{border-color:hsla(20,6%,90%,.7)}.border-stone-200\/80{border-color:hsla(20,6%,90%,.8)}.border-stone-200\/90{border-color:hsla(20,6%,90%,.9)}.border-stone-300{--tw-border-opacity:1;border-color:rgb(214 211 209/var(--tw-border-opacity,1))}.border-stone-700{--tw-border-opacity:1;border-color:rgb(68 64 60/var(--tw-border-opacity,1))}.border-stone-800{--tw-border-opacity:1;border-color:rgb(41 37 36/var(--tw-border-opacity,1))}.border-stone-900{--tw-border-opacity:1;border-color:rgb(28 25 23/var(--tw-border-opacity,1))}.border-violet-200{--tw-border-opacity:1;border-color:rgb(221 214 254/var(--tw-border-opacity,1))}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-l-amber-400{--tw-border-opacity:1;border-left-color:rgb(251 191 36/var(--tw-border-opacity,1))}.bg-\[\#1a1817\]{--tw-bg-opacity:1;background-color:rgb(26 24 23/var(--tw-bg-opacity,1))}.bg-\[\#1e2433\]{--tw-bg-opacity:1;background-color:rgb(30 36 51/var(--tw-bg-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-200{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.bg-amber-200\/70{background-color:hsla(48,97%,77%,.7)}.bg-amber-200\/85{background-color:hsla(48,97%,77%,.85)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/55{background-color:rgba(255,251,235,.55)}.bg-amber-50\/70{background-color:rgba(255,251,235,.7)}.bg-amber-50\/75{background-color:rgba(255,251,235,.75)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-black\/55{background-color:rgba(0,0,0,.55)}.bg-black\/65{background-color:rgba(0,0,0,.65)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-50\/70{background-color:rgba(236,253,245,.7)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-indigo-50\/40{background-color:rgba(238,242,255,.4)}.bg-indigo-50\/50{background-color:rgba(238,242,255,.5)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-50\/30{background-color:rgba(255,241,242,.3)}.bg-rose-50\/40{background-color:rgba(255,241,242,.4)}.bg-rose-50\/70{background-color:rgba(255,241,242,.7)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-sky-200\/50{background-color:rgba(186,230,253,.5)}.bg-sky-300\/75{background-color:rgba(125,211,252,.75)}.bg-sky-400\/85{background-color:rgba(56,189,248,.85)}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-50\/70{background-color:rgba(240,249,255,.7)}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-slate-500{--tw-bg-opacity:1;background-color:rgb(100 116 139/var(--tw-bg-opacity,1))}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244/var(--tw-bg-opacity,1))}.bg-stone-100\/90{background-color:hsla(60,5%,96%,.9)}.bg-stone-200{--tw-bg-opacity:1;background-color:rgb(231 229 228/var(--tw-bg-opacity,1))}.bg-stone-200\/40{background-color:hsla(20,6%,90%,.4)}.bg-stone-200\/70{background-color:hsla(20,6%,90%,.7)}.bg-stone-200\/75{background-color:hsla(20,6%,90%,.75)}.bg-stone-200\/80{background-color:hsla(20,6%,90%,.8)}.bg-stone-400{--tw-bg-opacity:1;background-color:rgb(168 162 158/var(--tw-bg-opacity,1))}.bg-stone-50{--tw-bg-opacity:1;background-color:rgb(250 250 249/var(--tw-bg-opacity,1))}.bg-stone-50\/40{background-color:hsla(60,9%,98%,.4)}.bg-stone-50\/50{background-color:hsla(60,9%,98%,.5)}.bg-stone-50\/60{background-color:hsla(60,9%,98%,.6)}.bg-stone-50\/70{background-color:hsla(60,9%,98%,.7)}.bg-stone-50\/80{background-color:hsla(60,9%,98%,.8)}.bg-stone-50\/90{background-color:hsla(60,9%,98%,.9)}.bg-stone-50\/95{background-color:hsla(60,9%,98%,.95)}.bg-stone-700{--tw-bg-opacity:1;background-color:rgb(68 64 60/var(--tw-bg-opacity,1))}.bg-stone-800{--tw-bg-opacity:1;background-color:rgb(41 37 36/var(--tw-bg-opacity,1))}.bg-stone-900{--tw-bg-opacity:1;background-color:rgb(28 25 23/var(--tw-bg-opacity,1))}.bg-stone-900\/10{background-color:rgba(28,25,23,.1)}.bg-stone-900\/45{background-color:rgba(28,25,23,.45)}.bg-stone-900\/5{background-color:rgba(28,25,23,.05)}.bg-stone-900\/50{background-color:rgba(28,25,23,.5)}.bg-stone-900\/55{background-color:rgba(28,25,23,.55)}.bg-stone-900\/65{background-color:rgba(28,25,23,.65)}.bg-stone-950\/30{background-color:rgba(12,10,9,.3)}.bg-stone-950\/85{background-color:rgba(12,10,9,.85)}.bg-transparent{background-color:transparent}.bg-violet-100{--tw-bg-opacity:1;background-color:rgb(237 233 254/var(--tw-bg-opacity,1))}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-violet-500{--tw-bg-opacity:1;background-color:rgb(139 92 246/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/70{background-color:hsla(0,0%,100%,.7)}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-white\/85{background-color:hsla(0,0%,100%,.85)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-0\.5{padding-left:.125rem;padding-right:.125rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-0\.5{padding-bottom:.125rem}.pb-1{padding-bottom:.25rem}.pb-1\.5{padding-bottom:.375rem}.pb-10{padding-bottom:2.5rem}.pb-12{padding-bottom:3rem}.pb-2{padding-bottom:.5rem}.pb-2\.5{padding-bottom:.625rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pl-8{padding-left:2rem}.pl-9{padding-left:2.25rem}.pr-0\.5{padding-right:.125rem}.pr-2{padding-right:.5rem}.pr-3{padding-right:.75rem}.pr-8{padding-right:2rem}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.pt-1\.5{padding-top:.375rem}.pt-16{padding-top:4rem}.pt-2{padding-top:.5rem}.pt-6{padding-top:1.5rem}.pt-\[58px\]{padding-top:58px}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-middle{vertical-align:middle}.align-text-bottom{vertical-align:text-bottom}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[7px\]{font-size:7px}.text-\[8px\]{font-size:8px}.text-\[9\.5px\]{font-size:9.5px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.italic{font-style:italic}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-\[1\.4\]{line-height:1.4}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-600\/90{color:rgba(225,29,72,.9)}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-stone-100{--tw-text-opacity:1;color:rgb(245 245 244/var(--tw-text-opacity,1))}.text-stone-300{--tw-text-opacity:1;color:rgb(214 211 209/var(--tw-text-opacity,1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158/var(--tw-text-opacity,1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108/var(--tw-text-opacity,1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78/var(--tw-text-opacity,1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60/var(--tw-text-opacity,1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23/var(--tw-text-opacity,1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.decoration-sky-300{text-decoration-color:#7dd3fc}.accent-amber-500{accent-color:#f59e0b}.accent-stone-800{accent-color:#292524}.opacity-0{opacity:0}.opacity-45{opacity:.45}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-75{opacity:.75}.opacity-85{opacity:.85}.opacity-90{opacity:.9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-1,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-inset{--tw-ring-inset:inset}.ring-amber-300\/80{--tw-ring-color:rgba(252,211,77,.8)}.ring-amber-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36/var(--tw-ring-opacity,1))}.ring-stone-800{--tw-ring-opacity:1;--tw-ring-color:rgb(41 37 36/var(--tw-ring-opacity,1))}.ring-violet-500{--tw-ring-opacity:1;--tw-ring-color:rgb(139 92 246/var(--tw-ring-opacity,1))}.ring-white{--tw-ring-opacity:1;--tw-ring-color:rgb(255 255 255/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.invert{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.invert{--tw-invert:invert(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-\[3px\]{--tw-backdrop-blur:blur(3px)}.backdrop-blur-\[3px\],.backdrop-blur-md{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}@media (hover:hover) and (pointer:fine){.hover\:scale-125:hover{--tw-scale-x:1.25;--tw-scale-y:1.25;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-emerald-500:hover{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.hover\:border-emerald-600:hover{--tw-border-opacity:1;border-color:rgb(5 150 105/var(--tw-border-opacity,1))}.hover\:border-indigo-400:hover{--tw-border-opacity:1;border-color:rgb(129 140 248/var(--tw-border-opacity,1))}.hover\:border-rose-400:hover{--tw-border-opacity:1;border-color:rgb(251 113 133/var(--tw-border-opacity,1))}.hover\:border-sky-600:hover{--tw-border-opacity:1;border-color:rgb(2 132 199/var(--tw-border-opacity,1))}.hover\:border-stone-400:hover{--tw-border-opacity:1;border-color:rgb(168 162 158/var(--tw-border-opacity,1))}.hover\:border-stone-500:hover{--tw-border-opacity:1;border-color:rgb(120 113 108/var(--tw-border-opacity,1))}.hover\:border-stone-800:hover{--tw-border-opacity:1;border-color:rgb(41 37 36/var(--tw-border-opacity,1))}.hover\:border-violet-400:hover{--tw-border-opacity:1;border-color:rgb(167 139 250/var(--tw-border-opacity,1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-rose-500\/20:hover{background-color:rgba(244,63,94,.2)}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60/var(--tw-bg-opacity,1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.hover\:bg-sky-600:hover{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.hover\:bg-stone-100:hover{--tw-bg-opacity:1;background-color:rgb(245 245 244/var(--tw-bg-opacity,1))}.hover\:bg-stone-100\/90:hover{background-color:hsla(60,5%,96%,.9)}.hover\:bg-stone-200:hover{--tw-bg-opacity:1;background-color:rgb(231 229 228/var(--tw-bg-opacity,1))}.hover\:bg-stone-200\/60:hover{background-color:hsla(20,6%,90%,.6)}.hover\:bg-stone-200\/70:hover{background-color:hsla(20,6%,90%,.7)}.hover\:bg-stone-200\/80:hover{background-color:hsla(20,6%,90%,.8)}.hover\:bg-stone-50:hover{--tw-bg-opacity:1;background-color:rgb(250 250 249/var(--tw-bg-opacity,1))}.hover\:bg-stone-800:hover{--tw-bg-opacity:1;background-color:rgb(41 37 36/var(--tw-bg-opacity,1))}.hover\:bg-stone-900:hover{--tw-bg-opacity:1;background-color:rgb(28 25 23/var(--tw-bg-opacity,1))}.hover\:bg-stone-900\/90:hover{background-color:rgba(28,25,23,.9)}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:bg-white\/25:hover{background-color:hsla(0,0%,100%,.25)}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.hover\:text-rose-500:hover{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.hover\:text-sky-700:hover{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.hover\:text-sky-900:hover{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.hover\:text-stone-700:hover{--tw-text-opacity:1;color:rgb(68 64 60/var(--tw-text-opacity,1))}.hover\:text-stone-800:hover{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.hover\:decoration-sky-600:hover{text-decoration-color:#0284c7}.hover\:ring-2:hover{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.hover\:ring-stone-400:hover{--tw-ring-opacity:1;--tw-ring-color:rgb(168 162 158/var(--tw-ring-opacity,1))}}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-0:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(var(--tw-ring-offset-width)) var(--tw-ring-color)}.focus\:ring-0:focus,.focus\:ring-1:focus{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-amber-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36/var(--tw-ring-opacity,1))}.focus\:ring-rose-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(244 63 94/var(--tw-ring-opacity,1))}.focus\:ring-stone-700:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(68 64 60/var(--tw-ring-opacity,1))}.focus\:ring-stone-800:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(41 37 36/var(--tw-ring-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.active\:scale-\[0\.99\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99}@media (hover:hover) and (pointer:fine){.group:hover .group-hover\:text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.group:hover .group-hover\:text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.group:hover .group-hover\:opacity-90{opacity:.9}}@media (min-width:640px){.sm\:absolute{position:absolute}.sm\:left-auto{left:auto}.sm\:right-0{right:0}.sm\:right-4{right:1rem}.sm\:right-6{right:1.5rem}.sm\:top-3{top:.75rem}.sm\:top-\[62px\]{top:62px}.sm\:top-full{top:100%}.sm\:order-1{order:1}.sm\:order-2{order:2}.sm\:order-3{order:3}.sm\:order-4{order:4}.sm\:order-5{order:5}.sm\:order-6{order:6}.sm\:order-7{order:7}.sm\:order-8{order:8}.sm\:col-span-2{grid-column:span 2/span 2}.sm\:mt-0{margin-top:0}.sm\:mt-1{margin-top:.25rem}.sm\:mt-1\.5{margin-top:.375rem}.sm\:block{display:block}.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:hidden{display:none}.sm\:h-28{height:7rem}.sm\:h-32{height:8rem}.sm\:h-4{height:1rem}.sm\:h-5{height:1.25rem}.sm\:h-8{height:2rem}.sm\:h-9{height:2.25rem}.sm\:h-\[26px\]{height:26px}.sm\:h-\[30px\]{height:30px}.sm\:max-h-\[520px\]{max-height:520px}.sm\:min-h-\[60px\]{min-height:60px}.sm\:w-20{width:5rem}.sm\:w-28{width:7rem}.sm\:w-4{width:1rem}.sm\:w-5{width:1.25rem}.sm\:w-8{width:2rem}.sm\:w-9{width:2.25rem}.sm\:w-\[26px\]{width:26px}.sm\:min-w-\[36px\]{min-width:36px}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-end{justify-content:flex-end}.sm\:gap-1{gap:.25rem}.sm\:gap-1\.5{gap:.375rem}.sm\:gap-2{gap:.5rem}.sm\:gap-3\.5{gap:.875rem}.sm\:space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.sm\:space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.sm\:overflow-y-auto{overflow-y:auto}.sm\:rounded-lg{border-radius:.5rem}.sm\:p-1{padding:.25rem}.sm\:p-1\.5{padding:.375rem}.sm\:p-2\.5{padding:.625rem}.sm\:p-3{padding:.75rem}.sm\:p-3\.5{padding:.875rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-1\.5{padding-left:.375rem;padding-right:.375rem}.sm\:px-2{padding-left:.5rem;padding-right:.5rem}.sm\:px-2\.5{padding-left:.625rem;padding-right:.625rem}.sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.sm\:py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.sm\:py-2{padding-top:.5rem;padding-bottom:.5rem}.sm\:py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.sm\:pr-1{padding-right:.25rem}.sm\:pt-20{padding-top:5rem}.sm\:pt-4{padding-top:1rem}.sm\:text-\[10px\]{font-size:10px}.sm\:text-\[11px\]{font-size:11px}.sm\:text-\[13px\]{font-size:13px}.sm\:text-\[9px\]{font-size:9px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}.sm\:opacity-0{opacity:0}.sm\:backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}@media (hover:hover) and (pointer:fine){.group:hover .sm\:group-hover\:opacity-100{opacity:1}}}@media (prefers-color-scheme:dark){.dark\:text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}}</style>
+  <style>
+    /* ==================== PDF · 인쇄 ==================== */
+    #printArea { display: none; }
+    @page { size: A4; margin: 15mm 14mm; }
+    @media print {
+      html, body, body.dark-mode { display: block !important; background: #fff !important; color: #222 !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
+      body > *:not(#printArea) { display: none !important; }
+      #printArea { display: block; font-size: 11pt; line-height: 1.65; color: #222; }
+      #printArea h1 { font-size: 26pt; font-weight: 800; }
+      #printArea h2 { font-size: 17pt; font-weight: 800; margin: 0 0 5mm; }
+      #printArea .pr-cover { padding: 12mm 0 10mm; border-bottom: 1.5pt solid #222; margin-bottom: 8mm; }
+      #printArea .pr-cover p { font-size: 15pt; }
+      #printArea .pr-summary table { width: 100%; border-collapse: collapse; }
+      #printArea .pr-summary th, #printArea .pr-summary td { text-align: left; vertical-align: top; padding: 2mm 0; border-bottom: 0.4pt solid #ccc; }
+      #printArea .pr-summary th { width: 28mm; font-weight: 700; }
+      #printArea .pr-bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2mm; align-items: end; height: 95px; margin-bottom: 6mm; font-size: 8pt; text-align: center; }
+      #printArea .pr-bars i { display: block; background: #d97706; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #printArea .pr-bars span, #printArea .pr-bars b { display: block; line-height: 1.5; padding-top: 1px; font-weight: 400; }
+      #printArea .pr-summary { break-after: page; }
+      #printArea .pr-month { margin-top: 9mm; break-after: avoid; border-bottom: 1pt solid #222; padding-bottom: 2mm; }
+      #printArea .pr-day { font-size: 12.5pt; font-weight: 700; margin: 6mm 0 2mm; break-after: avoid; }
+      #printArea .pr-day small { font-size: 9pt; color: #b91c1c; font-weight: 400; }
+      #printArea .pr-entry { margin: 0 0 4mm; padding-left: 4mm; border-left: 2pt solid #e5e5e5; }
+      #printArea .pr-meta { font-size: 9pt; color: #666; }
+      #printArea .pr-text { white-space: pre-wrap; overflow-wrap: anywhere; orphans: 2; widows: 2; }
+      #printArea .pr-maxim { margin: 0 0 4mm; padding: 2mm 4mm; font-style: italic; border-left: 2pt solid #d97706; white-space: pre-wrap; }
+      #printArea .pr-photos, #printArea .pr-shots { display: grid; gap: 2mm; margin-top: 2mm; }
+      #printArea .pr-n2 { grid-template-columns: 1fr 1fr; }
+      #printArea .pr-n3, #printArea .pr-shots { grid-template-columns: 1fr 1fr 1fr; }
+      #printArea img { width: 100%; height: 48mm; object-fit: cover; break-inside: avoid; border-radius: 1.5mm; }
+      #printArea .pr-n1 img { width: auto; max-width: 100%; height: auto; max-height: 85mm; object-fit: contain; }
+      #printArea .pr-n2 img { height: 60mm; }
+      #printArea .pr-missing { font-size: 9pt; color: #888; }
+    }
+  </style>
 </head>
 <body class="dark-mode app-locked bg-stone-50 text-stone-800 min-h-[100dvh] flex flex-col justify-between">
   <script>try{if(localStorage.getItem('layer_replay_theme')==='light')document.body.classList.remove('dark-mode');}catch(e){}</script>
@@ -1380,30 +1416,15 @@
           </div>
 
           <div id="fieldAttachment" class="hidden sm:block order-9 sm:order-7">
-            <input type="hidden" id="writeFileUrl" value="">
-            <input type="file" id="writeFileInput" class="hidden" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.zip" onchange="handleFileSelect(event)">
-
+            <input type="file" id="writeFileInput" class="hidden" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.hwp,.hwpx,.txt,.zip" onchange="handleFileSelect(event)">
             <div class="flex items-center gap-2">
               <button type="button" onclick="document.getElementById('writeFileInput').click()" class="px-3 py-1.5 rounded-xl border border-stone-300 bg-stone-50 hover:bg-stone-100 text-xs font-semibold text-stone-700 transition flex items-center gap-1.5">
                 <i class="fa-solid fa-paperclip text-stone-500"></i>
                 <span>사진 · 파일 선택</span>
               </button>
               <span id="selectedFileName" class="text-[11px] text-stone-500 truncate flex-1">첨부된 파일 없음</span>
-              <button type="button" id="clearFileBtn" onclick="clearSelectedFile()" class="hidden px-2 py-1 rounded-lg text-[11px] font-semibold text-rose-600 hover:bg-rose-50 transition">
-                삭제
-              </button>
             </div>
-
-            <div id="filePreviewBox" class="hidden mt-2 p-2.5 rounded-xl border border-stone-200 bg-stone-50/70 flex items-center gap-3">
-              <img id="filePreviewImg" src="" alt="첨부 미리보기" class="hidden w-14 h-14 rounded-lg object-cover border border-stone-200 shrink-0">
-              <div id="filePreviewIcon" class="hidden w-12 h-12 rounded-lg bg-stone-200/80 text-stone-600 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-file-lines text-lg"></i>
-              </div>
-              <div class="min-w-0 flex-1">
-                <p id="filePreviewTitle" class="text-xs font-semibold text-stone-800 truncate">파일명</p>
-                <a id="filePreviewLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-[11px] text-sky-600 hover:underline font-medium">구글 드라이브에서 보기 ↗</a>
-              </div>
-            </div>
+            <div id="formFileGrid" class="hidden mt-2 grid grid-cols-4 sm:grid-cols-5 gap-1.5"></div>
           </div>
         </form>
       </div>
@@ -1550,7 +1571,7 @@
   <div id="imageLightboxModal" onclick="if(event.target === this) closeImageLightbox()" class="hidden fixed inset-0 z-[60] bg-stone-950/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
     <div class="relative max-w-3xl w-full flex flex-col items-center gap-3">
       <div class="w-full flex items-center justify-between text-white px-1">
-        <span class="text-xs font-semibold text-stone-300">첨부 이미지 미리보기</span>
+        <span id="lightboxTitle" class="text-xs font-semibold text-stone-300 tabular-nums">첨부 사진</span>
         <div class="flex items-center gap-2">
           <a id="lightboxDriveLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition flex items-center gap-1.5">
             <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
@@ -1562,6 +1583,8 @@
         </div>
       </div>
       <img id="lightboxImg" src="" alt="확대 이미지" class="max-h-[78vh] w-auto max-w-full rounded-2xl border border-white/15 shadow-2xl object-contain bg-stone-900">
+      <button type="button" onclick="moveLightbox(-1)" aria-label="이전 사진" class="lightbox-nav hidden absolute left-1 top-1/2 w-10 h-10 rounded-full bg-black/55 text-white flex items-center justify-center"><i class="fa-solid fa-chevron-left text-sm"></i></button>
+      <button type="button" onclick="moveLightbox(1)" aria-label="다음 사진" class="lightbox-nav hidden absolute right-1 top-1/2 w-10 h-10 rounded-full bg-black/55 text-white flex items-center justify-center"><i class="fa-solid fa-chevron-right text-sm"></i></button>
     </div>
   </div>
 
@@ -1604,6 +1627,10 @@
           <i class="fa-solid fa-upload"></i>
           <span>JSON 백업 파일 불러오기 (병합)</span>
         </button>
+        <button type="button" onclick="openYearReview()" class="w-full py-2.5 px-4 rounded-xl border border-stone-300 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>한 해 돌아보기 · PDF로 소장</span>
+        </button>
         <button type="button" id="backupModalPwaBtn" onclick="closeBackupModal(); openPwaInstallModal();" class="hidden w-full py-2.5 px-4 rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-100 text-amber-900 text-xs font-bold flex items-center justify-center gap-2 transition">
           <i class="fa-solid fa-mobile-screen-button"></i>
           <span>스마트폰 · PC 홈 화면에 앱 설치</span>
@@ -1628,6 +1655,22 @@
       <div id="collectionBody" class="p-3 sm:p-4 overflow-y-auto custom-scrollbar space-y-3"></div>
     </div>
   </div>
+
+  <!-- ==================== 한 해 돌아보기 ==================== -->
+  <div id="yearModal" onclick="if(event.target === this) closeYearReview()" class="hidden fixed inset-0 z-50 bg-stone-900/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl border border-stone-200/90 shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-3 sm:px-4 py-3 border-b border-stone-100 flex items-center justify-between gap-2">
+        <button type="button" onclick="changeReviewYear(-1)" aria-label="이전 해" class="w-8 h-8 rounded-xl border border-stone-200 text-stone-600 shrink-0"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+        <h3 id="yearModalTitle" class="text-sm sm:text-base font-bold text-stone-900 text-center"></h3>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" onclick="changeReviewYear(1)" aria-label="다음 해" class="w-8 h-8 rounded-xl border border-stone-200 text-stone-600"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+          <button type="button" onclick="closeYearReview()" aria-label="닫기" class="w-8 h-8 rounded-xl text-stone-400 hover:text-stone-700"><i class="fa-solid fa-xmark text-sm"></i></button>
+        </div>
+      </div>
+      <div id="yearModalBody" class="p-3 sm:p-4 overflow-y-auto custom-scrollbar space-y-3"></div>
+    </div>
+  </div>
+  <div id="printArea"></div>
 
   <!-- ==================== 월간 통계 리포트 모달 ==================== -->
   <div id="statsModal" onclick="if(event.target === this) closeStatsModal()" class="hidden fixed inset-0 z-50 bg-stone-900/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
@@ -1946,7 +1989,6 @@
     let lastBrowseMode = 'view';
     let isSubmitting = false;
     let isAttachmentPreparing = false;
-    let pendingUploadFile = null;
     let originalEditLunar = null;
     let originalEditQuickEmoji = '';
     let fullArchiveSyncTimer = null;
@@ -2078,7 +2120,11 @@
         const canvas = document.createElement('canvas');
         canvas.width = Math.round(img.width * scale);
         canvas.height = Math.round(img.height * scale);
-        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingQuality = 'high';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height); // 투명 그림이 JPG에서 검게 되지 않게
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         return canvas;
       } finally {
         URL.revokeObjectURL(url);
@@ -2577,7 +2623,10 @@
 
     function applyServerAuthPayload(res) {
       if (!res || typeof res !== 'object') return;
-      if (res.apiVersion) serverApiVersion = Number(res.apiVersion) || serverApiVersion;
+      if (res.apiVersion && Number(res.apiVersion) !== serverApiVersion) {
+        serverApiVersion = Number(res.apiVersion) || serverApiVersion;
+        try { localStorage.setItem(SERVER_VERSION_KEY, String(serverApiVersion)); } catch (e) {}
+      }
       // 로그아웃한 뒤 늦게 도착한 응답이 로그인을 되살리지 못하게, 지금 쓰는 토큰의 응답만 받아들입니다.
       if (!res.sessionToken || !adminSession.token || res.sessionToken !== adminSession.token) return;
       persistSessionRecord({
@@ -2946,6 +2995,7 @@
       loadLocalSheetQuotes();
       loadLocalInteractions();
       initAttachmentImages();
+      setTimeout(pruneFileCache, 20000);
       initPendingQueue();
 
       const restoredSession = restoreSessionFromStores();
@@ -3008,6 +3058,7 @@
       });
 
       initBackButton();
+      initLightboxGestures();
     };
 
     // 외부 리소스(글꼴·아이콘) 로드를 기다리지 않고 DOM이 준비되는 즉시 시작합니다.
@@ -3633,12 +3684,22 @@
       `;
     }
 
-    async function openImageLightbox(ref) {
+    let lightboxGroup = [];
+
+    // group: 같은 기록에 있는 첨부들(줄바꿈으로 나뉨). 사진이 여러 장이면 좌우로 넘겨 봅니다.
+    async function openImageLightbox(ref, group = '') {
       const modal = document.getElementById('imageLightboxModal');
       const img = document.getElementById('lightboxImg');
       const link = document.getElementById('lightboxDriveLink');
       const info = parseFileRef(ref);
       if (!modal || !img || !info) return;
+      if (group) lightboxGroup = getFileRefs(group).map(parseFileRef).filter(f => f && f.isImage).map(f => f.ref);
+      if (!lightboxGroup.includes(info.ref)) lightboxGroup = [info.ref];
+      const isMany = lightboxGroup.length > 1;
+      document.querySelectorAll('.lightbox-nav').forEach(b => b.classList.toggle('hidden', !isMany));
+      const title = document.getElementById('lightboxTitle');
+      if (title) title.innerText = isMany ? `${lightboxGroup.indexOf(info.ref) + 1} / ${lightboxGroup.length}` : '첨부 사진';
+
       img.src = BLANK_IMAGE;
       img.dataset.openRef = info.ref;
       if (link) {
@@ -3646,8 +3707,40 @@
         link.classList.toggle('hidden', !info.href);
       }
       modal.classList.remove('hidden');
-      const src = await resolveImageSrc(info.ref);
-      if (src && img.dataset.openRef === info.ref) img.src = src;
+      // 작은 그림을 먼저 보여 주고, 원본이 오면 바꿉니다.
+      let isFullShown = false;
+      resolveImageSrc(info.ref).then(src => {
+        if (src && !isFullShown && img.dataset.openRef === info.ref) img.src = src;
+      }).catch(() => {});
+      const full = await resolveImageSrc(info.ref, true);
+      if (full && img.dataset.openRef === info.ref) {
+        isFullShown = true;
+        img.src = full;
+      }
+    }
+
+    function moveLightbox(delta) {
+      const img = document.getElementById('lightboxImg');
+      const n = lightboxGroup.length;
+      if (!img || n < 2) return;
+      openImageLightbox(lightboxGroup[(lightboxGroup.indexOf(img.dataset.openRef) + delta + n) % n]);
+    }
+
+    function initLightboxGestures() {
+      const modal = document.getElementById('imageLightboxModal');
+      let startX = null;
+      modal?.addEventListener('touchstart', e => { startX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+      modal?.addEventListener('touchend', e => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 50 && !(window.visualViewport && window.visualViewport.scale > 1.05)) moveLightbox(dx < 0 ? 1 : -1);
+      }, { passive: true });
+      document.addEventListener('keydown', e => {
+        if (modal?.classList.contains('hidden')) return;
+        if (e.key === 'ArrowRight') moveLightbox(1);
+        if (e.key === 'ArrowLeft') moveLightbox(-1);
+      });
     }
 
     function closeImageLightbox() {
@@ -3706,8 +3799,8 @@
         return;
       }
 
-      bodyEl.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">` + items.map(item => {
-        const info = parseFileRef(item.file);
+      bodyEl.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">` + items.flatMap(item => getFileRefs(item.file).map(ref => ({ item, ref }))).map(({ item, ref }) => {
+        const info = parseFileRef(ref);
         if (!info) return '';
         const safeRef = escapeHtml(info.ref);
         const caption = formatSearchDisplayContent(item) || extractFileNameFromEntry(item) || '첨부 기록';
@@ -3717,9 +3810,9 @@
               ${info.isImage ? `<img src="${BLANK_IMAGE}" data-lr-file="${safeRef}" alt="추억 사진" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover">` : ''}
               <div class="${info.isImage ? 'hidden ' : ''}w-full h-full flex flex-col items-center justify-center gap-1 text-stone-400 px-2 text-center">
                 <i class="fa-solid fa-file-lines text-xl"></i>
-                <span class="text-[10px] font-semibold truncate max-w-full">${escapeHtml(extractFileNameFromEntry(item) || '첨부 문서')}</span>
+                <span class="text-[10px] font-semibold truncate max-w-full">${escapeHtml(info.name || '첨부 문서')}</span>
               </div>
-              <button type="button" data-ref="${safeRef}" onclick="event.stopPropagation(); ${info.isImage ? 'openImageLightbox' : 'openAttachmentFile'}(this.dataset.ref);" title="크게 보기" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-lg bg-stone-900/65 hover:bg-stone-900/90 text-white flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition">
+              <button type="button" data-ref="${safeRef}" data-group="${escapeHtml(item.file)}" onclick="event.stopPropagation(); ${info.isImage ? 'openImageLightbox(this.dataset.ref, this.dataset.group)' : 'openAttachmentFile(this.dataset.ref)'};" title="크게 보기" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-lg bg-stone-900/65 hover:bg-stone-900/90 text-white flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition">
                 <i class="fa-solid fa-expand text-[10px]"></i>
               </button>
             </div>
@@ -3832,7 +3925,7 @@
           weather: String(e.weather || ''),
           category: String(e.category || 'Ordinary'),
           content: String(e.content || ''),
-          file: String(e.file || '').startsWith(PENDING_FILE_PREFIX) ? '' : String(e.file || '')
+          file: getFileRefs(e.file).filter(ref => !ref.startsWith(PENDING_FILE_PREFIX)).join('\n')
         }));
       if (backupEntries.length === 0) {
         showToast('백업 파일에 복원할 기록이 없습니다.', true);
@@ -4171,7 +4264,8 @@
     let pendingFlushPromise = null;
     let pendingRetryTimer = null;
     let lastFlushFailed = false;
-    let serverApiVersion = 0;
+    const SERVER_VERSION_KEY = 'layer_replay_server_version_v1';
+    let serverApiVersion = (() => { try { return Number(localStorage.getItem(SERVER_VERSION_KEY)) || 0; } catch (e) { return 0; } })();
 
     function loadPendingOps() {
       if (memoryPendingOps) return memoryPendingOps.slice();
@@ -4293,9 +4387,14 @@
         patchPendingOp(op.k, { tried: true });
 
         let entry = op.entry;
-        if (entry && String(entry.file || '').startsWith(PENDING_FILE_PREFIX)) {
-          const uploaded = await uploadPendingFile(entry.file); // 연결 실패면 예외로 빠져나가 대기열에 그대로 남음
-          entry = { ...entry, file: uploaded };
+        if (entry && String(entry.file || '').includes(PENDING_FILE_PREFIX)) {
+          const urls = [];
+          for (const ref of getFileRefs(entry.file)) {
+            // 연결 실패면 예외로 빠져나가 대기열에 그대로 남고, 이미 보낸 사진은 다시 보내지 않음
+            const url = ref.startsWith(PENDING_FILE_PREFIX) ? await uploadPendingFile(ref) : ref;
+            if (url) urls.push(url);
+          }
+          entry = { ...entry, file: urls.join('\n') };
         }
 
         const params = entry
@@ -4474,6 +4573,7 @@
       ['pwaInstallModal', () => closePwaInstallModal()],
       ['randomCapsuleModal', () => closeRandomTimeCapsule()],
       ['memoryAlbumModal', () => closeMemoryAlbumModal()],
+      ['yearModal', () => closeYearReview()],
       ['collectionModal', () => closeCollectionModal()],
       ['statsModal', () => closeStatsModal()],
       ['maximLibraryModal', () => closeMaximLibraryModal()],
@@ -4498,16 +4598,17 @@
 
     function readEditFormState() {
       return JSON.stringify([
-        ...['writeContent', 'writeDateTime', 'writeWeather', 'writeCategory', 'writeFileUrl', 'writeAnniversaryType'].map(id => document.getElementById(id)?.value || ''),
+        ...['writeContent', 'writeDateTime', 'writeWeather', 'writeCategory', 'writeAnniversaryType'].map(id => document.getElementById(id)?.value || ''),
         Boolean(document.getElementById('writeIsAnniversary')?.checked),
-        getRecordFields()
+        getRecordFields(),
+        getFormFilesState()
       ]);
     }
 
     // 새 글은 임시저장되므로 그냥 나가고, 수정하던 내용이나 고른 사진이 있으면 한 번 묻습니다.
     function leaveWriteFormByBack() {
       const isEdit = Boolean(document.getElementById('editEntryId')?.value);
-      const willLose = Boolean(pendingUploadFile) || (isEdit && readEditFormState() !== editFormSnapshot);
+      const willLose = hasNewFormFiles() || (isEdit && readEditFormState() !== editFormSnapshot);
       if (willLose && !window.confirm(isEdit ? '수정하던 내용이 사라집니다. 나갈까요?' : '고른 사진은 임시저장되지 않습니다. 나갈까요?')) return;
       resetWriteForm();
       switchTab(lastBrowseMode);
@@ -4654,29 +4755,33 @@
             base64Data: fileObj.base64Data,
             clientKey: key,
             isPrivate: '1'
-          }), 45000);
+          }), 90000);
           if (isServerAuthDenied(res)) {
             forceLockAndPromptLogin(res.message);
             throw new Error('세션 만료');
           }
           applyServerAuthPayload(res);
           if (!res || res.status !== 'ok' || !res.viewUrl) throw new Error((res && res.message) || '파일 전송 실패');
+          rememberUploadedFile(res.fileId, fileObj);
           url = `${res.viewUrl}#${encodeURIComponent(fileObj.fileName)}`;
           const map = loadResolvedFiles();
           map[key] = url;
-          try { localStorage.setItem(RESOLVED_FILES_KEY, JSON.stringify(Object.fromEntries(Object.entries(map).slice(-30)))); } catch (e) {}
+          try { localStorage.setItem(RESOLVED_FILES_KEY, JSON.stringify(Object.fromEntries(Object.entries(map).slice(-100)))); } catch (e) {}
         }
       }
 
       // 화면·대기열에 남은 임시 주소를 실제 주소로 바꿈
-      const fix = e => { if (e && e.file && getPendingFileKey(e.file) === key && String(e.file).startsWith(PENDING_FILE_PREFIX)) e.file = url; };
+      const isThis = v => v.startsWith(PENDING_FILE_PREFIX) && getPendingFileKey(v) === key;
+      const fix = e => {
+        if (!e || !String(e.file || '').includes(key)) return;
+        e.file = getFileRefs(e.file).map(v => (isThis(v) ? url : v)).filter(Boolean).join('\n');
+      };
       entries.forEach(fix);
       saveLocalEntries();
       const ops = loadPendingOps();
       ops.forEach(op => fix(op.entry));
       savePendingOps(ops);
-      const formUrl = document.getElementById('writeFileUrl');
-      if (formUrl && formUrl.value.startsWith(PENDING_FILE_PREFIX) && getPendingFileKey(formUrl.value) === key) formUrl.value = url;
+      formFiles.forEach(f => { if (f.ref && isThis(f.ref)) f.ref = url; });
       memoryPendingFiles.delete(key);
       fileDbRun('pending', 'readwrite', st => st.delete(key));
       // '보내기 대기 중' 표시를 지움 (댓글 등을 입력하는 중이면 건드리지 않음)
@@ -4706,46 +4811,97 @@
       return new Blob([bytes], { type: mimeType || 'application/octet-stream' });
     }
 
-    function rememberFileBlob(driveId, blob) {
+    // 저장 열쇠: 원본은 'id', 작은 그림은 't:id'
+    function rememberFileBlob(key, blob) {
       const item = { url: URL.createObjectURL(blob), blob };
-      fileUrlCache.set(driveId, item);
+      fileUrlCache.set(key, item);
       return item;
     }
 
-    async function fetchDriveFile(driveId) {
-      if (fileUrlCache.has(driveId)) return fileUrlCache.get(driveId);
-      const cached = await fileDbRun('cache', 'readonly', st => st.get(driveId));
-      if (fileUrlCache.has(driveId)) return fileUrlCache.get(driveId);
-      if (cached) return rememberFileBlob(driveId, cached);
+    function saveFileToCache(key, blob) {
+      fileDbRun('cache', 'readwrite', st => st.put({ blob, at: Date.now() }, key));
+    }
+
+    // 방금 올린 파일은 다시 받지 않도록 기기에 남겨 둡니다.
+    function rememberUploadedFile(driveId, fileObj) {
+      if (!driveId) return;
+      const blob = base64ToBlob(fileObj.base64Data, fileObj.mimeType);
+      rememberFileBlob(driveId, blob);
+      saveFileToCache(driveId, blob);
+    }
+
+    async function readCachedFile(key) {
+      if (fileUrlCache.has(key)) return fileUrlCache.get(key);
+      const saved = await fileDbRun('cache', 'readonly', st => st.get(key));
+      if (fileUrlCache.has(key)) return fileUrlCache.get(key);
+      return saved ? rememberFileBlob(key, saved.blob || saved) : null;
+    }
+
+    async function fetchDriveFile(driveId, wantFull = true) {
+      const full = await readCachedFile(driveId);
+      if (full) return full;
+      const isThumb = !wantFull && serverApiVersion >= 4;
+      const key = isThumb ? `t:${driveId}` : driveId;
+      const saved = isThumb ? await readCachedFile(key) : null;
+      if (saved) return saved;
       if (serverApiVersion < 2 || !isAdminLoggedIn()) return null;
       return new Promise(resolve => {
-        if (!fileFetchWaiters.has(driveId)) fileFetchWaiters.set(driveId, []);
-        fileFetchWaiters.get(driveId).push(resolve);
+        if (!fileFetchWaiters.has(key)) fileFetchWaiters.set(key, []);
+        fileFetchWaiters.get(key).push(resolve);
         if (!fileFetchTimer) fileFetchTimer = setTimeout(runFileFetch, 60);
       });
     }
 
-    // 가까이 요청된 사진을 6장씩 묶어 한 번에 받습니다.
+    // 가까이 요청된 사진을 6장씩 묶어 한 번에 받습니다. (작은 그림과 원본은 따로)
     async function runFileFetch() {
-      const ids = Array.from(fileFetchWaiters.keys()).slice(0, 6);
-      const waiters = ids.map(id => fileFetchWaiters.get(id));
-      ids.forEach(id => fileFetchWaiters.delete(id));
+      const isThumb = Array.from(fileFetchWaiters.keys())[0].startsWith('t:');
+      const keys = Array.from(fileFetchWaiters.keys()).filter(k => k.startsWith('t:') === isThumb).slice(0, 6);
+      const waiters = keys.map(k => fileFetchWaiters.get(k));
+      keys.forEach(k => fileFetchWaiters.delete(k));
       fileFetchTimer = fileFetchWaiters.size > 0 ? setTimeout(runFileFetch, 60) : null;
+      const toId = k => k.replace(/^t:/, '');
       let files = {};
       try {
-        const res = await sendPostActionToSheet(attachAuthParams({ action: 'getFiles', ids: ids.join(',') }), 40000);
+        const res = await sendPostActionToSheet(attachAuthParams({ action: 'getFiles', ids: keys.map(toId).join(','), thumb: isThumb ? '1' : '0' }), 60000);
         if (isServerAuthDenied(res)) forceLockAndPromptLogin(res.message);
         else files = (res && res.files) || {};
       } catch (e) {}
-      ids.forEach((id, i) => {
+      keys.forEach((key, i) => {
+        const file = files[toId(key)];
         let item = null;
-        if (files[id] && files[id].data && isAdminLoggedIn()) {
-          const blob = base64ToBlob(files[id].data, files[id].mimeType);
-          item = rememberFileBlob(id, blob);
-          fileDbRun('cache', 'readwrite', st => st.put(blob, id));
+        if (file && file.data && isAdminLoggedIn()) {
+          const blob = base64ToBlob(file.data, file.mimeType);
+          const saveKey = file.small ? key : toId(key); // 원본이 작아 그대로 온 것은 원본으로 저장
+          item = rememberFileBlob(saveKey, blob);
+          saveFileToCache(saveKey, blob);
         }
         waiters[i].forEach(resolve => resolve(item));
       });
+    }
+
+    // 기기에 모아 둔 사진이 150MB를 넘으면 오래된 것부터 100MB까지 줄입니다. (드라이브 원본은 그대로)
+    async function pruneFileCache() {
+      const db = await openFileDb();
+      if (!db) return;
+      const list = [];
+      await new Promise(resolve => {
+        const req = db.transaction('cache', 'readonly').objectStore('cache').openCursor();
+        req.onerror = resolve;
+        req.onsuccess = () => {
+          const cur = req.result;
+          if (!cur) { resolve(); return; }
+          list.push({ key: cur.key, at: Number(cur.value.at || 0), size: (cur.value.blob || cur.value).size || 0 });
+          cur.continue();
+        };
+      });
+      let total = list.reduce((n, f) => n + f.size, 0);
+      if (total <= 150 * 1024 * 1024) return;
+      const old = list.sort((a, b) => a.at - b.at).filter(f => {
+        if (total <= 100 * 1024 * 1024) return false;
+        total -= f.size;
+        return true;
+      });
+      fileDbRun('cache', 'readwrite', st => { let req; old.forEach(f => { req = st.delete(f.key); }); return req; });
     }
 
     function clearFileCache() {
@@ -4754,7 +4910,7 @@
       fileDbRun('cache', 'readwrite', st => st.clear());
     }
 
-    async function resolveImageSrc(ref) {
+    async function resolveImageSrc(ref, wantFull = false) {
       const info = parseFileRef(ref);
       if (!info) return '';
       if (info.isPending) {
@@ -4762,7 +4918,7 @@
         return fileObj ? `data:${fileObj.mimeType};base64,${fileObj.base64Data}` : '';
       }
       if (!info.driveId) return info.href;
-      const item = await fetchDriveFile(info.driveId);
+      const item = await fetchDriveFile(info.driveId, wantFull);
       if (item) return item.url;
       return `https://drive.google.com/thumbnail?id=${info.driveId}&sz=w800`;
     }
@@ -4807,7 +4963,7 @@
         const fileObj = await readPendingFile(info.ref);
         if (fileObj) blob = base64ToBlob(fileObj.base64Data, fileObj.mimeType);
       } else {
-        const item = await fetchDriveFile(info.driveId);
+        const item = await fetchDriveFile(info.driveId, true);
         if (item) blob = item.blob;
       }
       if (!blob) {
@@ -5107,6 +5263,8 @@
 
     function extractFileNameFromEntry(item) {
       if (!item) return '';
+      const refs = getFileRefs(item.file);
+      if (refs.length > 1) return refs.map(ref => extractFileNameFromEntry({ file: ref })).filter(Boolean).join(', ');
       if (item.fileName) return String(item.fileName).trim();
       const raw = String(item.file || '').trim();
       if (!raw) return '';
@@ -6423,33 +6581,35 @@
       renderWeekView(true);
     }
 
-    function renderFileAttachmentBadge(fileUrl) {
-      const info = parseFileRef(fileUrl);
-      if (!info) return '';
-      const safeRef = escapeHtml(info.ref);
-      const waiting = info.isPending ? '<span class="block text-[10px] text-amber-700 font-semibold mt-0.5">보내기 대기 중</span>' : '';
+    function renderFileAttachmentBadge(fileValue) {
+      const infos = getFileRefs(fileValue).map(parseFileRef).filter(Boolean);
+      if (infos.length === 0) return '';
+      const group = escapeHtml(infos.map(f => f.ref).join('\n'));
+      const images = infos.filter(f => f.isImage);
+      const waitingText = '<span class="block text-[10px] text-amber-700 font-semibold mt-0.5">보내기 대기 중</span>';
 
-      if (info.isImage) {
+      const imageHtml = images.map(info => {
+        const safeRef = escapeHtml(info.ref);
         return `
-          <div class="mt-1.5">
-            <button type="button" data-ref="${safeRef}" onclick="event.stopPropagation(); openImageLightbox(this.dataset.ref)" title="클릭하여 크게 보기" class="inline-block group text-left">
-              <img src="${BLANK_IMAGE}" data-lr-file="${safeRef}" alt="첨부 이미지 미리보기" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" class="h-24 sm:h-32 min-w-[72px] max-w-full rounded-xl border border-stone-200 object-cover shadow-2xs group-hover:opacity-90 transition">
-              <span style="display:none;" class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 hover:bg-sky-100 transition shadow-2xs">
-                <i class="fa-solid fa-paperclip text-xs"></i>
-              </span>
-              ${waiting}
-            </button>
-          </div>
-        `;
-      }
+          <button type="button" data-ref="${safeRef}" data-group="${group}" onclick="event.stopPropagation(); openImageLightbox(this.dataset.ref, this.dataset.group)" title="클릭하여 크게 보기" class="inline-block group text-left">
+            <img src="${BLANK_IMAGE}" data-lr-file="${safeRef}" alt="첨부 이미지 미리보기" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" class="${images.length > 1 ? 'w-20 h-20 sm:w-28 sm:h-28' : 'h-24 sm:h-32 min-w-[72px]'} max-w-full rounded-xl border border-stone-200 object-cover shadow-2xs group-hover:opacity-90 transition">
+            <span style="display:none;" class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 hover:bg-sky-100 transition shadow-2xs">
+              <i class="fa-solid fa-paperclip text-xs"></i>
+            </span>
+          </button>`;
+      }).join('');
 
-      return `
-        <button type="button" data-ref="${safeRef}" onclick="event.stopPropagation(); openAttachmentFile(this.dataset.ref)" title="첨부 파일 열기" class="mt-1 max-w-full inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 hover:bg-sky-100 transition shadow-2xs text-left">
+      const docHtml = infos.filter(f => !f.isImage).map(info => `
+        <button type="button" data-ref="${escapeHtml(info.ref)}" onclick="event.stopPropagation(); openAttachmentFile(this.dataset.ref)" title="첨부 파일 열기" class="mt-1 mr-1 max-w-full inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 hover:bg-sky-100 transition shadow-2xs text-left">
           <i class="fa-solid fa-paperclip text-xs shrink-0"></i>
           <span class="text-[11px] font-semibold truncate">${escapeHtml(info.name || '첨부 파일')}</span>
-          ${waiting}
-        </button>
-      `;
+        </button>`).join('');
+
+      return `<div class="mt-1.5">
+        ${imageHtml ? `<div class="flex flex-wrap gap-1.5">${imageHtml}</div>` : ''}
+        ${docHtml}
+        ${infos.some(f => f.isPending) ? waitingText : ''}
+      </div>`;
     }
 
     // 하루치 "날짜 + 기록 카드" 행을 만듭니다. 주간 뷰와 월간 뷰가 같은 레이아웃을 공유합니다.
@@ -7536,7 +7696,7 @@
       for (let d = 1; d <= new Date(y, m + 1, 0).getDate(); d++) {
         const songs = byDay[d];
         cells.push(songs
-          ? `<button type="button" onclick="jumpFromCollection('${escapeHtml(songs[0].date)}')" title="${escapeHtml(composeSongLine(songs[0].song))}" class="min-w-0 h-14 p-1 rounded-lg bg-violet-100 text-left overflow-hidden ${collectionFocus === songs[0].date ? 'ring-2 ring-violet-500' : ''}"><span class="block text-[10px] font-bold text-violet-700">${d}${songs.length > 1 ? ` +${songs.length - 1}` : ''}</span><span class="block text-[10px] leading-tight text-stone-800 line-clamp-2 break-all">${escapeHtml(songs[0].song.title)}</span></button>`
+          ? `<button type="button" onclick="jumpFromCollection('${escapeHtml(songs[0].date)}')" title="${escapeHtml(composeSongLine(songs[0].song))}" class="min-w-0 h-14 p-1 rounded-lg bg-violet-100 text-left overflow-hidden ${collectionFocus === songs[0].date ? 'ring-2 ring-violet-500' : ''}"><span class="block text-[10px] font-bold text-violet-700">${d}${songs.length > 1 ? ` +${songs.length - 1}` : ''}</span><span class="text-[10px] leading-tight text-stone-800 line-clamp-2 break-all">${escapeHtml(songs[0].song.title)}</span></button>`
           : `<span class="h-14 p-1 rounded-lg bg-stone-50/60 text-[10px] text-stone-400">${d}</span>`);
       }
       const artistCount = {};
@@ -7578,6 +7738,307 @@
         ${tile('books', '📖', '책장', books.length ? `${books.length}권${done ? ` · 완독 ${done}` : ''}` : '기록 없음')}
         ${tile('songs', '🎵', '음악 달력', songs ? `${songs}곡` : '기록 없음')}
       </div>`;
+    }
+
+    // ==================== 한 해 돌아보기 · PDF ====================
+    let yearReviewYear = new Date().getFullYear();
+
+    function openYearReview(year) {
+      const now = new Date();
+      // 1월에는 지난해를 먼저 보여 줍니다.
+      yearReviewYear = year || (now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear());
+      closeStatsModal();
+      closeBackupModal();
+      renderYearReview();
+      document.getElementById('yearModal')?.classList.remove('hidden');
+      const body = document.getElementById('yearModalBody');
+      if (body) body.scrollTop = 0;
+    }
+
+    function closeYearReview() {
+      document.getElementById('yearModal')?.classList.add('hidden');
+      resetPdfButton();
+      stabilizeMobileViewportAfterModal();
+    }
+
+    function changeReviewYear(delta) {
+      yearReviewYear += delta;
+      renderYearReview();
+    }
+
+    function countTop(list, n) {
+      const map = new Map();
+      list.filter(Boolean).forEach(v => map.set(v, (map.get(v) || 0) + 1));
+      return Array.from(map.entries()).sort((a, b) => b[1] - a[1]).slice(0, n);
+    }
+
+    function getLongestStreak(dates) {
+      const sorted = [...new Set(dates)].sort();
+      let best = { days: 0, from: '', to: '' };
+      let run = 0;
+      sorted.forEach((d, i) => {
+        const prev = i > 0 ? shiftLocalDateStr(sorted[i - 1], 1) : '';
+        run = d === prev ? run + 1 : 1;
+        if (run > best.days) best = { days: run, from: shiftLocalDateStr(d, 1 - run), to: d };
+      });
+      return best;
+    }
+
+    function getPlainText(item) {
+      return formatSearchDisplayContent(item).replace(/\s+/g, ' ').trim();
+    }
+
+    function buildYearSummary(year) {
+      const prefix = `${year}-`;
+      const all = entries.filter(e => String(e.date).startsWith(prefix));
+      const diary = all.filter(e => !isMaximEntry(e));
+      const isQuick = e => getQuickBadgeEmoji(e) !== null;
+      const longest = diary.filter(e => !isQuick(e)).sort((a, b) => b.content.length - a.content.length)[0] || null;
+      const emojiDays = tokens => new Set(diary.filter(e => tokens.includes(getHeaderDisplayEmoji(e))).map(e => e.date)).size;
+      const workouts = getWorkoutRecords().filter(r => r.date.startsWith(prefix));
+      const books = getBookshelf().filter(b => b.records.some(r => r.date.startsWith(prefix)));
+      const songs = getSongRecords().filter(r => r.date.startsWith(prefix));
+      return {
+        year,
+        count: diary.length,
+        days: new Set(diary.map(e => e.date)).size,
+        chars: diary.reduce((n, e) => n + (isQuick(e) ? 0 : e.content.replace(/\s/g, '').length), 0),
+        streak: getLongestStreak(diary.map(e => e.date)),
+        byMonth: Array.from({ length: 12 }, (_, m) => diary.filter(e => Number(e.date.slice(5, 7)) === m + 1).length),
+        categories: Object.keys(CATEGORY_META_MAP).map(c => [c, diary.filter(e => getCategoryMeta(e.category).key === c).length]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]),
+        weather: countTop(diary.map(e => String(e.weather || '').trim()), 4),
+        tags: countTop(diary.flatMap(e => [...new Set(String(e.content).match(/#[가-힣a-zA-Z0-9_]{1,25}/g) || [])]), 6),
+        trainDays: new Set(diary.filter(e => e.category === 'Training').map(e => e.date)).size,
+        walkDays: emojiDays(['👟']),
+        driveDays: emojiDays(['🚗']),
+        workout: sumWorkouts(workouts),
+        doneBooks: books.filter(b => b.done && b.doneDate.startsWith(prefix)),
+        readingBooks: books.filter(b => !(b.done && b.doneDate.startsWith(prefix))),
+        songCount: songs.length,
+        artists: countTop(songs.map(r => r.song.artist), 3),
+        topSong: countTop(songs.map(r => composeSongLine(r.song).slice(3)), 1)[0] || null,
+        maxims: all.filter(isMaximEntry).length,
+        photos: diary.slice().sort((a, b) => a.date.localeCompare(b.date)).flatMap(e => getFileRefs(e.file).map(ref => ({ ref, info: parseFileRef(ref), date: e.date }))).filter(p => p.info && p.info.isImage),
+        longest
+      };
+    }
+
+    // 한 해에 골고루 퍼지도록 사진을 고릅니다.
+    function pickSpread(list, n) {
+      if (list.length <= n) return list;
+      return Array.from({ length: n }, (_, i) => list[Math.floor((i * (list.length - 1)) / (n - 1))]);
+    }
+
+    function renderYearReview() {
+      const title = document.getElementById('yearModalTitle');
+      const body = document.getElementById('yearModalBody');
+      if (!title || !body) return;
+      title.innerText = `${yearReviewYear}년 돌아보기`;
+      const s = buildYearSummary(yearReviewYear);
+      if (s.count === 0 && s.maxims === 0) {
+        body.innerHTML = `<p class="py-12 text-center text-xs text-stone-500">${yearReviewYear}년에는 기록이 없습니다.</p>`;
+        return;
+      }
+      const card = (heading, inner) => `<section class="rounded-2xl border border-stone-200/80 bg-stone-50/60 p-3.5 space-y-2"><h4 class="text-xs font-bold text-stone-800">${heading}</h4>${inner}</section>`;
+      const line = html => `<p class="text-xs text-stone-700 leading-relaxed break-words">${html}</p>`;
+      const big = (value, label) => `<div class="text-center"><p class="text-lg font-extrabold text-stone-900 tabular-nums">${value}</p><p class="text-[11px] text-stone-500">${label}</p></div>`;
+      const peak = Math.max(...s.byMonth, 1);
+      const bestMonth = s.byMonth.indexOf(peak) + 1;
+      const catMax = Math.max(...s.categories.map(c => c[1]), 1);
+      const shots = pickSpread(s.photos, 9);
+      const stars = n => (n ? ` <span class="text-amber-500">${'★'.repeat(n)}</span>` : '');
+
+      const sections = [
+        `<section class="rounded-2xl border border-amber-200/80 bg-amber-50 p-4 space-y-3">
+          <p class="text-sm font-bold text-stone-800 text-center">${s.year}년, ${s.days}일을 남겼습니다</p>
+          <div class="grid grid-cols-3 gap-2">${big(s.count.toLocaleString(), '기록')}${big(s.chars.toLocaleString(), '글자')}${big(`${s.streak.days}일`, '최장 연속')}</div>
+          ${s.streak.days > 1 ? `<p class="text-[11px] text-stone-500 text-center">${formatShortYmd(s.streak.from)} ~ ${formatShortYmd(s.streak.to)} 하루도 빠지지 않았어요</p>` : ''}
+        </section>`,
+        card('달마다 쌓인 기록', `
+          <div class="grid grid-cols-12 gap-1 items-end">${s.byMonth.map((n, i) => `<div class="text-center"><div class="h-16 flex items-end"><div class="w-full rounded-t ${i + 1 === bestMonth ? 'bg-amber-500' : 'bg-sky-500'}" style="height:${n ? Math.max(5, Math.round((n / peak) * 100)) : 0}%"></div></div><p class="text-[10px] text-stone-500">${i + 1}</p></div>`).join('')}</div>
+          ${line(`<b>${bestMonth}월</b>에 ${peak}건으로 가장 많이 썼습니다.`)}`),
+        s.categories.length ? card('무엇을 남겼나', s.categories.map(([c, n]) => `
+          <div class="flex items-center gap-2 text-[11px] text-stone-600"><span class="w-16 shrink-0 font-bold">${c}</span><span class="flex-1 h-2 rounded-full bg-stone-200 overflow-hidden"><span class="block h-full ${CATEGORY_META_MAP[c].bar}" style="width:${Math.round((n / catMax) * 100)}%"></span></span><span class="w-10 text-right tabular-nums">${n}건</span></div>`).join('')) : '',
+        shots.length ? card(`올해의 사진 <span class="font-normal text-stone-500">전체 ${s.photos.length}장</span>`, `
+          <div class="grid grid-cols-3 gap-1.5">${shots.map(p => `<button type="button" data-ref="${escapeHtml(p.ref)}" onclick="openImageLightbox(this.dataset.ref)" class="relative h-24 rounded-lg overflow-hidden bg-stone-200"><img src="${BLANK_IMAGE}" data-lr-file="${escapeHtml(p.ref)}" alt="${escapeHtml(p.date)} 사진" class="w-full h-full object-cover"><span class="absolute bottom-0.5 right-1 text-[10px] font-bold text-white" style="text-shadow:0 1px 3px #000">${formatShortYmd(p.date)}</span></button>`).join('')}</div>`) : '',
+        s.trainDays || s.walkDays || s.driveDays ? card('몸을 움직인 날', [
+          s.trainDays ? line(`운동한 날 <b>${s.trainDays}일</b>${s.workout.km ? ` · <b>${s.workout.km}km</b>` : ''}${s.workout.min ? ` · <b>${formatMinutes(s.workout.min)}</b>` : ''}`) : '',
+          s.walkDays || s.driveDays ? line(`출근: 도보 <b>${s.walkDays}일</b> · 운전 <b>${s.driveDays}일</b>`) : ''
+        ].join('')) : '',
+        s.doneBooks.length || s.readingBooks.length ? card(`올해의 책 <span class="font-normal text-stone-500">완독 ${s.doneBooks.length}권</span>`, [
+          ...s.doneBooks.map(b => line(`📖 <b>${escapeHtml(b.title)}</b>${stars(b.rating)}`)),
+          s.readingBooks.length ? line(`<span class="text-stone-500">함께한 책: ${s.readingBooks.map(b => escapeHtml(b.title)).join(', ')}</span>`) : ''
+        ].join('')) : '',
+        s.songCount ? card(`올해의 노래 <span class="font-normal text-stone-500">${s.songCount}곡</span>`, [
+          s.topSong ? line(`🎵 <b>${escapeHtml(s.topSong[0])}</b>${s.topSong[1] > 1 ? ` · ${s.topSong[1]}번` : ''}`) : '',
+          s.artists.length ? line(`자주 들은 가수: ${s.artists.map(([a, n]) => `${escapeHtml(a)} ${n}`).join(' · ')}`) : ''
+        ].join('')) : '',
+        s.tags.length || s.weather.length || s.maxims ? card('조각들', [
+          s.tags.length ? line(`많이 쓴 태그: ${s.tags.map(([t, n]) => `${escapeHtml(t)} ${n}`).join(' · ')}`) : '',
+          s.weather.length ? line(`날씨: ${s.weather.map(([w, n]) => `${escapeHtml(w)} ${n}`).join(' · ')}`) : '',
+          s.maxims ? line(`마음에 담은 문장 <b>${s.maxims}개</b>`) : ''
+        ].join('')) : '',
+        s.longest && s.longest.content.length > 40 ? card('가장 길게 쓴 날', `
+          <button type="button" onclick="closeYearReview(); jumpToMonthDate('${escapeHtml(s.longest.date)}')" class="block w-full text-left">
+            <span class="block text-[11px] font-bold text-stone-500">${escapeHtml(s.longest.date)} · ${s.longest.content.length}자</span>
+            <span class="text-xs text-stone-700 leading-relaxed line-clamp-4 break-words">${escapeHtml(getPlainText(s.longest).slice(0, 220))}</span>
+          </button>`) : ''
+      ];
+
+      const months = Array.from({ length: 12 }, (_, i) => i + 1).filter(m => s.byMonth[m - 1] > 0);
+      sections.push(`
+        <section class="rounded-2xl border border-stone-300 p-3.5 space-y-2.5">
+          <h4 class="text-xs font-bold text-stone-800">PDF로 소장하기</h4>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="pdfRange" onchange="resetPdfButton()" aria-label="PDF에 넣을 기간" class="min-w-0 border border-stone-300 rounded-lg px-2 py-2 text-xs bg-white text-stone-800">
+              <option value="summary">돌아보기만</option>
+              <option value="year" selected>${s.year}년 전체 기록</option>
+              ${months.map(m => `<option value="${m}">${m}월 기록</option>`).join('')}
+            </select>
+            <label class="flex items-center gap-1.5 text-xs font-semibold text-stone-700 cursor-pointer"><input type="checkbox" id="pdfPhotos" checked onchange="resetPdfButton()" class="w-4 h-4"> 사진 넣기</label>
+          </div>
+          <button type="button" id="pdfButton" onclick="handlePdfButton()" class="w-full py-2.5 rounded-xl bg-amber-500 text-stone-900 text-xs font-bold">PDF 만들기</button>
+          <p id="pdfHint" class="text-[11px] text-stone-500 leading-relaxed">사진 준비가 끝나면 버튼을 한 번 더 눌러 인쇄 창을 여세요. 프린터 대신 <b>PDF로 저장</b>을 고르세요.</p>
+        </section>`);
+      body.innerHTML = sections.join('');
+      pdfState = 'idle';
+    }
+
+    // idle → working → ready. 준비가 끝난 뒤 한 번 더 눌러야 인쇄 창이 막히지 않습니다. (아이폰)
+    let pdfState = 'idle';
+    let pdfJob = 0;
+
+    function resetPdfButton() {
+      pdfJob++;
+      pdfState = 'idle';
+      const btn = document.getElementById('pdfButton');
+      if (btn) { btn.disabled = false; btn.innerText = 'PDF 만들기'; }
+      clearPrintArea();
+    }
+
+    function clearPrintArea() {
+      const area = document.getElementById('printArea');
+      if (area) area.innerHTML = '';
+    }
+
+    async function handlePdfButton() {
+      if (pdfState === 'working') return;
+      if (pdfState === 'ready') { printPdf(); return; }
+      const btn = document.getElementById('pdfButton');
+      const range = document.getElementById('pdfRange')?.value || 'year';
+      const withPhotos = Boolean(document.getElementById('pdfPhotos')?.checked);
+      const job = ++pdfJob;
+      pdfState = 'working';
+      btn.disabled = true;
+      btn.innerText = '만드는 중...';
+      const area = document.getElementById('printArea');
+      area.innerHTML = buildPrintHtml(yearReviewYear, range, withPhotos);
+
+      // 사진은 6장씩 차례로 받아 서버와 휴대폰에 무리가 가지 않게 합니다.
+      const imgs = Array.from(area.querySelectorAll('img[data-print-ref]'));
+      let missing = 0;
+      for (let i = 0; i < imgs.length; i += 6) {
+        btn.innerText = `사진 준비 중... ${Math.min(i + 6, imgs.length)}/${imgs.length}`;
+        await Promise.all(imgs.slice(i, i + 6).map(async img => {
+          const src = await resolveImageSrc(img.dataset.printRef, true).catch(() => '');
+          const isLoaded = src && await new Promise(resolve => {
+            img.onload = () => resolve(true);
+            img.onerror = () => resolve(false);
+            img.src = src;
+          });
+          if (!isLoaded) {
+            missing++;
+            const note = document.createElement('span');
+            note.className = 'pr-missing';
+            note.innerText = '(사진을 불러오지 못했습니다)';
+            img.replaceWith(note);
+          }
+        }));
+        if (job !== pdfJob) return;
+      }
+      if (job !== pdfJob) return;
+      pdfState = 'ready';
+      btn.disabled = false;
+      btn.innerText = '인쇄 창 열기 (PDF로 저장)';
+      if (missing > 0) showToast(`사진 ${missing}장을 불러오지 못했습니다. 연결을 확인하고 다시 만들 수 있습니다.`, true);
+      else showToast('준비됐습니다. 버튼을 한 번 더 눌러 주세요.');
+    }
+
+    // 저장되는 PDF의 기본 이름은 화면 제목을 따릅니다.
+    function printPdf() {
+      const original = document.title;
+      const range = document.getElementById('pdfRange')?.value || 'year';
+      document.title = `Layer_Replay_${yearReviewYear}${range === 'summary' ? '_돌아보기' : range === 'year' ? '' : `_${range}월`}`;
+      const restore = () => { document.title = original; window.removeEventListener('focus', restore); };
+      window.addEventListener('afterprint', restore, { once: true });
+      window.addEventListener('focus', restore);
+      window.print();
+    }
+
+    function buildPrintSummaryHtml(s) {
+      const row = (label, value) => (value ? `<tr><th>${label}</th><td>${value}</td></tr>` : '');
+      const peak = Math.max(...s.byMonth, 1);
+      return `
+        <section class="pr-summary">
+          <h2>${s.year}년 돌아보기</h2>
+          <div class="pr-bars">${s.byMonth.map((n, i) => `<div><span>${n || ''}</span><i style="height:${Math.round((n / peak) * 60)}px"></i><b>${i + 1}월</b></div>`).join('')}</div>
+          <table>
+            ${row('기록', `${s.count.toLocaleString()}건 · ${s.days}일 · ${s.chars.toLocaleString()}자`)}
+            ${row('최장 연속', s.streak.days > 1 ? `${s.streak.days}일 (${s.streak.from} ~ ${s.streak.to})` : '')}
+            ${row('분류', s.categories.map(([c, n]) => `${c} ${n}`).join(' · '))}
+            ${row('운동', s.trainDays ? `${s.trainDays}일${s.workout.km ? ` · ${s.workout.km}km` : ''}${s.workout.min ? ` · ${formatMinutes(s.workout.min)}` : ''}` : '')}
+            ${row('출근', s.walkDays || s.driveDays ? `도보 ${s.walkDays}일 · 운전 ${s.driveDays}일` : '')}
+            ${row('다 읽은 책', s.doneBooks.map(b => `${escapeHtml(b.title)}${b.rating ? ` ${'★'.repeat(b.rating)}` : ''}`).join('<br>'))}
+            ${row('함께한 책', s.readingBooks.map(b => escapeHtml(b.title)).join(', '))}
+            ${row('노래', s.songCount ? `${s.songCount}곡${s.artists.length ? ` · ${s.artists.map(([a, n]) => `${escapeHtml(a)} ${n}`).join(' · ')}` : ''}` : '')}
+            ${row('태그', s.tags.map(([t, n]) => `${escapeHtml(t)} ${n}`).join(' · '))}
+            ${row('날씨', s.weather.map(([w, n]) => `${escapeHtml(w)} ${n}`).join(' · '))}
+          </table>
+        </section>`;
+    }
+
+    function buildPrintHtml(year, range, withPhotos) {
+      const s = buildYearSummary(year);
+      const cover = `<header class="pr-cover"><h1>Layer & Replay</h1><p>${year}년${/^\d+$/.test(range) ? ` ${range}월` : ''}</p></header>`;
+      const summary = /^\d+$/.test(range) ? '' : buildPrintSummaryHtml(s);
+      if (range === 'summary') {
+        const shots = withPhotos ? pickSpread(s.photos, 9) : [];
+        return cover + summary + (shots.length ? `<div class="pr-shots">${shots.map(p => `<img data-print-ref="${escapeHtml(p.ref)}" alt="">`).join('')}</div>` : '');
+      }
+      const prefix = range === 'year' ? `${year}-` : `${year}-${String(range).padStart(2, '0')}-`;
+      const list = entries.filter(e => e.date.startsWith(prefix)).sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+      const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+      let html = '';
+      let month = '';
+      let day = '';
+      list.forEach(e => {
+        if (e.date.slice(0, 7) !== month) {
+          month = e.date.slice(0, 7);
+          html += `<h2 class="pr-month">${Number(month.slice(5))}월</h2>`;
+        }
+        if (e.date !== day) {
+          day = e.date;
+          const holiday = getHolidayName(day);
+          html += `<h3 class="pr-day">${Number(day.slice(5, 7))}월 ${Number(day.slice(8))}일 (${dayNames[parseLocalDateStr(day).getDay()]})${holiday ? ` <small>${escapeHtml(holiday)}</small>` : ''}</h3>`;
+        }
+        if (isMaximEntry(e)) {
+          html += `<blockquote class="pr-maxim">${escapeHtml(e.content)}</blockquote>`;
+          return;
+        }
+        const refs = getFileRefs(e.file).map(parseFileRef).filter(Boolean);
+        const images = withPhotos ? refs.filter(r => r.isImage) : [];
+        const others = refs.filter(r => !r.isImage);
+        const comments = getEntryComments(e.id);
+        html += `
+          <article class="pr-entry">
+            <p class="pr-meta">${escapeHtml([e.time === '00:00' ? '종일' : formatKoreanTime(e.time), e.weather, getCategoryMeta(e.category).name, e.isAnniversary ? '기념일' : ''].filter(Boolean).join(' · '))}</p>
+            <p class="pr-text">${escapeHtml(formatSearchDisplayContent(e))}</p>
+            ${images.length ? `<div class="pr-photos pr-n${Math.min(images.length, 3)}">${images.map(r => `<img data-print-ref="${escapeHtml(r.ref)}" alt="">`).join('')}</div>` : ''}
+            ${others.length ? `<p class="pr-meta">첨부: ${others.map(r => escapeHtml(r.name || '파일')).join(', ')}</p>` : ''}
+            ${comments.map(c => `<p class="pr-meta">↳ ${escapeHtml(c.author)}: ${escapeHtml(c.text)}</p>`).join('')}
+          </article>`;
+      });
+      return cover + summary + (html || '<p>이 기간에는 기록이 없습니다.</p>');
     }
 
     // ==================== 말하듯 입력 (다이어리용) ====================
@@ -8236,24 +8697,7 @@
       originalEditQuickEmoji = (rawQuick === '🏃_AM' || rawQuick === '🏃_PM') ? '🏃' : rawQuick;
       toggleMobileWriteSection('attach', Boolean(target.file));
 
-      if (target.file) {
-        const existingName = extractFileNameFromEntry(target) || '기존 첨부 파일 연결됨';
-        document.getElementById('writeFileUrl').value = target.file;
-        document.getElementById('selectedFileName').innerText = existingName;
-        document.getElementById('clearFileBtn').classList.remove('hidden');
-        const previewBox = document.getElementById('filePreviewBox');
-        const previewIcon = document.getElementById('filePreviewIcon');
-        const previewTitle = document.getElementById('filePreviewTitle');
-        const previewLink = document.getElementById('filePreviewLink');
-        if (previewBox) previewBox.classList.remove('hidden');
-        if (previewIcon) previewIcon.classList.remove('hidden');
-        if (previewTitle) previewTitle.innerText = existingName;
-        if (previewLink) {
-          const isDriveLink = !String(target.file).startsWith(PENDING_FILE_PREFIX);
-          previewLink.href = isDriveLink ? target.file : '#';
-          previewLink.classList.toggle('hidden', !isDriveLink);
-        }
-      }
+      setFormFiles(target.file);
 
       document.querySelectorAll('.weather-btn').forEach(b => {
         if (b.innerText.includes(target.weather)) selectWeather(target.weather, b);
@@ -8275,8 +8719,7 @@
       const memo = rawMemo.replace(/^🏃\s*/, '').trim();
       const content = memo ? `🏃 ${memo}` : '🏃';
       const weather = document.getElementById('writeWeather').value || '☀️';
-      const fileUrl = (document.getElementById('writeFileUrl').value || '').trim();
-      await saveEntryDirectly({ id: editId, date: datePart, time: timePart, weather, category: 'Training', content, file: fileUrl });
+      await saveEntryDirectly({ id: editId, date: datePart, time: timePart, weather, category: 'Training', content });
     }
 
     async function quickSaveOrdinary(icon) {
@@ -8289,8 +8732,7 @@
       const memo = rawMemo.replace(/^(🚗|👟|👣|🚶|🎉)\s*/, '').trim();
       const content = memo ? `${icon} ${memo}` : icon;
       const weather = document.getElementById('writeWeather').value || '☀️';
-      const fileUrl = (document.getElementById('writeFileUrl').value || '').trim();
-      await saveEntryDirectly({ id: editId, date: datePart, time: timePart, weather, category: 'Ordinary', content, file: fileUrl });
+      await saveEntryDirectly({ id: editId, date: datePart, time: timePart, weather, category: 'Ordinary', content });
     }
 
     async function saveEntryDirectly(data) {
@@ -8302,7 +8744,7 @@
       const isEdit = Boolean(data.id);
       try {
         // 고른 사진이 있으면 빠른 기록에도 함께 저장합니다.
-        const fileUrl = pendingUploadFile ? await storePendingFile(pendingUploadFile) : (data.file || '');
+        const fileUrl = await storeFormFiles();
         const entryObj = hydrateEntryAnniversary({
           id: isEdit ? String(data.id) : String(Date.now()),
           date: data.date,
@@ -8326,28 +8768,7 @@
       if (k) await flushAndNotify(k, isEdit ? '기록이 수정되었습니다.' : '빠른 기록이 저장되었습니다.');
     }
 
-    function clearSelectedFile() {
-      pendingUploadFile = null;
-      const input = document.getElementById('writeFileInput');
-      const urlInput = document.getElementById('writeFileUrl');
-      const nameEl = document.getElementById('selectedFileName');
-      const clearBtn = document.getElementById('clearFileBtn');
-      const previewBox = document.getElementById('filePreviewBox');
-      const previewImg = document.getElementById('filePreviewImg');
-      const previewIcon = document.getElementById('filePreviewIcon');
-      const previewLink = document.getElementById('filePreviewLink');
-
-      if (input) input.value = '';
-      if (urlInput) urlInput.value = '';
-      if (nameEl) nameEl.innerText = '첨부된 파일 없음';
-      if (clearBtn) clearBtn.classList.add('hidden');
-      if (previewBox) previewBox.classList.add('hidden');
-      if (previewImg) { previewImg.src = ''; previewImg.classList.add('hidden'); }
-      if (previewIcon) previewIcon.classList.add('hidden');
-      if (previewLink) { previewLink.href = '#'; previewLink.classList.add('hidden'); }
-    }
-
-    async function compressImageToBase64(file, maxDimension = 720, quality = 0.68) {
+    async function compressImageToBase64(file, maxDimension = PHOTO_MAX_EDGE, quality = PHOTO_QUALITY) {
       const dataUrl = (await drawResizedImage(file, maxDimension)).toDataURL('image/jpeg', quality);
       return { base64Data: dataUrl.split(',')[1], dataUrl, mimeType: 'image/jpeg' };
     }
@@ -8368,67 +8789,122 @@
       });
     }
 
+    // ==================== 첨부 여러 개 ====================
+    // 한 기록의 첨부는 줄바꿈으로 나눠 한 칸에 저장합니다. 한 개면 예전과 똑같은 모양입니다.
+    const MAX_FILES_PER_ENTRY = 10;
+    const PHOTO_MAX_EDGE = 1600;
+    const PHOTO_QUALITY = 0.82;
+    const MAX_FILE_BYTES = 10 * 1024 * 1024;
+    let formFiles = []; // { ref } 이미 저장된 것, { fileObj, previewUrl } 새로 고른 것
+
+    function getFileRefs(fileValue) {
+      return String(fileValue || '').split('\n').map(v => v.trim()).filter(v => v && v !== 'undefined' && v !== 'null');
+    }
+
+    function getFormFilesState() {
+      return formFiles.map(f => f.ref || f.fileObj.fileName).join('|');
+    }
+
+    function hasNewFormFiles() {
+      return formFiles.some(f => f.fileObj);
+    }
+
+    function setFormFiles(fileValue) {
+      formFiles = getFileRefs(fileValue).map(ref => ({ ref }));
+      renderFormFiles();
+    }
+
+    function clearSelectedFile() {
+      formFiles.forEach(f => { if (f.previewUrl) URL.revokeObjectURL(f.previewUrl); });
+      formFiles = [];
+      const input = document.getElementById('writeFileInput');
+      if (input) input.value = '';
+      renderFormFiles();
+    }
+
+    function removeFormFile(idx) {
+      const [removed] = formFiles.splice(idx, 1);
+      if (removed && removed.previewUrl) URL.revokeObjectURL(removed.previewUrl);
+      renderFormFiles();
+    }
+
+    function moveFormFileFirst(idx) {
+      formFiles.unshift(...formFiles.splice(idx, 1));
+      renderFormFiles();
+    }
+
+    function renderFormFiles(progressText = '') {
+      const label = document.getElementById('selectedFileName');
+      const grid = document.getElementById('formFileGrid');
+      if (!label || !grid) return;
+      label.innerText = progressText || (formFiles.length > 0 ? `${formFiles.length}/${MAX_FILES_PER_ENTRY}개` : '첨부된 파일 없음');
+      grid.classList.toggle('hidden', formFiles.length === 0);
+      grid.innerHTML = formFiles.map((f, i) => {
+        const info = f.ref ? parseFileRef(f.ref) : null;
+        const name = info ? info.name : f.fileObj.fileName;
+        const isImage = info ? info.isImage : Boolean(f.previewUrl);
+        return `
+          <div class="relative h-20 rounded-lg border border-stone-200 bg-stone-50/70 overflow-hidden">
+            ${isImage
+              ? `<img src="${f.previewUrl || BLANK_IMAGE}" ${f.ref ? `data-lr-file="${escapeHtml(f.ref)}"` : ''} alt="${escapeHtml(name || '첨부 사진')}" class="w-full h-full object-cover">`
+              : `<span class="w-full h-full flex flex-col items-center justify-center gap-1 px-1 text-stone-500"><i class="fa-solid fa-file-lines"></i><span class="text-[9px] leading-tight text-center break-all line-clamp-2">${escapeHtml(name || '파일')}</span></span>`}
+            <button type="button" onclick="removeFormFile(${i})" aria-label="첨부 빼기" class="absolute top-0.5 right-0.5 w-6 h-6 rounded-full bg-black/65 text-white text-[10px] flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            ${i > 0 ? `<button type="button" onclick="moveFormFileFirst(${i})" class="absolute bottom-0.5 left-0.5 px-1 py-0.5 rounded bg-black/65 text-white text-[9px]">맨 앞</button>` : ''}
+          </div>`;
+      }).join('');
+    }
+
     async function handleFileSelect(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
+      const picked = Array.from((event.target && event.target.files) || []);
+      event.target.value = '';
+      if (picked.length === 0) return;
+      const limit = serverApiVersion > 0 && serverApiVersion < 4 ? 1 : MAX_FILES_PER_ENTRY;
+      if (limit === 1) {
+        if (formFiles.length > 0) clearSelectedFile();
+        if (picked.length > 1) showToast('여러 장을 올리려면 code.gs도 새 버전으로 바꿔야 합니다. 첫 번째만 넣었습니다.', true);
+      }
+      const room = Math.max(0, limit - formFiles.length);
+      if (picked.length > room && limit > 1) showToast(`한 기록에 ${MAX_FILES_PER_ENTRY}개까지 넣을 수 있습니다.`, true);
 
-      const nameEl = document.getElementById('selectedFileName');
-      const clearBtn = document.getElementById('clearFileBtn');
-      const previewBox = document.getElementById('filePreviewBox');
-      const previewImg = document.getElementById('filePreviewImg');
-      const previewIcon = document.getElementById('filePreviewIcon');
-      const previewTitle = document.getElementById('filePreviewTitle');
-      const previewLink = document.getElementById('filePreviewLink');
-
-      if (nameEl) nameEl.innerText = '파일 최적화 중...';
       isAttachmentPreparing = true;
-
       try {
-        const isImage = file.type.startsWith('image/');
-        const processed = isImage
-          ? await compressImageToBase64(file, 720, 0.68)
-          : await readFileAsBase64(file);
-
-        if (processed.base64Data.length > 650000) {
-          showToast('파일 용량이 너무 큽니다. 더 작은 사진이나 파일을 선택해 주세요.', true);
-          clearSelectedFile();
-          return;
-        }
-
-        const safeName = isImage ? file.name.replace(/\.[^.]+$/, '') + '.jpg' : file.name;
-        pendingUploadFile = {
-          base64Data: processed.base64Data,
-          fileName: safeName,
-          mimeType: processed.mimeType
-        };
-
-        if (nameEl) nameEl.innerText = safeName;
-        if (clearBtn) clearBtn.classList.remove('hidden');
-        if (previewBox) previewBox.classList.remove('hidden');
-        if (previewTitle) previewTitle.innerText = safeName;
-        if (previewLink) previewLink.classList.add('hidden');
-
-        if (previewImg) {
-          if (isImage && processed.dataUrl) {
-            previewImg.src = processed.dataUrl;
-            previewImg.classList.remove('hidden');
-            if (previewIcon) previewIcon.classList.add('hidden');
-          } else {
-            previewImg.src = '';
-            previewImg.classList.add('hidden');
-            if (previewIcon) {
-              previewIcon.innerHTML = '<i class="fa-solid fa-file-lines text-lg text-stone-600"></i>';
-              previewIcon.classList.remove('hidden');
-            }
+        const targets = picked.slice(0, room);
+        for (let i = 0; i < targets.length; i++) {
+          renderFormFiles(`준비 중... ${i + 1}/${targets.length}`);
+          try {
+            formFiles.push(await prepareFormFile(targets[i]));
+          } catch (err) {
+            showToast(`${targets[i].name}: ${err.message}`, true);
           }
         }
-      } catch (err) {
-        showToast(`파일 처리 오류: ${err.message}`, true);
-        clearSelectedFile();
       } finally {
         isAttachmentPreparing = false;
+        renderFormFiles();
       }
     }
+
+    async function prepareFormFile(file) {
+      const isImage = file.type.startsWith('image/');
+      if (!isImage) {
+        if (file.size > MAX_FILE_BYTES) throw new Error('10MB보다 큰 파일은 넣을 수 없습니다.');
+        const doc = await readFileAsBase64(file);
+        return { fileObj: { base64Data: doc.base64Data, fileName: file.name, mimeType: doc.mimeType } };
+      }
+      const photo = await compressImageToBase64(file, PHOTO_MAX_EDGE, PHOTO_QUALITY);
+      return {
+        fileObj: { base64Data: photo.base64Data, fileName: `${file.name.replace(/\.[^.]+$/, '')}.jpg`, mimeType: photo.mimeType },
+        previewUrl: URL.createObjectURL(base64ToBlob(photo.base64Data, photo.mimeType))
+      };
+    }
+
+    // 새로 고른 파일을 기기에 보관하고, 기록에 적을 값을 만듭니다.
+    async function storeFormFiles() {
+      for (const f of formFiles) {
+        if (!f.ref) f.ref = await storePendingFile(f.fileObj);
+      }
+      return formFiles.map(f => f.ref).join('\n');
+    }
+
 
     async function handleDiarySubmit(event) {
       event.preventDefault();
@@ -8466,11 +8942,9 @@
         content = attachRecordLine(content, category);
         content = encodeAnniversaryContent(content, isAnniversary, anniversaryType, lunarObj);
 
-        let fileUrl = document.getElementById('writeFileUrl').value.trim();
-
         if (content.length > 49000) throw new Error('본문이 너무 깁니다. 나눠서 저장해 주세요.');
-        if (!content && !fileUrl && !pendingUploadFile) throw new Error('내용을 입력해 주세요.');
-        if (pendingUploadFile) fileUrl = await storePendingFile(pendingUploadFile);
+        if (!content && formFiles.length === 0) throw new Error('내용을 입력해 주세요.');
+        const fileUrl = await storeFormFiles();
 
         const entryId = editId ? editId : String(Date.now());
         const entryObj = hydrateEntryAnniversary({
@@ -8496,7 +8970,7 @@
         switchTab(lastBrowseMode);
         doneMessage = isAnniversary
           ? (anniversaryType === 'LUNAR' && lunarObj ? `음력 기념일(음력 ${lunarObj.month}.${lunarObj.day})이 저장되었습니다.` : '기념일이 저장되었습니다.')
-          : (fileUrl.startsWith(PENDING_FILE_PREFIX) ? '구글 드라이브 업로드 및 기록 저장 완료!' : '기록이 저장되었습니다.');
+          : (fileUrl.includes(PENDING_FILE_PREFIX) ? '구글 드라이브 업로드 및 기록 저장 완료!' : '기록이 저장되었습니다.');
       } catch (err) {
         showToast(`저장 실패: ${err.message}`, true);
       } finally {
@@ -8860,6 +9334,8 @@
         </div>
 
         ${renderCollectionSummaryHtml(ymPrefix)}
+
+        <button type="button" onclick="openYearReview(${year})" class="w-full py-2.5 rounded-xl border border-amber-300 bg-amber-50 text-xs font-bold text-amber-800 transition active:scale-[0.99]">✨ ${year}년 돌아보기 · PDF</button>
 
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl border border-stone-200/80 bg-stone-50/60 px-3 py-2 flex items-center justify-between">
