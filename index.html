@@ -474,6 +474,17 @@
     }
 
     /* ==================== Monthly Calendar Background & Readability Veil ==================== */
+    body.dark-mode .bg-amber-50\/55 {
+      background-color: rgba(180, 83, 9, 0.16) !important;
+      border-color: rgba(245, 158, 11, 0.35) !important;
+    }
+    body.dark-mode .bg-stone-200\/75 {
+      background-color: #3a3531 !important;
+    }
+    body.dark-mode .dark-soft-violet {
+      background-color: rgba(124, 58, 237, 0.16) !important;
+      border-color: rgba(167, 139, 250, 0.4) !important;
+    }
     #calendarCardWrapper {
       position: relative;
       overflow: hidden;
@@ -792,6 +803,7 @@
     @media (max-width: 639px) {
       #diaryForm input[type="datetime-local"],
       #diaryForm textarea,
+      #diaryForm .record-fields input[type="text"],
       #searchKeywordInput,
       #searchDateInput {
         font-size: 16px !important;
@@ -879,7 +891,7 @@
     }
   </style>
   <!-- 화면 스타일 (Tailwind 3.4에서 이 앱이 쓰는 것만 뽑아 넣음) -->
-  <style id="tailwindCss">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.-right-0\.5{right:-.125rem}.-top-0\.5{top:-.125rem}.bottom-20{bottom:5rem}.bottom-5{bottom:1.25rem}.left-0{left:0}.left-3{left:.75rem}.left-4{left:1rem}.right-0{right:0}.right-1\.5{right:.375rem}.right-3{right:.75rem}.right-4{right:1rem}.top-0{top:0}.top-1\.5{top:.375rem}.top-2\.5{top:.625rem}.top-\[106px\]{top:106px}.top-\[52px\]{top:52px}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[60\]{z-index:60}.z-\[80\]{z-index:80}.order-1{order:1}.order-2{order:2}.order-3{order:3}.order-4{order:4}.order-5{order:5}.order-6{order:6}.order-7{order:7}.order-8{order:8}.order-9{order:9}.col-span-1{grid-column:span 1/span 1}.col-span-2{grid-column:span 2/span 2}.-mx-0\.5{margin-left:-.125rem;margin-right:-.125rem}.mx-0\.5{margin-left:.125rem;margin-right:.125rem}.mx-auto{margin-left:auto;margin-right:auto}.-mt-1{margin-top:-.25rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.ml-0\.5{margin-left:.125rem}.ml-auto{margin-left:auto}.mr-0\.5{margin-right:.125rem}.mr-1{margin-right:.25rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-6{margin-top:1.5rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-24{height:6rem}.h-28{height:7rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-52{max-height:13rem}.max-h-60{max-height:15rem}.max-h-72{max-height:18rem}.max-h-\[52vh\]{max-height:52vh}.max-h-\[78vh\]{max-height:78vh}.max-h-\[88vh\]{max-height:88vh}.max-h-\[90vh\]{max-height:90vh}.min-h-0{min-height:0}.min-h-\[100dvh\]{min-height:100dvh}.min-h-\[30px\]{min-height:30px}.min-h-\[36px\]{min-height:36px}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-24{width:6rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-64{width:16rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[92px\]{width:92px}.w-\[calc\(100vw-24px\)\]{width:calc(100vw - 24px)}.w-auto{width:auto}.w-full{width:100%}.w-max{width:-moz-max-content;width:max-content}.min-w-0{min-width:0}.min-w-\[115px\]{min-width:115px}.min-w-\[125px\]{min-width:125px}.min-w-\[130px\]{min-width:130px}.min-w-\[28px\]{min-width:28px}.min-w-\[34px\]{min-width:34px}.min-w-\[72px\]{min-width:72px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-\[115px\]{max-width:115px}.max-w-\[230px\]{max-width:230px}.max-w-\[300px\]{max-width:300px}.max-w-\[330px\]{max-width:330px}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-default{cursor:default}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-none{resize:none}.resize{resize:both}.appearance-none{-webkit-appearance:none;-moz-appearance:none;appearance:none}.grid-flow-col{grid-auto-flow:column}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.grid-rows-7{grid-template-rows:repeat(7,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.flex-nowrap{flex-wrap:nowrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-2{-moz-column-gap:.5rem;column-gap:.5rem}.gap-y-0\.5{row-gap:.125rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.divide-x>:not([hidden])~:not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px*var(--tw-divide-x-reverse));border-left-width:calc(1px*(1 - var(--tw-divide-x-reverse)))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-stone-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(245 245 244/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2px\]{border-radius:2px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-sm{border-top-left-radius:.125rem;border-top-right-radius:.125rem}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-200\/80{border-color:hsla(48,97%,77%,.8)}.border-amber-200\/90{border-color:hsla(48,97%,77%,.9)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-300\/80{border-color:rgba(252,211,77,.8)}.border-amber-300\/90{border-color:rgba(252,211,77,.9)}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-200\/80{border-color:rgba(167,243,208,.8)}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254/var(--tw-border-opacity,1))}.border-indigo-200\/80{border-color:rgba(199,210,254,.8)}.border-indigo-600{--tw-border-opacity:1;border-color:rgb(79 70 229/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-200\/70{border-color:rgba(254,205,211,.7)}.border-rose-200\/80{border-color:rgba(254,205,211,.8)}.border-rose-200\/90{border-color:rgba(254,205,211,.9)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-200\/70{border-color:rgba(186,230,253,.7)}.border-sky-200\/80{border-color:rgba(186,230,253,.8)}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.border-stone-100{--tw-border-opacity:1;border-color:rgb(245 245 244/var(--tw-border-opacity,1))}.border-stone-200{--tw-border-opacity:1;border-color:rgb(231 229 228/var(--tw-border-opacity,1))}.border-stone-200\/40{border-color:hsla(20,6%,90%,.4)}.border-stone-200\/60{border-color:hsla(20,6%,90%,.6)}.border-stone-200\/70{border-color:hsla(20,6%,90%,.7)}.border-stone-200\/80{border-color:hsla(20,6%,90%,.8)}.border-stone-200\/90{border-color:hsla(20,6%,90%,.9)}.border-stone-300{--tw-border-opacity:1;border-color:rgb(214 211 209/var(--tw-border-opacity,1))}.border-stone-700{--tw-border-opacity:1;border-color:rgb(68 64 60/var(--tw-border-opacity,1))}.border-stone-800{--tw-border-opacity:1;border-color:rgb(41 37 36/var(--tw-border-opacity,1))}.border-stone-900{--tw-border-opacity:1;border-color:rgb(28 25 23/var(--tw-border-opacity,1))}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-l-amber-400{--tw-border-opacity:1;border-left-color:rgb(251 191 36/var(--tw-border-opacity,1))}.bg-\[\#1a1817\]{--tw-bg-opacity:1;background-color:rgb(26 24 23/var(--tw-bg-opacity,1))}.bg-\[\#1e2433\]{--tw-bg-opacity:1;background-color:rgb(30 36 51/var(--tw-bg-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-200{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.bg-amber-200\/70{background-color:hsla(48,97%,77%,.7)}.bg-amber-200\/85{background-color:hsla(48,97%,77%,.85)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/55{background-color:rgba(255,251,235,.55)}.bg-amber-50\/70{background-color:rgba(255,251,235,.7)}.bg-amber-50\/75{background-color:rgba(255,251,235,.75)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-50\/70{background-color:rgba(236,253,245,.7)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-indigo-50\/40{background-color:rgba(238,242,255,.4)}.bg-indigo-50\/50{background-color:rgba(238,242,255,.5)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-50\/30{background-color:rgba(255,241,242,.3)}.bg-rose-50\/40{background-color:rgba(255,241,242,.4)}.bg-rose-50\/70{background-color:rgba(255,241,242,.7)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-sky-200\/50{background-color:rgba(186,230,253,.5)}.bg-sky-300\/75{background-color:rgba(125,211,252,.75)}.bg-sky-400\/85{background-color:rgba(56,189,248,.85)}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-50\/70{background-color:rgba(240,249,255,.7)}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-slate-500{--tw-bg-opacity:1;background-color:rgb(100 116 139/var(--tw-bg-opacity,1))}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244/var(--tw-bg-opacity,1))}.bg-stone-100\/90{background-color:hsla(60,5%,96%,.9)}.bg-stone-200{--tw-bg-opacity:1;background-color:rgb(231 229 228/var(--tw-bg-opacity,1))}.bg-stone-200\/40{background-color:hsla(20,6%,90%,.4)}.bg-stone-200\/70{background-color:hsla(20,6%,90%,.7)}.bg-stone-200\/75{background-color:hsla(20,6%,90%,.75)}.bg-stone-200\/80{background-color:hsla(20,6%,90%,.8)}.bg-stone-400{--tw-bg-opacity:1;background-color:rgb(168 162 158/var(--tw-bg-opacity,1))}.bg-stone-50{--tw-bg-opacity:1;background-color:rgb(250 250 249/var(--tw-bg-opacity,1))}.bg-stone-50\/40{background-color:hsla(60,9%,98%,.4)}.bg-stone-50\/50{background-color:hsla(60,9%,98%,.5)}.bg-stone-50\/60{background-color:hsla(60,9%,98%,.6)}.bg-stone-50\/70{background-color:hsla(60,9%,98%,.7)}.bg-stone-50\/80{background-color:hsla(60,9%,98%,.8)}.bg-stone-50\/90{background-color:hsla(60,9%,98%,.9)}.bg-stone-50\/95{background-color:hsla(60,9%,98%,.95)}.bg-stone-700{--tw-bg-opacity:1;background-color:rgb(68 64 60/var(--tw-bg-opacity,1))}.bg-stone-800{--tw-bg-opacity:1;background-color:rgb(41 37 36/var(--tw-bg-opacity,1))}.bg-stone-900{--tw-bg-opacity:1;background-color:rgb(28 25 23/var(--tw-bg-opacity,1))}.bg-stone-900\/10{background-color:rgba(28,25,23,.1)}.bg-stone-900\/45{background-color:rgba(28,25,23,.45)}.bg-stone-900\/5{background-color:rgba(28,25,23,.05)}.bg-stone-900\/50{background-color:rgba(28,25,23,.5)}.bg-stone-900\/55{background-color:rgba(28,25,23,.55)}.bg-stone-900\/65{background-color:rgba(28,25,23,.65)}.bg-stone-950\/30{background-color:rgba(12,10,9,.3)}.bg-stone-950\/85{background-color:rgba(12,10,9,.85)}.bg-transparent{background-color:transparent}.bg-violet-100{--tw-bg-opacity:1;background-color:rgb(237 233 254/var(--tw-bg-opacity,1))}.bg-violet-500{--tw-bg-opacity:1;background-color:rgb(139 92 246/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/70{background-color:hsla(0,0%,100%,.7)}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-white\/85{background-color:hsla(0,0%,100%,.85)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-0\.5{padding-left:.125rem;padding-right:.125rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-0\.5{padding-bottom:.125rem}.pb-1{padding-bottom:.25rem}.pb-1\.5{padding-bottom:.375rem}.pb-10{padding-bottom:2.5rem}.pb-12{padding-bottom:3rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pl-8{padding-left:2rem}.pl-9{padding-left:2.25rem}.pr-0\.5{padding-right:.125rem}.pr-2{padding-right:.5rem}.pr-3{padding-right:.75rem}.pr-8{padding-right:2rem}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.pt-1\.5{padding-top:.375rem}.pt-16{padding-top:4rem}.pt-2{padding-top:.5rem}.pt-6{padding-top:1.5rem}.pt-\[58px\]{padding-top:58px}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-middle{vertical-align:middle}.align-text-bottom{vertical-align:text-bottom}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[7px\]{font-size:7px}.text-\[8px\]{font-size:8px}.text-\[9\.5px\]{font-size:9.5px}.text-\[9px\]{font-size:9px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-\[1\.4\]{line-height:1.4}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-600\/90{color:rgba(225,29,72,.9)}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-stone-100{--tw-text-opacity:1;color:rgb(245 245 244/var(--tw-text-opacity,1))}.text-stone-300{--tw-text-opacity:1;color:rgb(214 211 209/var(--tw-text-opacity,1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158/var(--tw-text-opacity,1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108/var(--tw-text-opacity,1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78/var(--tw-text-opacity,1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60/var(--tw-text-opacity,1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23/var(--tw-text-opacity,1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.decoration-sky-300{text-decoration-color:#7dd3fc}.accent-amber-500{accent-color:#f59e0b}.accent-stone-800{accent-color:#292524}.opacity-0{opacity:0}.opacity-45{opacity:.45}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-85{opacity:.85}.opacity-90{opacity:.9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-1,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-inset{--tw-ring-inset:inset}.ring-amber-300\/80{--tw-ring-color:rgba(252,211,77,.8)}.ring-amber-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36/var(--tw-ring-opacity,1))}.ring-stone-800{--tw-ring-opacity:1;--tw-ring-color:rgb(41 37 36/var(--tw-ring-opacity,1))}.ring-white{--tw-ring-opacity:1;--tw-ring-color:rgb(255 255 255/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.invert{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.invert{--tw-invert:invert(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-\[3px\]{--tw-backdrop-blur:blur(3px)}.backdrop-blur-\[3px\],.backdrop-blur-md{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}@media (hover:hover) and (pointer:fine){.hover\:scale-125:hover{--tw-scale-x:1.25;--tw-scale-y:1.25;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-emerald-500:hover{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.hover\:border-emerald-600:hover{--tw-border-opacity:1;border-color:rgb(5 150 105/var(--tw-border-opacity,1))}.hover\:border-indigo-400:hover{--tw-border-opacity:1;border-color:rgb(129 140 248/var(--tw-border-opacity,1))}.hover\:border-rose-400:hover{--tw-border-opacity:1;border-color:rgb(251 113 133/var(--tw-border-opacity,1))}.hover\:border-sky-600:hover{--tw-border-opacity:1;border-color:rgb(2 132 199/var(--tw-border-opacity,1))}.hover\:border-stone-400:hover{--tw-border-opacity:1;border-color:rgb(168 162 158/var(--tw-border-opacity,1))}.hover\:border-stone-500:hover{--tw-border-opacity:1;border-color:rgb(120 113 108/var(--tw-border-opacity,1))}.hover\:border-stone-800:hover{--tw-border-opacity:1;border-color:rgb(41 37 36/var(--tw-border-opacity,1))}.hover\:border-violet-400:hover{--tw-border-opacity:1;border-color:rgb(167 139 250/var(--tw-border-opacity,1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-rose-500\/20:hover{background-color:rgba(244,63,94,.2)}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60/var(--tw-bg-opacity,1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.hover\:bg-sky-600:hover{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.hover\:bg-stone-100:hover{--tw-bg-opacity:1;background-color:rgb(245 245 244/var(--tw-bg-opacity,1))}.hover\:bg-stone-100\/90:hover{background-color:hsla(60,5%,96%,.9)}.hover\:bg-stone-200:hover{--tw-bg-opacity:1;background-color:rgb(231 229 228/var(--tw-bg-opacity,1))}.hover\:bg-stone-200\/60:hover{background-color:hsla(20,6%,90%,.6)}.hover\:bg-stone-200\/70:hover{background-color:hsla(20,6%,90%,.7)}.hover\:bg-stone-200\/80:hover{background-color:hsla(20,6%,90%,.8)}.hover\:bg-stone-50:hover{--tw-bg-opacity:1;background-color:rgb(250 250 249/var(--tw-bg-opacity,1))}.hover\:bg-stone-800:hover{--tw-bg-opacity:1;background-color:rgb(41 37 36/var(--tw-bg-opacity,1))}.hover\:bg-stone-900:hover{--tw-bg-opacity:1;background-color:rgb(28 25 23/var(--tw-bg-opacity,1))}.hover\:bg-stone-900\/90:hover{background-color:rgba(28,25,23,.9)}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:bg-white\/25:hover{background-color:hsla(0,0%,100%,.25)}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.hover\:text-rose-500:hover{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.hover\:text-sky-700:hover{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.hover\:text-sky-900:hover{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.hover\:text-stone-700:hover{--tw-text-opacity:1;color:rgb(68 64 60/var(--tw-text-opacity,1))}.hover\:text-stone-800:hover{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.hover\:decoration-sky-600:hover{text-decoration-color:#0284c7}.hover\:ring-2:hover{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.hover\:ring-stone-400:hover{--tw-ring-opacity:1;--tw-ring-color:rgb(168 162 158/var(--tw-ring-opacity,1))}}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-0:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(var(--tw-ring-offset-width)) var(--tw-ring-color)}.focus\:ring-0:focus,.focus\:ring-1:focus{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-amber-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36/var(--tw-ring-opacity,1))}.focus\:ring-rose-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(244 63 94/var(--tw-ring-opacity,1))}.focus\:ring-stone-700:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(68 64 60/var(--tw-ring-opacity,1))}.focus\:ring-stone-800:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(41 37 36/var(--tw-ring-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.active\:scale-\[0\.99\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99}@media (hover:hover) and (pointer:fine){.group:hover .group-hover\:text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.group:hover .group-hover\:text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.group:hover .group-hover\:opacity-90{opacity:.9}}@media (min-width:640px){.sm\:absolute{position:absolute}.sm\:left-auto{left:auto}.sm\:right-0{right:0}.sm\:right-4{right:1rem}.sm\:right-6{right:1.5rem}.sm\:top-3{top:.75rem}.sm\:top-\[62px\]{top:62px}.sm\:top-full{top:100%}.sm\:order-1{order:1}.sm\:order-2{order:2}.sm\:order-3{order:3}.sm\:order-4{order:4}.sm\:order-5{order:5}.sm\:order-6{order:6}.sm\:order-7{order:7}.sm\:order-8{order:8}.sm\:col-span-2{grid-column:span 2/span 2}.sm\:mt-0{margin-top:0}.sm\:mt-1{margin-top:.25rem}.sm\:mt-1\.5{margin-top:.375rem}.sm\:block{display:block}.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:hidden{display:none}.sm\:h-28{height:7rem}.sm\:h-32{height:8rem}.sm\:h-4{height:1rem}.sm\:h-5{height:1.25rem}.sm\:h-8{height:2rem}.sm\:h-9{height:2.25rem}.sm\:h-\[26px\]{height:26px}.sm\:h-\[30px\]{height:30px}.sm\:max-h-\[520px\]{max-height:520px}.sm\:min-h-\[60px\]{min-height:60px}.sm\:w-20{width:5rem}.sm\:w-28{width:7rem}.sm\:w-4{width:1rem}.sm\:w-5{width:1.25rem}.sm\:w-8{width:2rem}.sm\:w-9{width:2.25rem}.sm\:w-\[26px\]{width:26px}.sm\:min-w-\[36px\]{min-width:36px}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-end{justify-content:flex-end}.sm\:gap-1{gap:.25rem}.sm\:gap-1\.5{gap:.375rem}.sm\:gap-2{gap:.5rem}.sm\:gap-3\.5{gap:.875rem}.sm\:space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.sm\:space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.sm\:overflow-y-auto{overflow-y:auto}.sm\:rounded-lg{border-radius:.5rem}.sm\:p-1{padding:.25rem}.sm\:p-1\.5{padding:.375rem}.sm\:p-2\.5{padding:.625rem}.sm\:p-3{padding:.75rem}.sm\:p-3\.5{padding:.875rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-1\.5{padding-left:.375rem;padding-right:.375rem}.sm\:px-2{padding-left:.5rem;padding-right:.5rem}.sm\:px-2\.5{padding-left:.625rem;padding-right:.625rem}.sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.sm\:py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.sm\:py-2{padding-top:.5rem;padding-bottom:.5rem}.sm\:py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.sm\:pr-1{padding-right:.25rem}.sm\:pt-20{padding-top:5rem}.sm\:pt-4{padding-top:1rem}.sm\:text-\[10px\]{font-size:10px}.sm\:text-\[11px\]{font-size:11px}.sm\:text-\[13px\]{font-size:13px}.sm\:text-\[9px\]{font-size:9px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}.sm\:opacity-0{opacity:0}.sm\:backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}@media (hover:hover) and (pointer:fine){.group:hover .sm\:group-hover\:opacity-100{opacity:1}}}@media (prefers-color-scheme:dark){.dark\:text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}}</style>
+  <style id="tailwindCss">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.-right-0\.5{right:-.125rem}.-top-0\.5{top:-.125rem}.bottom-20{bottom:5rem}.bottom-5{bottom:1.25rem}.left-0{left:0}.left-3{left:.75rem}.left-4{left:1rem}.right-0{right:0}.right-1\.5{right:.375rem}.right-3{right:.75rem}.right-4{right:1rem}.top-0{top:0}.top-1\.5{top:.375rem}.top-2\.5{top:.625rem}.top-\[106px\]{top:106px}.top-\[52px\]{top:52px}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[60\]{z-index:60}.z-\[80\]{z-index:80}.order-1{order:1}.order-2{order:2}.order-3{order:3}.order-4{order:4}.order-5{order:5}.order-6{order:6}.order-7{order:7}.order-8{order:8}.order-9{order:9}.col-span-1{grid-column:span 1/span 1}.col-span-2{grid-column:span 2/span 2}.-mx-0\.5{margin-left:-.125rem;margin-right:-.125rem}.mx-0\.5{margin-left:.125rem;margin-right:.125rem}.mx-auto{margin-left:auto;margin-right:auto}.-mt-1{margin-top:-.25rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.ml-0\.5{margin-left:.125rem}.ml-auto{margin-left:auto}.mr-0\.5{margin-right:.125rem}.mr-1{margin-right:.25rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-6{margin-top:1.5rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-24{height:6rem}.h-28{height:7rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-52{max-height:13rem}.max-h-60{max-height:15rem}.max-h-72{max-height:18rem}.max-h-\[52vh\]{max-height:52vh}.max-h-\[78vh\]{max-height:78vh}.max-h-\[88vh\]{max-height:88vh}.max-h-\[90vh\]{max-height:90vh}.min-h-0{min-height:0}.min-h-\[100dvh\]{min-height:100dvh}.min-h-\[14px\]{min-height:14px}.min-h-\[30px\]{min-height:30px}.min-h-\[36px\]{min-height:36px}.w-0{width:0}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-24{width:6rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-64{width:16rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[92px\]{width:92px}.w-\[calc\(100vw-24px\)\]{width:calc(100vw - 24px)}.w-auto{width:auto}.w-full{width:100%}.w-max{width:-moz-max-content;width:max-content}.min-w-0{min-width:0}.min-w-\[115px\]{min-width:115px}.min-w-\[125px\]{min-width:125px}.min-w-\[130px\]{min-width:130px}.min-w-\[28px\]{min-width:28px}.min-w-\[34px\]{min-width:34px}.min-w-\[72px\]{min-width:72px}.min-w-\[96px\]{min-width:96px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-\[115px\]{max-width:115px}.max-w-\[230px\]{max-width:230px}.max-w-\[300px\]{max-width:300px}.max-w-\[330px\]{max-width:330px}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-default{cursor:default}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-none{resize:none}.resize{resize:both}.list-none{list-style-type:none}.appearance-none{-webkit-appearance:none;-moz-appearance:none;appearance:none}.grid-flow-col{grid-auto-flow:column}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.grid-rows-7{grid-template-rows:repeat(7,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.flex-nowrap{flex-wrap:nowrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-2{-moz-column-gap:.5rem;column-gap:.5rem}.gap-y-0\.5{row-gap:.125rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.divide-x>:not([hidden])~:not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px*var(--tw-divide-x-reverse));border-left-width:calc(1px*(1 - var(--tw-divide-x-reverse)))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-stone-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(245 245 244/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2px\]{border-radius:2px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t{border-top-left-radius:.25rem;border-top-right-radius:.25rem}.rounded-t-sm{border-top-left-radius:.125rem;border-top-right-radius:.125rem}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-200\/80{border-color:hsla(48,97%,77%,.8)}.border-amber-200\/90{border-color:hsla(48,97%,77%,.9)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-300\/80{border-color:rgba(252,211,77,.8)}.border-amber-300\/90{border-color:rgba(252,211,77,.9)}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-200\/80{border-color:rgba(167,243,208,.8)}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254/var(--tw-border-opacity,1))}.border-indigo-200\/80{border-color:rgba(199,210,254,.8)}.border-indigo-600{--tw-border-opacity:1;border-color:rgb(79 70 229/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-200\/70{border-color:rgba(254,205,211,.7)}.border-rose-200\/80{border-color:rgba(254,205,211,.8)}.border-rose-200\/90{border-color:rgba(254,205,211,.9)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-200\/70{border-color:rgba(186,230,253,.7)}.border-sky-200\/80{border-color:rgba(186,230,253,.8)}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.border-stone-100{--tw-border-opacity:1;border-color:rgb(245 245 244/var(--tw-border-opacity,1))}.border-stone-200{--tw-border-opacity:1;border-color:rgb(231 229 228/var(--tw-border-opacity,1))}.border-stone-200\/40{border-color:hsla(20,6%,90%,.4)}.border-stone-200\/60{border-color:hsla(20,6%,90%,.6)}.border-stone-200\/70{border-color:hsla(20,6%,90%,.7)}.border-stone-200\/80{border-color:hsla(20,6%,90%,.8)}.border-stone-200\/90{border-color:hsla(20,6%,90%,.9)}.border-stone-300{--tw-border-opacity:1;border-color:rgb(214 211 209/var(--tw-border-opacity,1))}.border-stone-700{--tw-border-opacity:1;border-color:rgb(68 64 60/var(--tw-border-opacity,1))}.border-stone-800{--tw-border-opacity:1;border-color:rgb(41 37 36/var(--tw-border-opacity,1))}.border-stone-900{--tw-border-opacity:1;border-color:rgb(28 25 23/var(--tw-border-opacity,1))}.border-violet-200{--tw-border-opacity:1;border-color:rgb(221 214 254/var(--tw-border-opacity,1))}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-l-amber-400{--tw-border-opacity:1;border-left-color:rgb(251 191 36/var(--tw-border-opacity,1))}.bg-\[\#1a1817\]{--tw-bg-opacity:1;background-color:rgb(26 24 23/var(--tw-bg-opacity,1))}.bg-\[\#1e2433\]{--tw-bg-opacity:1;background-color:rgb(30 36 51/var(--tw-bg-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-200{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.bg-amber-200\/70{background-color:hsla(48,97%,77%,.7)}.bg-amber-200\/85{background-color:hsla(48,97%,77%,.85)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/55{background-color:rgba(255,251,235,.55)}.bg-amber-50\/70{background-color:rgba(255,251,235,.7)}.bg-amber-50\/75{background-color:rgba(255,251,235,.75)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-50\/70{background-color:rgba(236,253,245,.7)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-indigo-50\/40{background-color:rgba(238,242,255,.4)}.bg-indigo-50\/50{background-color:rgba(238,242,255,.5)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-50\/30{background-color:rgba(255,241,242,.3)}.bg-rose-50\/40{background-color:rgba(255,241,242,.4)}.bg-rose-50\/70{background-color:rgba(255,241,242,.7)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-sky-200\/50{background-color:rgba(186,230,253,.5)}.bg-sky-300\/75{background-color:rgba(125,211,252,.75)}.bg-sky-400\/85{background-color:rgba(56,189,248,.85)}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-50\/70{background-color:rgba(240,249,255,.7)}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-slate-500{--tw-bg-opacity:1;background-color:rgb(100 116 139/var(--tw-bg-opacity,1))}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244/var(--tw-bg-opacity,1))}.bg-stone-100\/90{background-color:hsla(60,5%,96%,.9)}.bg-stone-200{--tw-bg-opacity:1;background-color:rgb(231 229 228/var(--tw-bg-opacity,1))}.bg-stone-200\/40{background-color:hsla(20,6%,90%,.4)}.bg-stone-200\/70{background-color:hsla(20,6%,90%,.7)}.bg-stone-200\/75{background-color:hsla(20,6%,90%,.75)}.bg-stone-200\/80{background-color:hsla(20,6%,90%,.8)}.bg-stone-400{--tw-bg-opacity:1;background-color:rgb(168 162 158/var(--tw-bg-opacity,1))}.bg-stone-50{--tw-bg-opacity:1;background-color:rgb(250 250 249/var(--tw-bg-opacity,1))}.bg-stone-50\/40{background-color:hsla(60,9%,98%,.4)}.bg-stone-50\/50{background-color:hsla(60,9%,98%,.5)}.bg-stone-50\/60{background-color:hsla(60,9%,98%,.6)}.bg-stone-50\/70{background-color:hsla(60,9%,98%,.7)}.bg-stone-50\/80{background-color:hsla(60,9%,98%,.8)}.bg-stone-50\/90{background-color:hsla(60,9%,98%,.9)}.bg-stone-50\/95{background-color:hsla(60,9%,98%,.95)}.bg-stone-700{--tw-bg-opacity:1;background-color:rgb(68 64 60/var(--tw-bg-opacity,1))}.bg-stone-800{--tw-bg-opacity:1;background-color:rgb(41 37 36/var(--tw-bg-opacity,1))}.bg-stone-900{--tw-bg-opacity:1;background-color:rgb(28 25 23/var(--tw-bg-opacity,1))}.bg-stone-900\/10{background-color:rgba(28,25,23,.1)}.bg-stone-900\/45{background-color:rgba(28,25,23,.45)}.bg-stone-900\/5{background-color:rgba(28,25,23,.05)}.bg-stone-900\/50{background-color:rgba(28,25,23,.5)}.bg-stone-900\/55{background-color:rgba(28,25,23,.55)}.bg-stone-900\/65{background-color:rgba(28,25,23,.65)}.bg-stone-950\/30{background-color:rgba(12,10,9,.3)}.bg-stone-950\/85{background-color:rgba(12,10,9,.85)}.bg-transparent{background-color:transparent}.bg-violet-100{--tw-bg-opacity:1;background-color:rgb(237 233 254/var(--tw-bg-opacity,1))}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-violet-500{--tw-bg-opacity:1;background-color:rgb(139 92 246/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/70{background-color:hsla(0,0%,100%,.7)}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-white\/85{background-color:hsla(0,0%,100%,.85)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-0\.5{padding-left:.125rem;padding-right:.125rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-0\.5{padding-bottom:.125rem}.pb-1{padding-bottom:.25rem}.pb-1\.5{padding-bottom:.375rem}.pb-10{padding-bottom:2.5rem}.pb-12{padding-bottom:3rem}.pb-2{padding-bottom:.5rem}.pb-2\.5{padding-bottom:.625rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pl-8{padding-left:2rem}.pl-9{padding-left:2.25rem}.pr-0\.5{padding-right:.125rem}.pr-2{padding-right:.5rem}.pr-3{padding-right:.75rem}.pr-8{padding-right:2rem}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.pt-1\.5{padding-top:.375rem}.pt-16{padding-top:4rem}.pt-2{padding-top:.5rem}.pt-6{padding-top:1.5rem}.pt-\[58px\]{padding-top:58px}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-middle{vertical-align:middle}.align-text-bottom{vertical-align:text-bottom}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[7px\]{font-size:7px}.text-\[8px\]{font-size:8px}.text-\[9\.5px\]{font-size:9.5px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-\[1\.4\]{line-height:1.4}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-600\/90{color:rgba(225,29,72,.9)}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-stone-100{--tw-text-opacity:1;color:rgb(245 245 244/var(--tw-text-opacity,1))}.text-stone-300{--tw-text-opacity:1;color:rgb(214 211 209/var(--tw-text-opacity,1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158/var(--tw-text-opacity,1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108/var(--tw-text-opacity,1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78/var(--tw-text-opacity,1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60/var(--tw-text-opacity,1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23/var(--tw-text-opacity,1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.decoration-sky-300{text-decoration-color:#7dd3fc}.accent-amber-500{accent-color:#f59e0b}.accent-stone-800{accent-color:#292524}.opacity-0{opacity:0}.opacity-45{opacity:.45}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-75{opacity:.75}.opacity-85{opacity:.85}.opacity-90{opacity:.9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-1,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-inset{--tw-ring-inset:inset}.ring-amber-300\/80{--tw-ring-color:rgba(252,211,77,.8)}.ring-amber-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36/var(--tw-ring-opacity,1))}.ring-stone-800{--tw-ring-opacity:1;--tw-ring-color:rgb(41 37 36/var(--tw-ring-opacity,1))}.ring-violet-500{--tw-ring-opacity:1;--tw-ring-color:rgb(139 92 246/var(--tw-ring-opacity,1))}.ring-white{--tw-ring-opacity:1;--tw-ring-color:rgb(255 255 255/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.invert{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.invert{--tw-invert:invert(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-\[3px\]{--tw-backdrop-blur:blur(3px)}.backdrop-blur-\[3px\],.backdrop-blur-md{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}@media (hover:hover) and (pointer:fine){.hover\:scale-125:hover{--tw-scale-x:1.25;--tw-scale-y:1.25;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-emerald-500:hover{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.hover\:border-emerald-600:hover{--tw-border-opacity:1;border-color:rgb(5 150 105/var(--tw-border-opacity,1))}.hover\:border-indigo-400:hover{--tw-border-opacity:1;border-color:rgb(129 140 248/var(--tw-border-opacity,1))}.hover\:border-rose-400:hover{--tw-border-opacity:1;border-color:rgb(251 113 133/var(--tw-border-opacity,1))}.hover\:border-sky-600:hover{--tw-border-opacity:1;border-color:rgb(2 132 199/var(--tw-border-opacity,1))}.hover\:border-stone-400:hover{--tw-border-opacity:1;border-color:rgb(168 162 158/var(--tw-border-opacity,1))}.hover\:border-stone-500:hover{--tw-border-opacity:1;border-color:rgb(120 113 108/var(--tw-border-opacity,1))}.hover\:border-stone-800:hover{--tw-border-opacity:1;border-color:rgb(41 37 36/var(--tw-border-opacity,1))}.hover\:border-violet-400:hover{--tw-border-opacity:1;border-color:rgb(167 139 250/var(--tw-border-opacity,1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-rose-500\/20:hover{background-color:rgba(244,63,94,.2)}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60/var(--tw-bg-opacity,1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.hover\:bg-sky-600:hover{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.hover\:bg-stone-100:hover{--tw-bg-opacity:1;background-color:rgb(245 245 244/var(--tw-bg-opacity,1))}.hover\:bg-stone-100\/90:hover{background-color:hsla(60,5%,96%,.9)}.hover\:bg-stone-200:hover{--tw-bg-opacity:1;background-color:rgb(231 229 228/var(--tw-bg-opacity,1))}.hover\:bg-stone-200\/60:hover{background-color:hsla(20,6%,90%,.6)}.hover\:bg-stone-200\/70:hover{background-color:hsla(20,6%,90%,.7)}.hover\:bg-stone-200\/80:hover{background-color:hsla(20,6%,90%,.8)}.hover\:bg-stone-50:hover{--tw-bg-opacity:1;background-color:rgb(250 250 249/var(--tw-bg-opacity,1))}.hover\:bg-stone-800:hover{--tw-bg-opacity:1;background-color:rgb(41 37 36/var(--tw-bg-opacity,1))}.hover\:bg-stone-900:hover{--tw-bg-opacity:1;background-color:rgb(28 25 23/var(--tw-bg-opacity,1))}.hover\:bg-stone-900\/90:hover{background-color:rgba(28,25,23,.9)}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:bg-white\/25:hover{background-color:hsla(0,0%,100%,.25)}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.hover\:text-rose-500:hover{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.hover\:text-sky-700:hover{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.hover\:text-sky-900:hover{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.hover\:text-stone-700:hover{--tw-text-opacity:1;color:rgb(68 64 60/var(--tw-text-opacity,1))}.hover\:text-stone-800:hover{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.hover\:decoration-sky-600:hover{text-decoration-color:#0284c7}.hover\:ring-2:hover{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.hover\:ring-stone-400:hover{--tw-ring-opacity:1;--tw-ring-color:rgb(168 162 158/var(--tw-ring-opacity,1))}}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-0:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(var(--tw-ring-offset-width)) var(--tw-ring-color)}.focus\:ring-0:focus,.focus\:ring-1:focus{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-amber-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36/var(--tw-ring-opacity,1))}.focus\:ring-rose-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(244 63 94/var(--tw-ring-opacity,1))}.focus\:ring-stone-700:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(68 64 60/var(--tw-ring-opacity,1))}.focus\:ring-stone-800:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(41 37 36/var(--tw-ring-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.active\:scale-\[0\.99\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99}@media (hover:hover) and (pointer:fine){.group:hover .group-hover\:text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.group:hover .group-hover\:text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.group:hover .group-hover\:opacity-90{opacity:.9}}@media (min-width:640px){.sm\:absolute{position:absolute}.sm\:left-auto{left:auto}.sm\:right-0{right:0}.sm\:right-4{right:1rem}.sm\:right-6{right:1.5rem}.sm\:top-3{top:.75rem}.sm\:top-\[62px\]{top:62px}.sm\:top-full{top:100%}.sm\:order-1{order:1}.sm\:order-2{order:2}.sm\:order-3{order:3}.sm\:order-4{order:4}.sm\:order-5{order:5}.sm\:order-6{order:6}.sm\:order-7{order:7}.sm\:order-8{order:8}.sm\:col-span-2{grid-column:span 2/span 2}.sm\:mt-0{margin-top:0}.sm\:mt-1{margin-top:.25rem}.sm\:mt-1\.5{margin-top:.375rem}.sm\:block{display:block}.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:hidden{display:none}.sm\:h-28{height:7rem}.sm\:h-32{height:8rem}.sm\:h-4{height:1rem}.sm\:h-5{height:1.25rem}.sm\:h-8{height:2rem}.sm\:h-9{height:2.25rem}.sm\:h-\[26px\]{height:26px}.sm\:h-\[30px\]{height:30px}.sm\:max-h-\[520px\]{max-height:520px}.sm\:min-h-\[60px\]{min-height:60px}.sm\:w-20{width:5rem}.sm\:w-28{width:7rem}.sm\:w-4{width:1rem}.sm\:w-5{width:1.25rem}.sm\:w-8{width:2rem}.sm\:w-9{width:2.25rem}.sm\:w-\[26px\]{width:26px}.sm\:min-w-\[36px\]{min-width:36px}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-end{justify-content:flex-end}.sm\:gap-1{gap:.25rem}.sm\:gap-1\.5{gap:.375rem}.sm\:gap-2{gap:.5rem}.sm\:gap-3\.5{gap:.875rem}.sm\:space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.sm\:space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.sm\:overflow-y-auto{overflow-y:auto}.sm\:rounded-lg{border-radius:.5rem}.sm\:p-1{padding:.25rem}.sm\:p-1\.5{padding:.375rem}.sm\:p-2\.5{padding:.625rem}.sm\:p-3{padding:.75rem}.sm\:p-3\.5{padding:.875rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-1\.5{padding-left:.375rem;padding-right:.375rem}.sm\:px-2{padding-left:.5rem;padding-right:.5rem}.sm\:px-2\.5{padding-left:.625rem;padding-right:.625rem}.sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.sm\:py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.sm\:py-2{padding-top:.5rem;padding-bottom:.5rem}.sm\:py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.sm\:pr-1{padding-right:.25rem}.sm\:pt-20{padding-top:5rem}.sm\:pt-4{padding-top:1rem}.sm\:text-\[10px\]{font-size:10px}.sm\:text-\[11px\]{font-size:11px}.sm\:text-\[13px\]{font-size:13px}.sm\:text-\[9px\]{font-size:9px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}.sm\:opacity-0{opacity:0}.sm\:backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}@media (hover:hover) and (pointer:fine){.group:hover .sm\:group-hover\:opacity-100{opacity:1}}}@media (prefers-color-scheme:dark){.dark\:text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}}</style>
 </head>
 <body class="dark-mode app-locked bg-stone-50 text-stone-800 min-h-[100dvh] flex flex-col justify-between">
   <script>try{if(localStorage.getItem('layer_replay_theme')==='light')document.body.classList.remove('dark-mode');}catch(e){}</script>
@@ -1134,6 +1146,9 @@
               </button>
             </div>
             <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+              <button type="button" onclick="openCollectionModal('workouts')" title="모아 보기 (운동 · 책장 · 음악)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-600 transition active:scale-95">
+                <i class="fa-solid fa-layer-group text-xs"></i>
+              </button>
               <button type="button" onclick="openMemoryAlbumModal()" title="이달의 추억 앨범" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-600 transition active:scale-95">
                 <i class="fa-regular fa-images text-xs"></i>
               </button>
@@ -1181,7 +1196,7 @@
               </div>
               <span id="writeCharCounter" class="text-[10px] sm:text-[11px] text-stone-400 tabular-nums ml-auto">0자 (공백 제외 0자)</span>
             </div>
-            <textarea id="writeContent" rows="3" oninput="handleWriteContentInput()" required placeholder="오늘의 순간을 적어주세요. (예: 어제 저녁 친구랑 파스타 먹음, #해시태그)" class="w-full border border-stone-300 rounded-xl p-2.5 text-xs sm:text-[13px] text-stone-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-stone-800 resize-none"></textarea>
+            <textarea id="writeContent" rows="3" oninput="handleWriteContentInput()" placeholder="오늘의 순간을 적어주세요. (예: 어제 저녁 친구랑 파스타 먹음, #해시태그)" class="w-full border border-stone-300 rounded-xl p-2.5 text-xs sm:text-[13px] text-stone-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-stone-800 resize-none"></textarea>
             <!-- 말하듯 입력 제안 -->
             <div id="quickFillBox" class="hidden mt-1">
               <button type="button" id="quickFillBtn" onclick="applyQuickFill()" class="hidden w-full px-2.5 py-2 rounded-xl border border-dashed border-amber-400 bg-amber-50 hover:bg-amber-100 text-left flex items-center gap-2 transition active:scale-[0.99]">
@@ -1217,6 +1232,30 @@
           <div id="fieldCategory" class="order-3 sm:order-5">
             <input type="hidden" id="writeCategory" value="Ordinary">
             <div id="categorySelector" class="grid grid-cols-6 gap-1 sm:gap-2"></div>
+
+            <div id="bookFields" class="record-fields hidden mt-2 p-2 rounded-xl border border-amber-200/80 bg-amber-50 space-y-1.5">
+              <input type="text" id="bookTitle" list="bookTitleList" maxlength="80" oninput="onBookTitleInput()" autocomplete="off" placeholder="책 제목" aria-label="책 제목" class="w-full border border-stone-300 rounded-lg px-2.5 py-2 text-xs bg-white">
+              <datalist id="bookTitleList"></datalist>
+              <div class="flex items-center gap-1.5 text-xs text-stone-600">
+                <input type="text" id="bookPage" inputmode="numeric" maxlength="5" oninput="onRecordFieldInput()" placeholder="읽은 쪽" aria-label="읽은 쪽" class="w-0 flex-1 border border-stone-300 rounded-lg px-2 py-2 text-xs bg-white text-center">
+                <span>/</span>
+                <input type="text" id="bookTotal" inputmode="numeric" maxlength="5" oninput="onRecordFieldInput()" placeholder="전체 쪽" aria-label="전체 쪽" class="w-0 flex-1 border border-stone-300 rounded-lg px-2 py-2 text-xs bg-white text-center">
+                <span class="shrink-0">쪽</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <input type="hidden" id="bookRating" value="">
+                <div id="bookRatingStars" class="flex items-center" role="group" aria-label="별점"></div>
+                <label class="flex items-center gap-1.5 text-xs font-bold text-stone-700 py-1.5 cursor-pointer"><input type="checkbox" id="bookDone" onchange="onRecordFieldInput()" class="w-4 h-4"> 다 읽었어요</label>
+              </div>
+            </div>
+
+            <div id="songFields" class="record-fields hidden mt-2 p-2 rounded-xl border border-violet-200 bg-violet-50 dark-soft-violet grid grid-cols-2 gap-1.5">
+              <input type="text" id="songTitle" maxlength="80" oninput="onRecordFieldInput()" autocomplete="off" placeholder="노래 제목" aria-label="노래 제목" class="min-w-0 border border-stone-300 rounded-lg px-2.5 py-2 text-xs bg-white">
+              <input type="text" id="songArtist" list="songArtistList" maxlength="60" oninput="onRecordFieldInput()" autocomplete="off" placeholder="가수" aria-label="가수" class="min-w-0 border border-stone-300 rounded-lg px-2.5 py-2 text-xs bg-white">
+              <datalist id="songArtistList"></datalist>
+            </div>
+
+            <div id="recordHint" class="hidden mt-1.5 px-2.5 py-1.5 rounded-lg bg-stone-100 text-[11px] text-stone-700 leading-relaxed"></div>
 
             <div id="trainingQuickBox" class="hidden mt-2 p-2 rounded-xl border border-emerald-200 bg-emerald-50/70 w-full flex items-center gap-2">
               <span class="text-xs font-bold text-emerald-800 flex items-center gap-1 shrink-0 whitespace-nowrap">
@@ -1376,6 +1415,10 @@
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-sm sm:text-base font-bold text-stone-900">검색 & Replay</h2>
           <div class="flex items-center gap-1.5">
+            <button type="button" onclick="openCollectionModal('books')" class="px-2.5 py-1 rounded-lg border border-stone-200 text-[11px] font-bold text-stone-700 hover:bg-stone-100 transition flex items-center gap-1">
+              <i class="fa-solid fa-layer-group text-[10px]"></i>
+              <span>모아 보기</span>
+            </button>
             <button type="button" onclick="openRandomTimeCapsule()" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200/80 text-[11px] font-bold text-amber-800 hover:bg-amber-100 transition flex items-center gap-1">
               <i class="fa-solid fa-dice text-[10px]"></i>
               <span>타임캡슐</span>
@@ -1566,6 +1609,23 @@
           <span>스마트폰 · PC 홈 화면에 앱 설치</span>
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== 모아 보기 (운동 · 책장 · 음악) ==================== -->
+  <div id="collectionModal" onclick="if(event.target === this) closeCollectionModal()" class="hidden fixed inset-0 z-50 bg-stone-900/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl border border-stone-200/90 shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-3 sm:px-4 py-3 border-b border-stone-100 flex items-center gap-2">
+        <div class="flex-1 grid grid-cols-3 gap-1 p-1 rounded-xl bg-stone-100">
+          <button type="button" data-collection-tab="workouts" onclick="switchCollectionTab('workouts')">💪 운동</button>
+          <button type="button" data-collection-tab="books" onclick="switchCollectionTab('books')">📖 책장</button>
+          <button type="button" data-collection-tab="songs" onclick="switchCollectionTab('songs')">🎵 음악</button>
+        </div>
+        <button type="button" onclick="closeCollectionModal()" aria-label="닫기" class="w-8 h-8 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 flex items-center justify-center transition shrink-0">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+      <div id="collectionBody" class="p-3 sm:p-4 overflow-y-auto custom-scrollbar space-y-3"></div>
     </div>
   </div>
 
@@ -4414,6 +4474,7 @@
       ['pwaInstallModal', () => closePwaInstallModal()],
       ['randomCapsuleModal', () => closeRandomTimeCapsule()],
       ['memoryAlbumModal', () => closeMemoryAlbumModal()],
+      ['collectionModal', () => closeCollectionModal()],
       ['statsModal', () => closeStatsModal()],
       ['maximLibraryModal', () => closeMaximLibraryModal()],
       ['backupModal', () => closeBackupModal()],
@@ -4438,7 +4499,8 @@
     function readEditFormState() {
       return JSON.stringify([
         ...['writeContent', 'writeDateTime', 'writeWeather', 'writeCategory', 'writeFileUrl', 'writeAnniversaryType'].map(id => document.getElementById(id)?.value || ''),
-        Boolean(document.getElementById('writeIsAnniversary')?.checked)
+        Boolean(document.getElementById('writeIsAnniversary')?.checked),
+        getRecordFields()
       ]);
     }
 
@@ -5025,10 +5087,11 @@
         bodyText = bodyText.replace(/^(🏃|🚗|👟|👣|🚶‍♂?|🎉|도보\s*출근)\s*/, '').trim();
         if (!isTrainingQuick) quickBadgeHtml = `<span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-stone-100 border border-stone-200/80 shrink-0">${renderQuickTokenHtml(em, 'w-3.5 h-3.5')}</span>`;
       }
+      const record = getRecordOf(item);
       return {
         categoryBadgeHtml,
         quickBadgeHtml,
-        bodyText
+        bodyText: record ? record.rest : bodyText
       };
     }
 
@@ -6039,6 +6102,7 @@
       if (!document.getElementById('section-search')?.classList.contains('hidden')) {
         performSearch();
       }
+      if (!document.getElementById('collectionModal')?.classList.contains('hidden')) renderCollection();
       if (!document.getElementById('statsModal')?.classList.contains('hidden')) {
         renderMonthlyStats();
       }
@@ -6449,6 +6513,7 @@
                     <span class="text-xs leading-none">${item.weather || ''}</span>
                     <span class="text-[11px] text-stone-400 font-medium">${formatKoreanTime(item.time)}</span>
                   </div>
+                  ${item.isAnniversary ? '' : renderRecordCardHtml(item)}
                   ${renderCollapsibleBodyHtml(item.id, disp.bodyText)}
                   ${renderFileAttachmentBadge(item.file)}
                 </div>
@@ -6766,6 +6831,7 @@
       counter.innerText = `${withSpaces}자 (공백 제외 ${noSpaces}자)`;
       autoResizeWriteTextarea();
       updateQuickFill();
+      updateRecordBox();
     }
 
     function autoResizeWriteTextarea() {
@@ -6916,6 +6982,604 @@
       showToast('어제 날짜로 변경되었습니다.');
     }
 
+    // ==================== 운동 숫자 · 책 · 노래 읽기 ====================
+    // 따로 저장하는 칸 없이 본문에서 읽습니다. 그래서 구글 시트 구조는 그대로이고, 예전에 쓴 글도 자동으로 모입니다.
+    const WORKOUT_NAMES = [
+      ['러닝', '러닝|런닝|조깅|달리기|마라톤|뛰었|뛰기|뛰고|뜀'], ['걷기', '걷기|걸었|걷고|산책|워킹|만보'], ['자전거', '자전거|라이딩|사이클'],
+      ['수영', '수영'], ['등산', '등산|하이킹|산행'], ['스쿼트', '스쿼트'], ['벤치프레스', '벤치\\s*프레스|벤치'], ['데드리프트', '데드\\s*리프트|데드'],
+      ['숄더프레스', '숄더\\s*프레스|밀리터리\\s*프레스'], ['레그프레스', '레그\\s*프레스'], ['랫풀다운', '랫\\s*풀\\s*다운'], ['바벨로우', '바벨\\s*로우'],
+      ['턱걸이', '턱걸이|풀업'], ['푸시업', '푸시업|푸쉬업|팔굽혀펴기'], ['윗몸일으키기', '윗몸일으키기|싯업'], ['런지', '런지'], ['플랭크', '플랭크'],
+      ['버피', '버피'], ['줄넘기', '줄넘기'], ['요가', '요가'], ['필라테스', '필라테스'], ['배드민턴', '배드민턴'], ['테니스', '테니스'], ['축구', '축구|풋살'], ['농구', '농구'], ['탁구', '탁구'], ['클라이밍', '클라이밍']
+    ];
+    const WORKOUT_NAME_RE = new RegExp(WORKOUT_NAMES.map(([, body]) => `(${body})`).join('|'), 'g');
+    const workoutCache = new Map();
+
+    // "러닝 5km 30분, 스쿼트 60kg 10회 5세트" → [{ name, km, min, kg, reps, sets }]
+    function parseWorkoutText(rawText) {
+      const key = String(rawText || '');
+      if (workoutCache.has(key)) return workoutCache.get(key);
+      const text = key
+        .replace(/\d{1,2}\s*시(?!간)(?:\s*(?:\d{1,2}\s*분|반))?|\d{1,2}:\d{2}/g, ' ')      // 시각은 운동 시간이 아님
+        .replace(/\d+\s*분\s*(?:전|뒤|후|만에|늦|일찍|지각|휴식|쉬)/g, ' ')
+        .replace(/(?:체중|몸무게)[^\d\n]{0,6}\d+(?:\.\d+)?\s*(?:kg|킬로)?|\d+(?:\.\d+)?\s*kg\s*(?:빠|감량|쪘|줄)/gi, ' ');
+
+      const hits = Array.from(text.matchAll(WORKOUT_NAME_RE)).map(m => ({
+        at: m.index,
+        name: WORKOUT_NAMES[m.slice(1).findIndex(g => g !== undefined)][0]
+      }));
+      // 첫 운동 이름 앞에 적힌 숫자는 첫 운동의 것으로 봅니다. ("5km 러닝")
+      const segments = hits.length === 0
+        ? [{ name: '운동', body: text }]
+        : hits.map((h, i) => ({ name: h.name, body: text.slice(i === 0 ? 0 : h.at, i + 1 < hits.length ? hits[i + 1].at : text.length) }));
+
+      const num = (body, re) => { const m = body.match(re); return m ? Number(m[1]) : 0; };
+      const byName = new Map();
+      segments.forEach(({ name, body }) => {
+        const hours = num(body, /(\d+(?:\.\d+)?)\s*시간/);
+        const isHalf = /\d\s*시간\s*반/.test(body);
+        const item = {
+          name,
+          km: num(body, /(\d+(?:\.\d+)?)\s*(?:km|㎞|킬로미터|킬로(?!그램|칼로리))/i) || (['수영', '러닝', '걷기'].includes(name) ? num(body, /(\d{2,5})\s*(?:m(?![a-z가-힣])|미터)/i) / 1000 : 0),
+          min: hours * 60 + (isHalf ? 30 : 0) + num(body, /(\d+)\s*분/),
+          kg: num(body, /(\d+(?:\.\d+)?)\s*(?:kg|㎏|킬로그램)/i),
+          reps: num(body, /(\d+)\s*(?:회|개|번(?!째))/),
+          sets: num(body, /(\d+)\s*(?:세트|셋트|sets?)/i)
+        };
+        if (!item.km && !item.min && !item.kg && !item.reps && !item.sets) return;
+        const prev = byName.get(name);
+        if (!prev) { byName.set(name, item); return; }
+        prev.km += item.km;
+        prev.min += item.min;
+        if (item.kg > prev.kg) Object.assign(prev, { kg: item.kg, reps: item.reps || prev.reps, sets: item.sets || prev.sets });
+      });
+      const items = Array.from(byName.values()).map(it => ({ ...it, km: Math.round(it.km * 100) / 100 }));
+      if (workoutCache.size > 3000) workoutCache.clear();
+      workoutCache.set(key, items);
+      return items;
+    }
+
+    function formatMinutes(min) {
+      const h = Math.floor(min / 60);
+      const m = Math.round(min % 60);
+      return h > 0 ? `${h}시간${m ? ` ${m}분` : ''}` : `${m}분`;
+    }
+
+    function formatWorkoutItem(it) {
+      return [
+        it.km ? `${it.km}km` : '',
+        it.min ? formatMinutes(it.min) : '',
+        it.kg ? `${it.kg}kg` : '',
+        it.reps ? `${it.reps}회` : '',
+        it.sets ? `${it.sets}세트` : ''
+      ].filter(Boolean).join(' · ');
+    }
+
+    // 1km를 달리거나 걷는 데 걸린 시간
+    function formatPace(it) {
+      if (!it.km || !it.min || !['러닝', '걷기'].includes(it.name)) return '';
+      const sec = Math.round((it.min * 60) / it.km);
+      return `1km ${Math.floor(sec / 60)}분 ${String(sec % 60).padStart(2, '0')}초`;
+    }
+
+    const STAR_LINE_RE = /^(★{1,5})☆{0,4}$/;
+
+    // 본문 첫 줄: "📖 데미안 · 120/320쪽 · ★★★★☆ · 완독" 또는 "🎵 밤편지 - 아이유"
+    // 예전 템플릿("📖 책 제목: 데미안", "🎵 곡명 - 아티스트: 밤편지 - 아이유")도 읽습니다.
+    function parseRecordLine(content, category) {
+      const text = String(content || '').trim();
+      const nl = text.indexOf('\n');
+      const line = (nl === -1 ? text : text.slice(0, nl)).replace(/\uFE0F/g, '').trim();
+      const rest = nl === -1 ? '' : text.slice(nl + 1).trim();
+      let m;
+      if (category === 'Reading' && (m = line.match(/^(?:📖\s*(?:책\s*제목\s*:)?|📚\s*읽은\s*책\s*:)\s*(.*)$/u))) {
+        const book = { title: '', page: 0, total: 0, rating: 0, done: false };
+        const parts = m[1].split(' · ').map(p => p.trim());
+        while (parts.length > 1) {
+          const p = parts[parts.length - 1];
+          let hit;
+          if (p === '완독') book.done = true;
+          else if ((hit = p.match(STAR_LINE_RE))) book.rating = hit[1].length;
+          else if ((hit = p.match(/^(\d{1,5})\/(\d{1,5})쪽$/))) { book.page = Number(hit[1]); book.total = Number(hit[2]); }
+          else if ((hit = p.match(/^(\d{1,5})쪽$/))) book.page = Number(hit[1]);
+          else if ((hit = p.match(/^전체 (\d{1,5})쪽$/))) book.total = Number(hit[1]);
+          else break;
+          parts.pop();
+        }
+        book.title = parts.join(' · ').trim();
+        return book.title ? { kind: 'book', book, line, rest } : null;
+      }
+      if (category === 'Music' && (m = line.match(/^(?:🎵\s*(?:곡명\s*-\s*아티스트\s*:)?|🎼\s*곡\s*\/\s*테마\s*:)\s*(.*)$/u))) {
+        const full = m[1].trim();
+        if (!full) return null;
+        const cut = full.lastIndexOf(' - ');
+        const song = cut > 0
+          ? { title: full.slice(0, cut).trim(), artist: full.slice(cut + 3).trim() }
+          : { title: full, artist: '' };
+        return { kind: 'song', song, line, rest };
+      }
+      return null;
+    }
+
+    function composeBookLine(b) {
+      const parts = [`📖 ${b.title}`];
+      if (b.page && b.total) parts.push(`${b.page}/${b.total}쪽`);
+      else if (b.page) parts.push(`${b.page}쪽`);
+      else if (b.total) parts.push(`전체 ${b.total}쪽`);
+      if (b.rating) parts.push('★'.repeat(b.rating) + '☆'.repeat(5 - b.rating));
+      if (b.done) parts.push('완독');
+      return parts.join(' · ');
+    }
+
+    function composeSongLine(s) {
+      return `🎵 ${s.title}${s.artist ? ` - ${s.artist}` : ''}`;
+    }
+
+    // 말하듯 입력: "『데미안』 120쪽까지 읽음 별 4개", "데미안 다 읽음"(책장에 있는 책)
+    function findSpokenBook(text, knownTitles) {
+      const quoted = text.match(/[『《<「“"]([^』》>」”"\n]{1,60})[』》>」”"]/);
+      const known = knownTitles.filter(t => t.length >= 2 && text.includes(t)).sort((a, b) => b.length - a.length)[0];
+      const title = quoted ? quoted[1].trim() : (known || '');
+      if (!title) return null;
+      const page = text.match(/(\d{1,5})\s*(?:쪽|페이지)\s*까지/);
+      const star = text.match(/별(?:점)?\s*([1-5])/);
+      return { title, page: page ? Number(page[1]) : 0, total: 0, rating: star ? Number(star[1]) : 0, done: /완독|다\s*읽/.test(text) };
+    }
+
+    // "밤편지 - 아이유 들음"
+    function findSpokenSong(line) {
+      const m = line.match(/^(.{1,60}?)\s+-\s+(.{1,40}?)\s+(?:들음|들었[가-힣]*|듣는\s*중|노래|감상)\.?$/);
+      return m ? { title: m[1].trim(), artist: m[2].trim() } : null;
+    }
+
+    // ==================== 책 · 노래 입력 칸 ====================
+    function getRecordFields() {
+      const val = id => (document.getElementById(id)?.value || '').replace(/\s+/g, ' ').trim();
+      const num = id => Math.min(99999, parseInt(val(id).replace(/\D/g, ''), 10) || 0);
+      return {
+        book: { title: val('bookTitle'), page: num('bookPage'), total: num('bookTotal'), rating: num('bookRating'), done: Boolean(document.getElementById('bookDone')?.checked) },
+        song: { title: val('songTitle'), artist: val('songArtist') }
+      };
+    }
+
+    function setRecordFields(fields) {
+      const b = (fields && fields.book) || {};
+      const s = (fields && fields.song) || {};
+      const put = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+      put('bookTitle', b.title);
+      put('bookPage', b.page);
+      put('bookTotal', b.total);
+      put('bookRating', b.rating);
+      put('songTitle', s.title);
+      put('songArtist', s.artist);
+      const done = document.getElementById('bookDone');
+      if (done) done.checked = Boolean(b.done);
+      renderBookRatingButtons();
+    }
+
+    function hasRecordFields() {
+      const f = getRecordFields();
+      return Boolean(f.book.title || f.song.title);
+    }
+
+    let originalEditRecordLine = '';
+
+    // 입력 칸을 본문 첫 줄로 붙입니다. 수정하면서 카테고리를 바꾸면 원래 있던 첫 줄을 그대로 지킵니다.
+    function attachRecordLine(content, category) {
+      const { book, song } = getRecordFields();
+      if (category === 'Reading' && (book.title || book.page || book.total || book.rating || book.done)) {
+        if (!book.title) throw new Error('책 제목을 적어 주세요.');
+        return `${composeBookLine(book)}\n${content}`.trim();
+      }
+      if (category === 'Music' && (song.title || song.artist)) {
+        if (!song.title) throw new Error('노래 제목을 적어 주세요.');
+        return `${composeSongLine(song)}\n${content}`.trim();
+      }
+      const isOwnCategory = (originalEditRecordLine.startsWith('📖') || originalEditRecordLine.startsWith('📚')) ? 'Reading' : 'Music';
+      return originalEditRecordLine && category !== isOwnCategory ? `${originalEditRecordLine}\n${content}`.trim() : content;
+    }
+
+    function setBookRating(n) {
+      const el = document.getElementById('bookRating');
+      if (!el) return;
+      el.value = Number(el.value) === n ? '' : String(n);
+      renderBookRatingButtons();
+      onRecordFieldInput();
+    }
+
+    function renderBookRatingButtons() {
+      const box = document.getElementById('bookRatingStars');
+      if (!box) return;
+      const cur = Number(document.getElementById('bookRating')?.value || 0);
+      box.innerHTML = [1, 2, 3, 4, 5].map(n =>
+        `<button type="button" onclick="setBookRating(${n})" aria-label="별 ${n}개" class="w-7 h-8 text-base leading-none ${n <= cur ? 'text-amber-500' : 'text-stone-300'}">★</button>`
+      ).join('');
+    }
+
+    // 같은 책을 다시 고르면 전체 쪽수와 지난번 위치를 알려 줍니다.
+    function onBookTitleInput() {
+      const { book } = getRecordFields();
+      const known = getBookshelf().find(b => b.key === normalizeForCompare(book.title));
+      const totalEl = document.getElementById('bookTotal');
+      if (known && totalEl && !totalEl.value && known.total) totalEl.value = known.total;
+      onRecordFieldInput();
+    }
+
+    function onRecordFieldInput() {
+      handleWriteContentInput();
+    }
+
+    // 쓰기 창 안내: 책·노래 칸 표시, 운동 숫자 인식 결과와 지난 기록
+    function updateRecordBox(cat) {
+      const category = cat || document.getElementById('writeCategory')?.value;
+      document.getElementById('bookFields')?.classList.toggle('hidden', category !== 'Reading');
+      document.getElementById('songFields')?.classList.toggle('hidden', category !== 'Music');
+      const hint = document.getElementById('recordHint');
+      if (!hint) return;
+      let html = '';
+      const editId = document.getElementById('editEntryId')?.value || '';
+      const [date, time] = (document.getElementById('writeDateTime')?.value || 'T').split('T');
+
+      if (category === 'Training') {
+        html = parseWorkoutText(document.getElementById('writeContent')?.value).map(it => {
+          const prev = findPreviousWorkout(it.name, `${date} ${time}`, editId);
+          return `<p><b>${it.name} ${formatWorkoutItem(it)}</b>${prev ? `<span class="text-stone-500"> · 지난번 ${formatShortYmd(prev.date)} ${formatWorkoutItem(prev.item)}</span>` : ''}</p>`;
+        }).join('');
+      } else if (category === 'Reading') {
+        const { book } = getRecordFields();
+        const known = book.title ? getBookshelf(editId).find(b => b.key === normalizeForCompare(book.title)) : null;
+        if (known) html = `<p>지난번 ${formatShortYmd(known.lastDate)}${known.page ? ` · <b>${known.page}쪽</b>까지` : ''}${known.done ? ' · 완독한 책' : ''}</p>`;
+      } else if (category === 'Music') {
+        const { song } = getRecordFields();
+        const same = song.title ? getSongRecords().filter(r => r.id !== editId && normalizeForCompare(r.song.title) === normalizeForCompare(song.title)) : [];
+        if (same.length > 0) html = `<p>이 노래를 <b>${same.length}번</b> 남겼어요 · 마지막 ${formatShortYmd(same[0].date)}</p>`;
+      }
+      hint.innerHTML = html;
+      hint.classList.toggle('hidden', !html);
+    }
+
+    function refreshRecordSuggestions() {
+      const fill = (id, list) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = [...new Set(list)].filter(Boolean).slice(0, 60).map(v => `<option value="${escapeHtml(v)}"></option>`).join('');
+      };
+      fill('bookTitleList', getBookshelf().map(b => b.title));
+      fill('songArtistList', getSongRecords().map(r => r.song.artist));
+    }
+
+    // ==================== 모아 보기 자료 ====================
+    function formatShortYmd(ymd) {
+      const [y, m, d] = String(ymd).split('-').map(Number);
+      return `${y !== new Date().getFullYear() ? `${y}.` : ''}${m}.${d}`;
+    }
+
+    function getRecordOf(item) {
+      if (!item || isMaximEntry(item)) return null;
+      const body = item.isAnniversary ? parseAnniversaryFromContent(item.content, item.date).cleanContent : item.content;
+      return parseRecordLine(body, String(item.category || '').trim());
+    }
+
+    function isWorkoutEntry(item) {
+      return !isMaximEntry(item) && !item.isAnniversary && String(item.category || '').trim() === 'Training';
+    }
+
+    // 최근 것부터: [{ id, date, at, item }]
+    function getWorkoutRecords() {
+      return entries.filter(isWorkoutEntry)
+        .flatMap(e => parseWorkoutText(e.content).map(item => ({ id: String(e.id), date: e.date, at: `${e.date} ${e.time}`, item })))
+        .sort((a, b) => b.at.localeCompare(a.at));
+    }
+
+    function findPreviousWorkout(name, at, excludeId = '') {
+      return getWorkoutRecords().find(r => r.item.name === name && r.id !== excludeId && r.at < at) || null;
+    }
+
+    function getSongRecords() {
+      return entries.map(e => ({ e, rec: getRecordOf(e) }))
+        .filter(x => x.rec && x.rec.kind === 'song')
+        .map(({ e, rec }) => ({ id: String(e.id), date: e.date, at: `${e.date} ${e.time}`, song: rec.song, note: rec.rest }))
+        .sort((a, b) => b.at.localeCompare(a.at));
+    }
+
+    function getBookshelf(excludeId = '') {
+      const shelf = new Map();
+      entries.map(e => ({ e, rec: String(e.id) === excludeId ? null : getRecordOf(e) }))
+        .filter(x => x.rec && x.rec.kind === 'book')
+        .sort((a, b) => `${a.e.date} ${a.e.time}`.localeCompare(`${b.e.date} ${b.e.time}`))
+        .forEach(({ e, rec }) => {
+          const key = normalizeForCompare(rec.book.title) || rec.book.title;
+          const b = shelf.get(key) || { key, title: rec.book.title, page: 0, total: 0, rating: 0, done: false, doneDate: '', firstDate: e.date, lastDate: '', records: [] };
+          b.title = rec.book.title;
+          if (rec.book.page) b.page = rec.book.page;
+          if (rec.book.total) b.total = rec.book.total;
+          if (rec.book.rating) b.rating = rec.book.rating;
+          if (rec.book.done) { b.done = true; b.doneDate = e.date; }
+          b.lastDate = e.date;
+          b.records.unshift({ id: String(e.id), date: e.date, page: rec.book.page, note: rec.rest });
+          shelf.set(key, b);
+        });
+      return Array.from(shelf.values()).sort((a, b) => Number(a.done) - Number(b.done) || b.lastDate.localeCompare(a.lastDate));
+    }
+
+    // 하루 기록 카드에 붙는 책·노래·운동 요약
+    function renderRecordCardHtml(item) {
+      const rec = getRecordOf(item);
+      if (rec && rec.kind === 'book') {
+        const b = rec.book;
+        const pct = b.done ? 100 : (b.page && b.total ? Math.min(100, Math.round((b.page / b.total) * 100)) : 0);
+        return `
+          <button type="button" data-key="${escapeHtml(normalizeForCompare(b.title) || b.title)}" onclick="event.stopPropagation(); openCollectionModal('books', this.dataset.key)" class="w-full text-left mt-0.5 mb-1 px-2.5 py-2 rounded-lg border border-amber-200/80 bg-amber-50 transition">
+            <span class="block text-xs font-bold text-stone-800 break-words">📖 ${escapeHtml(b.title)}</span>
+            <span class="block text-[11px] text-stone-500 mt-0.5">${[b.page ? `${b.page}${b.total ? `/${b.total}` : ''}쪽` : '', b.rating ? `<span class="text-amber-500">${'★'.repeat(b.rating)}</span>` : '', b.done ? '완독' : ''].filter(Boolean).join(' · ') || '책장에서 보기'}</span>
+            ${pct ? `<span class="block h-1.5 mt-1 rounded-full bg-stone-200 overflow-hidden"><span class="block h-full bg-amber-500" style="width:${pct}%"></span></span>` : ''}
+          </button>`;
+      }
+      if (rec && rec.kind === 'song') {
+        return `
+          <button type="button" onclick="event.stopPropagation(); openCollectionModal('songs', '${escapeHtml(item.date)}')" class="w-full text-left mt-0.5 mb-1 px-2.5 py-2 rounded-lg border border-violet-200 bg-violet-50 dark-soft-violet transition">
+            <span class="block text-xs font-bold text-stone-800 break-words">🎵 ${escapeHtml(rec.song.title)}</span>
+            ${rec.song.artist ? `<span class="block text-[11px] text-stone-500 mt-0.5">${escapeHtml(rec.song.artist)}</span>` : ''}
+          </button>`;
+      }
+      if (!isWorkoutEntry(item)) return '';
+      const items = parseWorkoutText(item.content);
+      if (items.length === 0) return '';
+      const at = `${item.date} ${item.time}`;
+      const past = getWorkoutRecords().filter(r => r.id !== String(item.id) && r.at < at);
+      return `<div class="flex flex-wrap gap-1 mt-0.5 mb-1">` + items.map(it => {
+        const same = past.filter(r => r.item.name === it.name);
+        return `
+          <button type="button" onclick="event.stopPropagation(); openCollectionModal('workouts', '${it.name}')" class="text-left px-2 py-1 rounded-lg border border-emerald-200 bg-emerald-50 text-[11px] text-emerald-800 transition">
+            <b>${it.name}</b> ${formatWorkoutItem(it)}${formatPace(it) ? ` <span class="opacity-75">(${formatPace(it)})</span>` : ''}${renderWorkoutDiff(it, same)}
+          </button>`;
+      }).join('') + `</div>`;
+    }
+
+    // 지난번보다 늘었는지, 지금까지 최고인지
+    function renderWorkoutDiff(it, pastSame) {
+      if (pastSame.length === 0) return '';
+      const [key, unit] = it.kg ? ['kg', 'kg'] : it.km ? ['km', 'km'] : it.min ? ['min', '분'] : ['reps', '회'];
+      const values = pastSame.map(r => r.item[key]).filter(Boolean);
+      if (!it[key] || values.length === 0) return '';
+      if (values.length >= 2 && it[key] > Math.max(...values)) return ' <b class="text-amber-700">🏅 최고 기록</b>';
+      const diff = Math.round((it[key] - values[0]) * 100) / 100;
+      if (diff === 0) return ' <span class="opacity-75">지난번과 같음</span>';
+      return ` <b>${diff > 0 ? '▲' : '▼'}${Math.abs(diff)}${unit}</b>`;
+    }
+
+    // ==================== 모아 보기 창 (운동 · 책장 · 음악) ====================
+    let collectionTab = 'workouts';
+    let collectionFocus = '';
+    let collectionDate = new Date();
+
+    function openCollectionModal(tab, focus = '') {
+      collectionTab = tab;
+      collectionFocus = focus;
+      const base = tab === 'songs' && focus ? parseLocalDateStr(focus) : (document.getElementById('statsModal')?.classList.contains('hidden') ? currentDate : statsViewDate);
+      collectionDate = new Date(base.getFullYear(), base.getMonth(), 1);
+      renderCollection();
+      closeStatsModal();
+      document.getElementById('collectionModal')?.classList.remove('hidden');
+      const body = document.getElementById('collectionBody');
+      if (body) body.scrollTop = 0;
+      document.querySelector('#collectionBody details[open]')?.scrollIntoView({ block: 'nearest' });
+    }
+
+    function closeCollectionModal() {
+      document.getElementById('collectionModal')?.classList.add('hidden');
+      stabilizeMobileViewportAfterModal();
+    }
+
+    function switchCollectionTab(tab) {
+      collectionTab = tab;
+      collectionFocus = '';
+      renderCollection();
+    }
+
+    function changeCollectionMonth(delta) {
+      collectionDate = new Date(collectionDate.getFullYear(), collectionDate.getMonth() + delta, 1);
+      renderCollection();
+    }
+
+    function jumpFromCollection(dateStr) {
+      closeCollectionModal();
+      jumpToMonthDate(dateStr);
+    }
+
+    function startRecordFromCollection(category) {
+      closeCollectionModal();
+      resetWriteForm();
+      switchTab('write');
+      selectCategory(category, null);
+      document.getElementById(category === 'Reading' ? 'bookTitle' : category === 'Music' ? 'songTitle' : 'writeContent')?.focus();
+    }
+
+    function renderCollection() {
+      const body = document.getElementById('collectionBody');
+      if (!body) return;
+      document.querySelectorAll('[data-collection-tab]').forEach(btn => {
+        const on = btn.dataset.collectionTab === collectionTab;
+        btn.className = `py-2 rounded-lg text-xs font-bold transition ${on ? 'bg-white text-stone-900 shadow-2xs' : 'text-stone-500'}`;
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      body.innerHTML = { workouts: renderWorkoutCollection, books: renderBookCollection, songs: renderSongCollection }[collectionTab]();
+    }
+
+    function renderCollectionMonthNav() {
+      return `
+        <div class="flex items-center justify-center gap-3">
+          <button type="button" onclick="changeCollectionMonth(-1)" aria-label="이전 달" class="w-8 h-8 rounded-xl border border-stone-200 text-stone-600"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+          <p class="text-sm font-bold text-stone-900 min-w-[96px] text-center">${collectionDate.getFullYear()}년 ${collectionDate.getMonth() + 1}월</p>
+          <button type="button" onclick="changeCollectionMonth(1)" aria-label="다음 달" class="w-8 h-8 rounded-xl border border-stone-200 text-stone-600"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+        </div>`;
+    }
+
+    function renderCollectionEmpty(text, category, buttonText) {
+      return `
+        <div class="py-8 px-4 rounded-xl border border-dashed border-stone-200/90 text-center space-y-3">
+          <p class="text-xs text-stone-500 leading-relaxed">${text}</p>
+          <button type="button" onclick="startRecordFromCollection('${category}')" class="px-3 py-2 rounded-xl bg-amber-500 text-stone-900 text-xs font-bold">${buttonText}</button>
+        </div>`;
+    }
+
+    function getMonthKey(offset = 0) {
+      return formatDate(new Date(collectionDate.getFullYear(), collectionDate.getMonth() + offset, 1)).slice(0, 7);
+    }
+
+    function sumWorkouts(records) {
+      return {
+        km: Math.round(records.reduce((n, r) => n + r.item.km, 0) * 100) / 100,
+        min: records.reduce((n, r) => n + r.item.min, 0),
+        days: new Set(records.map(r => r.date)).size
+      };
+    }
+
+    function renderWorkoutCollection() {
+      const all = getWorkoutRecords();
+      const inMonth = offset => all.filter(r => r.date.startsWith(getMonthKey(offset)));
+      const now = sumWorkouts(inMonth(0));
+      const prev = sumWorkouts(inMonth(-1));
+      const diff = (a, b, fmt) => (b === 0 ? '' : a === b ? '지난달과 같음' : `지난달보다 ${a > b ? '▲' : '▼'} ${fmt(Math.round(Math.abs(a - b) * 100) / 100)}`);
+      const tile = (label, value, sub) => `
+        <div class="rounded-xl border border-stone-200/80 bg-stone-50/60 px-2 py-2.5 text-center">
+          <p class="text-[11px] text-stone-500">${label}</p>
+          <p class="text-sm font-extrabold text-stone-900 tabular-nums">${value}</p>
+          <p class="text-[10px] text-stone-500 min-h-[14px]">${sub}</p>
+        </div>`;
+      if (all.length === 0) {
+        return renderCollectionEmpty('운동 글에 숫자를 적으면 자동으로 모입니다.<br>예: <b>러닝 5km 30분</b>, <b>스쿼트 60kg 10회 5세트</b>', 'Training', '운동 기록하기');
+      }
+
+      const months = [-5, -4, -3, -2, -1, 0].map(o => ({ key: getMonthKey(o), ...sumWorkouts(inMonth(o)) }));
+      const useKm = months.some(m => m.km > 0);
+      const peak = Math.max(...months.map(m => (useKm ? m.km : m.min)), 1);
+      const chart = `
+        <div class="rounded-xl border border-stone-200/80 bg-stone-50/60 p-3">
+          <p class="text-[11px] font-bold text-stone-600 mb-2">최근 6개월 ${useKm ? '거리(km)' : '시간(분)'}</p>
+          <div class="grid grid-cols-6 gap-2 items-end">${months.map(m => {
+            const v = useKm ? m.km : m.min;
+            return `<div class="text-center"><p class="text-[10px] font-bold text-stone-600 tabular-nums">${v || ''}</p><div class="h-14 flex items-end"><div class="w-full rounded-t bg-emerald-500" style="height:${v ? Math.max(4, Math.round((v / peak) * 100)) : 0}%"></div></div><p class="text-[10px] text-stone-500">${Number(m.key.slice(5))}월</p></div>`;
+          }).join('')}</div>
+        </div>`;
+
+      const names = [...new Set(all.map(r => r.item.name))];
+      const list = names.map(name => {
+        const records = all.filter(r => r.item.name === name);
+        const max = key => Math.max(...records.map(r => r.item[key]));
+        const best = [max('km') ? `${max('km')}km` : '', max('kg') ? `${max('kg')}kg` : '', !max('km') && !max('kg') && max('min') ? formatMinutes(max('min')) : ''].filter(Boolean).join(' · ');
+        return `
+          <details ${collectionFocus === name ? 'open' : ''} class="rounded-xl border border-stone-200/80 bg-stone-50/60">
+            <summary class="px-3 py-2.5 cursor-pointer text-xs text-stone-800"><b>${name}</b> <span class="text-stone-500">${records.length}회${best ? ` · 최고 ${best}` : ''}</span></summary>
+            <div class="px-3 pb-2.5 space-y-1">${records.slice(0, 10).map(r => `
+              <button type="button" onclick="jumpFromCollection('${escapeHtml(r.date)}')" class="w-full flex justify-between gap-2 py-1.5 border-t border-stone-200/60 text-[11px] text-stone-700 text-left"><span class="shrink-0">${formatShortYmd(r.date)}</span><span class="text-right">${formatWorkoutItem(r.item)}</span></button>`).join('')}
+              ${records.length > 10 ? `<p class="text-[10px] text-stone-500 pt-1">최근 10번만 보입니다.</p>` : ''}
+            </div>
+          </details>`;
+      }).join('');
+
+      return `
+        ${renderCollectionMonthNav()}
+        <div class="grid grid-cols-3 gap-2">
+          ${tile('운동한 날', `${now.days}일`, diff(now.days, prev.days, v => `${v}일`))}
+          ${tile('거리', `${now.km}km`, diff(now.km, prev.km, v => `${v}km`))}
+          ${tile('시간', now.min ? formatMinutes(now.min) : '0분', diff(now.min, prev.min, v => formatMinutes(v)))}
+        </div>
+        ${chart}
+        <div class="space-y-1.5">${list}</div>
+        <p class="text-[10px] text-stone-500">숫자를 적은 운동만 셉니다. 숫자 없이 누른 오전·저녁 운동은 통계 창에서 볼 수 있습니다.</p>`;
+    }
+
+    function renderBookCollection() {
+      const shelf = getBookshelf();
+      if (shelf.length === 0) {
+        return renderCollectionEmpty('Reading 기록에 책 제목을 적으면 책장에 꽂힙니다.', 'Reading', '첫 책 기록하기');
+      }
+      const year = String(new Date().getFullYear());
+      const doneThisYear = shelf.filter(b => b.done && b.doneDate.startsWith(year)).length;
+      return `
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs text-stone-600">읽는 중 <b>${shelf.filter(b => !b.done).length}권</b> · 올해 완독 <b>${doneThisYear}권</b></p>
+          <button type="button" onclick="startRecordFromCollection('Reading')" class="px-2.5 py-1.5 rounded-lg bg-amber-500 text-stone-900 text-[11px] font-bold">책 기록하기</button>
+        </div>
+        <div class="space-y-2">${shelf.map(b => {
+          const pct = b.done ? 100 : (b.page && b.total ? Math.min(100, Math.round((b.page / b.total) * 100)) : 0);
+          return `
+          <details ${collectionFocus === b.key ? 'open' : ''} class="rounded-xl border border-stone-200/80 bg-stone-50/60">
+            <summary class="px-3 py-2.5 cursor-pointer list-none">
+              <span class="flex items-start justify-between gap-2">
+                <span class="text-xs font-bold text-stone-800 break-words min-w-0">📖 ${escapeHtml(b.title)}</span>
+                <span class="shrink-0 text-[11px] font-bold ${b.done ? 'text-emerald-700' : 'text-stone-500'}">${b.done ? '완독' : (pct ? `${pct}%` : '읽는 중')}</span>
+              </span>
+              <span class="block text-[11px] text-stone-500 mt-0.5">${[b.page ? `${b.page}${b.total ? `/${b.total}` : ''}쪽` : '', b.rating ? `<span class="text-amber-500">${'★'.repeat(b.rating)}</span>` : '', `기록 ${b.records.length}건`, b.firstDate === b.lastDate ? formatShortYmd(b.lastDate) : `${formatShortYmd(b.firstDate)}~${formatShortYmd(b.lastDate)}`].filter(Boolean).join(' · ')}</span>
+              ${pct ? `<span class="block h-1.5 mt-1.5 rounded-full bg-stone-200 overflow-hidden"><span class="block h-full ${b.done ? 'bg-emerald-500' : 'bg-amber-500'}" style="width:${pct}%"></span></span>` : ''}
+            </summary>
+            <div class="px-3 pb-2.5">${b.records.map(r => `
+              <button type="button" onclick="jumpFromCollection('${escapeHtml(r.date)}')" class="w-full py-2 border-t border-stone-200/60 text-left">
+                <span class="block text-[11px] font-bold text-stone-600">${formatShortYmd(r.date)}${r.page ? ` · ${r.page}쪽` : ''}</span>
+                ${r.note ? `<span class="block text-xs text-stone-700 whitespace-pre-wrap break-words">${escapeHtml(r.note.length > 200 ? `${r.note.slice(0, 200)}…` : r.note)}</span>` : ''}
+              </button>`).join('')}
+            </div>
+          </details>`;
+        }).join('')}</div>`;
+    }
+
+    function renderSongCollection() {
+      const all = getSongRecords();
+      const list = all.filter(r => r.date.startsWith(getMonthKey()));
+      if (all.length === 0) {
+        return renderCollectionEmpty('하루에 한 곡씩 남기면 음악 달력이 채워집니다.', 'Music', '오늘의 한 곡 남기기');
+      }
+      const byDay = {};
+      list.forEach(r => { (byDay[Number(r.date.slice(8))] = byDay[Number(r.date.slice(8))] || []).push(r); });
+      const y = collectionDate.getFullYear();
+      const m = collectionDate.getMonth();
+      const cells = Array.from({ length: new Date(y, m, 1).getDay() }, () => '<span></span>');
+      for (let d = 1; d <= new Date(y, m + 1, 0).getDate(); d++) {
+        const songs = byDay[d];
+        cells.push(songs
+          ? `<button type="button" onclick="jumpFromCollection('${escapeHtml(songs[0].date)}')" title="${escapeHtml(composeSongLine(songs[0].song))}" class="min-w-0 h-14 p-1 rounded-lg bg-violet-100 text-left overflow-hidden ${collectionFocus === songs[0].date ? 'ring-2 ring-violet-500' : ''}"><span class="block text-[10px] font-bold text-violet-700">${d}${songs.length > 1 ? ` +${songs.length - 1}` : ''}</span><span class="block text-[10px] leading-tight text-stone-800 line-clamp-2 break-all">${escapeHtml(songs[0].song.title)}</span></button>`
+          : `<span class="h-14 p-1 rounded-lg bg-stone-50/60 text-[10px] text-stone-400">${d}</span>`);
+      }
+      const artistCount = {};
+      all.forEach(r => { if (r.song.artist) artistCount[r.song.artist] = (artistCount[r.song.artist] || 0) + 1; });
+      const topArtists = Object.entries(artistCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      return `
+        ${renderCollectionMonthNav()}
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-stone-500">${['일', '월', '화', '수', '목', '금', '토'].map(w => `<span>${w}</span>`).join('')}</div>
+        <div class="grid grid-cols-7 gap-1">${cells.join('')}</div>
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs text-stone-600">이달 <b>${list.length}곡</b> · 전체 <b>${all.length}곡</b></p>
+          <button type="button" onclick="startRecordFromCollection('Music')" class="px-2.5 py-1.5 rounded-lg bg-amber-500 text-stone-900 text-[11px] font-bold">한 곡 남기기</button>
+        </div>
+        ${topArtists.length > 0 ? `<p class="text-[11px] text-stone-500">자주 들은 가수: ${topArtists.map(([name, n]) => `${escapeHtml(name)} ${n}`).join(' · ')}</p>` : ''}
+        <div>${list.map(r => `
+          <div class="flex items-center justify-between gap-2 py-2 border-t border-stone-200/60">
+            <button type="button" onclick="jumpFromCollection('${escapeHtml(r.date)}')" class="min-w-0 flex-1 text-left">
+              <span class="block text-xs font-bold text-stone-800 break-words">${escapeHtml(r.song.title)}</span>
+              <span class="block text-[11px] text-stone-500">${formatShortYmd(r.date)}${r.song.artist ? ` · ${escapeHtml(r.song.artist)}` : ''}</span>
+            </button>
+            <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(`${r.song.title} ${r.song.artist}`.trim())}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2.5 py-1.5 rounded-lg border border-stone-200 text-[11px] font-semibold text-stone-600">유튜브</a>
+          </div>`).join('') || '<p class="py-4 text-center text-xs text-stone-500">이달에는 아직 노래가 없습니다.</p>'}
+        </div>`;
+    }
+
+    // 통계 창에 들어가는 세 줄 요약
+    function renderCollectionSummaryHtml(ym) {
+      const w = sumWorkouts(getWorkoutRecords().filter(r => r.date.startsWith(ym)));
+      const books = getBookshelf().filter(b => b.records.some(r => r.date.startsWith(ym)));
+      const done = books.filter(b => b.done && b.doneDate.startsWith(ym)).length;
+      const songs = getSongRecords().filter(r => r.date.startsWith(ym)).length;
+      const tile = (tab, icon, label, value) => `
+        <button type="button" onclick="openCollectionModal('${tab}')" class="rounded-xl border border-stone-200/80 bg-stone-50/60 px-2 py-2.5 text-center transition active:scale-95">
+          <span class="block text-[11px] font-bold text-stone-600">${icon} ${label} ↗</span>
+          <span class="block text-[11px] text-stone-500 mt-0.5">${value}</span>
+        </button>`;
+      return `<div class="grid grid-cols-3 gap-2">
+        ${tile('workouts', '💪', '운동 기록', [w.km ? `${w.km}km` : '', w.min ? formatMinutes(w.min) : ''].filter(Boolean).join(' · ') || '숫자 기록 없음')}
+        ${tile('books', '📖', '책장', books.length ? `${books.length}권${done ? ` · 완독 ${done}` : ''}` : '기록 없음')}
+        ${tile('songs', '🎵', '음악 달력', songs ? `${songs}곡` : '기록 없음')}
+      </div>`;
+    }
+
     // ==================== 말하듯 입력 (다이어리용) ====================
     // "어제 저녁에 비 옴 친구랑 파스타 먹음" → 날짜·시간대·날씨·카테고리를 찾아 제안합니다.
     // 제안을 눌렀을 때만 채워지고, 바로 되돌릴 수 있습니다. 글 앞머리의 날짜·시간 말만 본문에서 덜어냅니다.
@@ -6928,13 +7592,13 @@
     ];
     const SPOKEN_CATEGORY_RULES = [
       ['Training', /운동|헬스|러닝|런닝|조깅|달리기|마라톤|요가|필라테스|수영|등산|자전거|스쿼트|벤치\s*프레스|데드리프트|홈트|웨이트|배드민턴|테니스|축구|농구|탁구|클라이밍|\d\s*(?:km|킬로)(?![가-힣]*\s*빠)/gi],
-      ['Reading', /(?:^|\s)책(?=\s|$|을|이|은|도|만|에서|으로)|독서|읽음|읽었|읽고|읽는|읽기|소설|시집|에세이|완독|도서관|서점|북카페/g],
+      ['Reading', /(?:^|\s)책(?=\s|$|을|이|은|도|만|에서|으로)|독서|읽음|읽었|읽고|읽는|읽기|소설|시집|에세이|완독|도서관|서점|북카페|\d\s*(?:쪽|페이지)(?:까지|\s*읽)|[『《]/g],
       ['Music', /음악|노래|앨범|콘서트|뮤지컬|플레이리스트|선곡|연주|피아노|기타\s*(?:를|치|쳤|연습)|바이올린|드럼|합창/g],
       ['Food', /맛집|(?:^|[^약])\s(?:먹음|먹었|먹고|먹은|먹다|먹는)|카페|커피|요리|디저트|브런치|외식|파스타|치킨|피자|삼겹살|고기|국밥|라면|떡볶이|초밥|케이크|빵(?=\s|$|을|이|도|집)|맥주|와인/g],
       ['etc', /모임|회식|결혼식|돌잔치|생신|생일|가족\s*행사|제사|동창회/g]
     ];
 
-    function parseSpokenDiary(rawText, todayStr) {
+    function parseSpokenDiary(rawText, todayStr, knownTitles = []) {
       const raw = String(rawText || '');
       const nl = raw.indexOf('\n');
       let head = (nl === -1 ? raw : raw.slice(0, nl)).trim();
@@ -6993,7 +7657,7 @@
         return `${String(h % 24).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
       };
 
-      const out = { date: '', time: '', period: '', weather: '', category: '', commute: '', text: '' };
+      const out = { date: '', time: '', period: '', weather: '', category: '', commute: '', book: null, song: null, text: '' };
       const eat = m => { head = head.slice(m[0].length).replace(/^[\s,]+/, ''); };
       const tryDate = (prefix, take) => {
         for (const [body, calc] of dateRules) {
@@ -7073,6 +7737,15 @@
       }
 
       // '@여수' 같은 장소는 이 앱의 해시태그로 바꿔 나중에 눌러서 모아볼 수 있게 합니다
+      out.song = findSpokenSong(head);
+      if (out.song) {
+        out.category = 'Music';
+        head = '';
+      } else {
+        out.book = findSpokenBook(head, knownTitles);
+        if (out.book && (out.category === 'Reading' || out.book.page || out.book.done)) out.category = 'Reading';
+        else out.book = null;
+      }
       head = head.replace(/(^|\s)@(?=[가-힣a-zA-Z0-9_])/g, '$1#');
       out.text = head + tailText;
       return out;
@@ -7089,7 +7762,7 @@
     function buildQuickFillPlan() {
       if (document.getElementById('editEntryId')?.value) return null;
       const text = document.getElementById('writeContent')?.value || '';
-      const q = parseSpokenDiary(text, formatDate(new Date()));
+      const q = parseSpokenDiary(text, formatDate(new Date()), getBookshelf().map(b => b.title));
       if (!q) return null;
       const [curDate, curTime] = (document.getElementById('writeDateTime')?.value || 'T').split('T');
       const parts = [];
@@ -7107,6 +7780,9 @@
       if (q.weather && q.weather !== document.getElementById('writeWeather')?.value) parts.push(q.weather);
       if (q.category && q.category !== document.getElementById('writeCategory')?.value) parts.push(q.category);
       if (q.commute && !text.trim().startsWith(q.commute)) parts.push(`${q.commute} 출근`);
+      const fields = getRecordFields();
+      if (q.book && (q.book.title !== fields.book.title || (q.book.page && q.book.page !== fields.book.page) || (q.book.done && !fields.book.done) || (q.book.rating && q.book.rating !== fields.book.rating))) parts.push(composeBookLine(q.book));
+      if (q.song) parts.push(composeSongLine(q.song));
       return parts.length > 0 ? { ...q, parts } : null;
     }
 
@@ -7134,7 +7810,8 @@
         periods: writePeriodSet.slice(),
         allDay: writeAllDay,
         weather: document.getElementById('writeWeather').value,
-        category: document.getElementById('writeCategory').value
+        category: document.getElementById('writeCategory').value,
+        record: getRecordFields()
       };
 
       let [datePart, timePart] = dtEl.value.split('T');
@@ -7149,6 +7826,18 @@
       syncWritePeriodUi();
       if (q.weather) selectWeather(q.weather, findWeatherBtn(q.weather));
       if (q.category) selectCategory(q.category, document.querySelector(`.cat-btn[data-category="${q.category}"]`));
+      if (q.song) setRecordFields({ ...before.record, song: q.song });
+      if (q.book) {
+        const known = getBookshelf().find(b => b.key === normalizeForCompare(q.book.title));
+        const same = before.record.book.title === q.book.title ? before.record.book : {};
+        setRecordFields({ ...before.record, book: {
+          title: q.book.title,
+          page: q.book.page || same.page,
+          total: same.total || (known && known.total),
+          rating: q.book.rating || same.rating,
+          done: q.book.done || same.done
+        } });
+      }
       contentEl.value = q.text;
       handleWriteContentInput();
 
@@ -7171,6 +7860,7 @@
       syncWritePeriodUi();
       selectWeather(u.weather, findWeatherBtn(u.weather));
       selectCategory(u.category, document.querySelector(`.cat-btn[data-category="${u.category}"]`));
+      setRecordFields(u.record);
       document.getElementById('writeContent').value = u.text;
       handleWriteContentInput();
     }
@@ -7188,7 +7878,7 @@
       const draftBadge = document.getElementById('draftSavedBadge');
       const clearDraftBtn = document.getElementById('clearDraftBtn');
 
-      if (!content.trim()) {
+      if (!content.trim() && !hasRecordFields()) {
         clearWriteDraft(false);
         return;
       }
@@ -7198,6 +7888,7 @@
           content,
           category,
           weather,
+          record: getRecordFields(),
           savedAt: Date.now()
         }));
         if (draftBadge) draftBadge.classList.remove('hidden');
@@ -7210,11 +7901,13 @@
         const raw = localStorage.getItem(WRITE_DRAFT_KEY);
         if (!raw) return;
         const draft = JSON.parse(raw);
-        if (!draft || !draft.content || !draft.content.trim()) return;
+        const hasRecord = Boolean(draft && draft.record && ((draft.record.book && draft.record.book.title) || (draft.record.song && draft.record.song.title)));
+        if (!draft || (!String(draft.content || '').trim() && !hasRecord)) return;
+        if (hasRecord) setRecordFields(draft.record);
 
         const contentEl = document.getElementById('writeContent');
         if (contentEl) {
-          contentEl.value = draft.content;
+          contentEl.value = draft.content || '';
           updateWriteCharCount();
         }
         if (draft.weather) {
@@ -7240,6 +7933,7 @@
       if (resetTextarea) {
         const contentEl = document.getElementById('writeContent');
         if (contentEl) contentEl.value = '';
+        setRecordFields(null);
         updateWriteCharCount();
         showToast('임시저장된 글이 비워졌습니다.');
       }
@@ -7247,12 +7941,12 @@
 
     const CATEGORY_WRITING_PROMPTS = {
       Music: [
-        { label: '🎧 오늘의 선곡', template: '🎵 곡명 - 아티스트: \n🕰️ 들은 순간: \n💬 느낌: ' },
-        { label: '🎹 감상 · 연습 노트', template: '🎼 곡 / 테마: \n✨ 기억하고 싶은 포인트: ' }
+        { label: '🎧 오늘의 선곡', template: '🕰️ 들은 순간: \n💬 느낌: ' },
+        { label: '🎹 감상 · 연습 노트', template: '✨ 기억하고 싶은 포인트: ' }
       ],
       Reading: [
-        { label: '📖 독서 노트', template: '📖 책 제목: \n✍️ 인상 깊은 구절: \n💭 내 생각: ' },
-        { label: '💡 한 줄 배움', template: '📚 읽은 책: \n🌱 오늘 얻은 통찰: ' }
+        { label: '📖 독서 노트', template: '✍️ 인상 깊은 구절: \n💭 내 생각: ' },
+        { label: '💡 한 줄 배움', template: '🌱 오늘 얻은 통찰: ' }
       ],
       Food: [
         { label: '🍴 식사 · 맛집 기록', template: '📍 장소 / 메뉴: \n⭐ 한줄평: \n👥 함께한 사람: ' },
@@ -7446,7 +8140,7 @@
     function selectCategory(cat, btn) {
       document.getElementById('writeCategory').value = cat;
       document.querySelectorAll('.cat-btn').forEach(b => {
-        const isMatch = b.dataset.category === cat || (btn && b === btn);
+        const isMatch = b.dataset.category === cat;
         b.classList.toggle('is-selected', isMatch);
         b.classList.toggle('is-muted', !isMatch);
       });
@@ -7456,6 +8150,7 @@
       if (trainBox) trainBox.classList.toggle('hidden', cat !== 'Training');
       if (ordBox) ordBox.classList.toggle('hidden', cat !== 'Ordinary');
       renderCategoryPromptChips(cat);
+      updateRecordBox(cat);
     }
 
     function resetWriteForm(keepDraft = true) {
@@ -7468,6 +8163,9 @@
       document.getElementById('submitDiaryBtn').innerHTML = '<i class="fa-solid fa-check"></i> 기록 저장하기';
       setWriteDateTimeToNow();
       document.getElementById('writeContent').value = '';
+      originalEditRecordLine = '';
+      setRecordFields(null);
+      refreshRecordSuggestions();
       document.getElementById('draftSavedBadge')?.classList.add('hidden');
       document.getElementById('clearDraftBtn')?.classList.add('hidden');
       updateWriteCharCount();
@@ -7518,6 +8216,12 @@
       if (!target.isAnniversary && (target.category === 'Training' || target.category === 'Ordinary')) {
         editableBody = editableBody.replace(/^(🏃|🚗|👟|👣|🚶‍♂?|🎉|도보\s*출근)\s*/, '').trim();
       }
+      // 첫 줄의 책·노래 정보는 입력 칸으로 옮겨 보여 줍니다.
+      const record = parseRecordLine(editableBody, target.category);
+      originalEditRecordLine = record ? record.line : '';
+      setRecordFields(record);
+      refreshRecordSuggestions();
+      if (record) editableBody = record.rest;
       document.getElementById('writeContent').value = editableBody;
       updateWriteCharCount();
 
@@ -7759,6 +8463,7 @@
             content = content ? `${originalEditQuickEmoji} ${content}` : originalEditQuickEmoji;
           }
         }
+        content = attachRecordLine(content, category);
         content = encodeAnniversaryContent(content, isAnniversary, anniversaryType, lunarObj);
 
         let fileUrl = document.getElementById('writeFileUrl').value.trim();
@@ -8153,6 +8858,8 @@
             </div>
           </button>
         </div>
+
+        ${renderCollectionSummaryHtml(ymPrefix)}
 
         <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl border border-stone-200/80 bg-stone-50/60 px-3 py-2 flex items-center justify-between">
