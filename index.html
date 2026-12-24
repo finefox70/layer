@@ -12,9 +12,8 @@
   <meta name="apple-mobile-web-app-title" content="Layer & Replay">
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e2433'/%3E%3Cpath d='M50 64 L89 79 L50 94 L11 79 Z' fill='%2334d399'/%3E%3Cpath d='M50 52 L89 67 L50 82 L11 67 Z' fill='%23fb7185'/%3E%3Cpath d='M50 40 L87 55 L50 70 L13 55 Z' fill='%23fde047'/%3E%3Crect x='21' y='9' width='58' height='39' rx='9.5' fill='%2338bdf8'/%3E%3C/svg%3E">
   <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <script>
@@ -157,13 +156,11 @@
     })();
   </script>
   <link id="manifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Layer%20%26%20Replay%22%2C%22short_name%22%3A%22Layer%26Replay%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23121110%22%2C%22theme_color%22%3A%22%23121110%22%7D">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>if (window.tailwind) tailwind.config = { future: { hoverOnlyWhenSupported: true } };</script>
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
   <style>
     html, body {
-      font-family: 'Pretendard', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
       transition: background-color 0.25s ease, color 0.25s ease;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
@@ -525,6 +522,8 @@
     }
 
     /* ==================== Unified 6-Category Visual System (Light & Dark) ==================== */
+    .cat-theme-All {
+      --cat-bg: #ffffff;
       --cat-active-bg: #1c1917;
       --cat-fg: #57534e;
       --cat-active-fg: #ffffff;
@@ -879,6 +878,8 @@
       }
     }
   </style>
+  <!-- 화면 스타일 (Tailwind 3.4에서 이 앱이 쓰는 것만 뽑아 넣음) -->
+  <style id="tailwindCss">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.-right-0\.5{right:-.125rem}.-top-0\.5{top:-.125rem}.bottom-20{bottom:5rem}.bottom-5{bottom:1.25rem}.left-0{left:0}.left-3{left:.75rem}.left-4{left:1rem}.right-0{right:0}.right-1\.5{right:.375rem}.right-3{right:.75rem}.right-4{right:1rem}.top-0{top:0}.top-1\.5{top:.375rem}.top-2\.5{top:.625rem}.top-\[106px\]{top:106px}.top-\[52px\]{top:52px}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[60\]{z-index:60}.z-\[80\]{z-index:80}.order-1{order:1}.order-2{order:2}.order-3{order:3}.order-4{order:4}.order-5{order:5}.order-6{order:6}.order-7{order:7}.order-8{order:8}.order-9{order:9}.col-span-1{grid-column:span 1/span 1}.col-span-2{grid-column:span 2/span 2}.-mx-0\.5{margin-left:-.125rem;margin-right:-.125rem}.mx-0\.5{margin-left:.125rem;margin-right:.125rem}.mx-auto{margin-left:auto;margin-right:auto}.-mt-1{margin-top:-.25rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.ml-0\.5{margin-left:.125rem}.ml-auto{margin-left:auto}.mr-0\.5{margin-right:.125rem}.mr-1{margin-right:.25rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-6{margin-top:1.5rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-24{height:6rem}.h-28{height:7rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-52{max-height:13rem}.max-h-60{max-height:15rem}.max-h-72{max-height:18rem}.max-h-\[52vh\]{max-height:52vh}.max-h-\[78vh\]{max-height:78vh}.max-h-\[88vh\]{max-height:88vh}.max-h-\[90vh\]{max-height:90vh}.min-h-0{min-height:0}.min-h-\[100dvh\]{min-height:100dvh}.min-h-\[30px\]{min-height:30px}.min-h-\[36px\]{min-height:36px}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-24{width:6rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-64{width:16rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[92px\]{width:92px}.w-\[calc\(100vw-24px\)\]{width:calc(100vw - 24px)}.w-auto{width:auto}.w-full{width:100%}.w-max{width:-moz-max-content;width:max-content}.min-w-0{min-width:0}.min-w-\[115px\]{min-width:115px}.min-w-\[125px\]{min-width:125px}.min-w-\[130px\]{min-width:130px}.min-w-\[28px\]{min-width:28px}.min-w-\[34px\]{min-width:34px}.min-w-\[72px\]{min-width:72px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-\[115px\]{max-width:115px}.max-w-\[230px\]{max-width:230px}.max-w-\[300px\]{max-width:300px}.max-w-\[330px\]{max-width:330px}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-default{cursor:default}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-none{resize:none}.resize{resize:both}.appearance-none{-webkit-appearance:none;-moz-appearance:none;appearance:none}.grid-flow-col{grid-auto-flow:column}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.grid-rows-7{grid-template-rows:repeat(7,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.flex-nowrap{flex-wrap:nowrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-2{-moz-column-gap:.5rem;column-gap:.5rem}.gap-y-0\.5{row-gap:.125rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.divide-x>:not([hidden])~:not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px*var(--tw-divide-x-reverse));border-left-width:calc(1px*(1 - var(--tw-divide-x-reverse)))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-stone-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(245 245 244/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2px\]{border-radius:2px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-sm{border-top-left-radius:.125rem;border-top-right-radius:.125rem}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-200\/80{border-color:hsla(48,97%,77%,.8)}.border-amber-200\/90{border-color:hsla(48,97%,77%,.9)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-300\/80{border-color:rgba(252,211,77,.8)}.border-amber-300\/90{border-color:rgba(252,211,77,.9)}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-200\/80{border-color:rgba(167,243,208,.8)}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254/var(--tw-border-opacity,1))}.border-indigo-200\/80{border-color:rgba(199,210,254,.8)}.border-indigo-600{--tw-border-opacity:1;border-color:rgb(79 70 229/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-200\/70{border-color:rgba(254,205,211,.7)}.border-rose-200\/80{border-color:rgba(254,205,211,.8)}.border-rose-200\/90{border-color:rgba(254,205,211,.9)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-200\/70{border-color:rgba(186,230,253,.7)}.border-sky-200\/80{border-color:rgba(186,230,253,.8)}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.border-stone-100{--tw-border-opacity:1;border-color:rgb(245 245 244/var(--tw-border-opacity,1))}.border-stone-200{--tw-border-opacity:1;border-color:rgb(231 229 228/var(--tw-border-opacity,1))}.border-stone-200\/40{border-color:hsla(20,6%,90%,.4)}.border-stone-200\/60{border-color:hsla(20,6%,90%,.6)}.border-stone-200\/70{border-color:hsla(20,6%,90%,.7)}.border-stone-200\/80{border-color:hsla(20,6%,90%,.8)}.border-stone-200\/90{border-color:hsla(20,6%,90%,.9)}.border-stone-300{--tw-border-opacity:1;border-color:rgb(214 211 209/var(--tw-border-opacity,1))}.border-stone-700{--tw-border-opacity:1;border-color:rgb(68 64 60/var(--tw-border-opacity,1))}.border-stone-800{--tw-border-opacity:1;border-color:rgb(41 37 36/var(--tw-border-opacity,1))}.border-stone-900{--tw-border-opacity:1;border-color:rgb(28 25 23/var(--tw-border-opacity,1))}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-l-amber-400{--tw-border-opacity:1;border-left-color:rgb(251 191 36/var(--tw-border-opacity,1))}.bg-\[\#1a1817\]{--tw-bg-opacity:1;background-color:rgb(26 24 23/var(--tw-bg-opacity,1))}.bg-\[\#1e2433\]{--tw-bg-opacity:1;background-color:rgb(30 36 51/var(--tw-bg-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-200{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.bg-amber-200\/70{background-color:hsla(48,97%,77%,.7)}.bg-amber-200\/85{background-color:hsla(48,97%,77%,.85)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/55{background-color:rgba(255,251,235,.55)}.bg-amber-50\/70{background-color:rgba(255,251,235,.7)}.bg-amber-50\/75{background-color:rgba(255,251,235,.75)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-50\/70{background-color:rgba(236,253,245,.7)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-indigo-50\/40{background-color:rgba(238,242,255,.4)}.bg-indigo-50\/50{background-color:rgba(238,242,255,.5)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-50\/30{background-color:rgba(255,241,242,.3)}.bg-rose-50\/40{background-color:rgba(255,241,242,.4)}.bg-rose-50\/70{background-color:rgba(255,241,242,.7)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-sky-200\/50{background-color:rgba(186,230,253,.5)}.bg-sky-300\/75{background-color:rgba(125,211,252,.75)}.bg-sky-400\/85{background-color:rgba(56,189,248,.85)}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-50\/70{background-color:rgba(240,249,255,.7)}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-slate-500{--tw-bg-opacity:1;background-color:rgb(100 116 139/var(--tw-bg-opacity,1))}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244/var(--tw-bg-opacity,1))}.bg-stone-100\/90{background-color:hsla(60,5%,96%,.9)}.bg-stone-200{--tw-bg-opacity:1;background-color:rgb(231 229 228/var(--tw-bg-opacity,1))}.bg-stone-200\/40{background-color:hsla(20,6%,90%,.4)}.bg-stone-200\/70{background-color:hsla(20,6%,90%,.7)}.bg-stone-200\/75{background-color:hsla(20,6%,90%,.75)}.bg-stone-200\/80{background-color:hsla(20,6%,90%,.8)}.bg-stone-400{--tw-bg-opacity:1;background-color:rgb(168 162 158/var(--tw-bg-opacity,1))}.bg-stone-50{--tw-bg-opacity:1;background-color:rgb(250 250 249/var(--tw-bg-opacity,1))}.bg-stone-50\/40{background-color:hsla(60,9%,98%,.4)}.bg-stone-50\/50{background-color:hsla(60,9%,98%,.5)}.bg-stone-50\/60{background-color:hsla(60,9%,98%,.6)}.bg-stone-50\/70{background-color:hsla(60,9%,98%,.7)}.bg-stone-50\/80{background-color:hsla(60,9%,98%,.8)}.bg-stone-50\/90{background-color:hsla(60,9%,98%,.9)}.bg-stone-50\/95{background-color:hsla(60,9%,98%,.95)}.bg-stone-700{--tw-bg-opacity:1;background-color:rgb(68 64 60/var(--tw-bg-opacity,1))}.bg-stone-800{--tw-bg-opacity:1;background-color:rgb(41 37 36/var(--tw-bg-opacity,1))}.bg-stone-900{--tw-bg-opacity:1;background-color:rgb(28 25 23/var(--tw-bg-opacity,1))}.bg-stone-900\/10{background-color:rgba(28,25,23,.1)}.bg-stone-900\/45{background-color:rgba(28,25,23,.45)}.bg-stone-900\/5{background-color:rgba(28,25,23,.05)}.bg-stone-900\/50{background-color:rgba(28,25,23,.5)}.bg-stone-900\/55{background-color:rgba(28,25,23,.55)}.bg-stone-900\/65{background-color:rgba(28,25,23,.65)}.bg-stone-950\/30{background-color:rgba(12,10,9,.3)}.bg-stone-950\/85{background-color:rgba(12,10,9,.85)}.bg-transparent{background-color:transparent}.bg-violet-100{--tw-bg-opacity:1;background-color:rgb(237 233 254/var(--tw-bg-opacity,1))}.bg-violet-500{--tw-bg-opacity:1;background-color:rgb(139 92 246/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/70{background-color:hsla(0,0%,100%,.7)}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-white\/85{background-color:hsla(0,0%,100%,.85)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-0\.5{padding-left:.125rem;padding-right:.125rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-0\.5{padding-bottom:.125rem}.pb-1{padding-bottom:.25rem}.pb-1\.5{padding-bottom:.375rem}.pb-10{padding-bottom:2.5rem}.pb-12{padding-bottom:3rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pl-8{padding-left:2rem}.pl-9{padding-left:2.25rem}.pr-0\.5{padding-right:.125rem}.pr-2{padding-right:.5rem}.pr-3{padding-right:.75rem}.pr-8{padding-right:2rem}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.pt-1\.5{padding-top:.375rem}.pt-16{padding-top:4rem}.pt-2{padding-top:.5rem}.pt-6{padding-top:1.5rem}.pt-\[58px\]{padding-top:58px}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-middle{vertical-align:middle}.align-text-bottom{vertical-align:text-bottom}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[7px\]{font-size:7px}.text-\[8px\]{font-size:8px}.text-\[9\.5px\]{font-size:9.5px}.text-\[9px\]{font-size:9px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-\[1\.4\]{line-height:1.4}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-600\/90{color:rgba(225,29,72,.9)}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-stone-100{--tw-text-opacity:1;color:rgb(245 245 244/var(--tw-text-opacity,1))}.text-stone-300{--tw-text-opacity:1;color:rgb(214 211 209/var(--tw-text-opacity,1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158/var(--tw-text-opacity,1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108/var(--tw-text-opacity,1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78/var(--tw-text-opacity,1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60/var(--tw-text-opacity,1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23/var(--tw-text-opacity,1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.decoration-sky-300{text-decoration-color:#7dd3fc}.accent-amber-500{accent-color:#f59e0b}.accent-stone-800{accent-color:#292524}.opacity-0{opacity:0}.opacity-45{opacity:.45}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-85{opacity:.85}.opacity-90{opacity:.9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-1,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-inset{--tw-ring-inset:inset}.ring-amber-300\/80{--tw-ring-color:rgba(252,211,77,.8)}.ring-amber-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36/var(--tw-ring-opacity,1))}.ring-stone-800{--tw-ring-opacity:1;--tw-ring-color:rgb(41 37 36/var(--tw-ring-opacity,1))}.ring-white{--tw-ring-opacity:1;--tw-ring-color:rgb(255 255 255/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.invert{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.invert{--tw-invert:invert(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-\[3px\]{--tw-backdrop-blur:blur(3px)}.backdrop-blur-\[3px\],.backdrop-blur-md{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}@media (hover:hover) and (pointer:fine){.hover\:scale-125:hover{--tw-scale-x:1.25;--tw-scale-y:1.25;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-emerald-500:hover{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.hover\:border-emerald-600:hover{--tw-border-opacity:1;border-color:rgb(5 150 105/var(--tw-border-opacity,1))}.hover\:border-indigo-400:hover{--tw-border-opacity:1;border-color:rgb(129 140 248/var(--tw-border-opacity,1))}.hover\:border-rose-400:hover{--tw-border-opacity:1;border-color:rgb(251 113 133/var(--tw-border-opacity,1))}.hover\:border-sky-600:hover{--tw-border-opacity:1;border-color:rgb(2 132 199/var(--tw-border-opacity,1))}.hover\:border-stone-400:hover{--tw-border-opacity:1;border-color:rgb(168 162 158/var(--tw-border-opacity,1))}.hover\:border-stone-500:hover{--tw-border-opacity:1;border-color:rgb(120 113 108/var(--tw-border-opacity,1))}.hover\:border-stone-800:hover{--tw-border-opacity:1;border-color:rgb(41 37 36/var(--tw-border-opacity,1))}.hover\:border-violet-400:hover{--tw-border-opacity:1;border-color:rgb(167 139 250/var(--tw-border-opacity,1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-rose-500\/20:hover{background-color:rgba(244,63,94,.2)}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60/var(--tw-bg-opacity,1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.hover\:bg-sky-600:hover{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.hover\:bg-stone-100:hover{--tw-bg-opacity:1;background-color:rgb(245 245 244/var(--tw-bg-opacity,1))}.hover\:bg-stone-100\/90:hover{background-color:hsla(60,5%,96%,.9)}.hover\:bg-stone-200:hover{--tw-bg-opacity:1;background-color:rgb(231 229 228/var(--tw-bg-opacity,1))}.hover\:bg-stone-200\/60:hover{background-color:hsla(20,6%,90%,.6)}.hover\:bg-stone-200\/70:hover{background-color:hsla(20,6%,90%,.7)}.hover\:bg-stone-200\/80:hover{background-color:hsla(20,6%,90%,.8)}.hover\:bg-stone-50:hover{--tw-bg-opacity:1;background-color:rgb(250 250 249/var(--tw-bg-opacity,1))}.hover\:bg-stone-800:hover{--tw-bg-opacity:1;background-color:rgb(41 37 36/var(--tw-bg-opacity,1))}.hover\:bg-stone-900:hover{--tw-bg-opacity:1;background-color:rgb(28 25 23/var(--tw-bg-opacity,1))}.hover\:bg-stone-900\/90:hover{background-color:rgba(28,25,23,.9)}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:bg-white\/25:hover{background-color:hsla(0,0%,100%,.25)}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.hover\:text-rose-500:hover{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.hover\:text-sky-700:hover{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.hover\:text-sky-900:hover{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.hover\:text-stone-700:hover{--tw-text-opacity:1;color:rgb(68 64 60/var(--tw-text-opacity,1))}.hover\:text-stone-800:hover{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.hover\:decoration-sky-600:hover{text-decoration-color:#0284c7}.hover\:ring-2:hover{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.hover\:ring-stone-400:hover{--tw-ring-opacity:1;--tw-ring-color:rgb(168 162 158/var(--tw-ring-opacity,1))}}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-0:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(var(--tw-ring-offset-width)) var(--tw-ring-color)}.focus\:ring-0:focus,.focus\:ring-1:focus{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-amber-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36/var(--tw-ring-opacity,1))}.focus\:ring-rose-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(244 63 94/var(--tw-ring-opacity,1))}.focus\:ring-stone-700:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(68 64 60/var(--tw-ring-opacity,1))}.focus\:ring-stone-800:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(41 37 36/var(--tw-ring-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.active\:scale-\[0\.99\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99}@media (hover:hover) and (pointer:fine){.group:hover .group-hover\:text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.group:hover .group-hover\:text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.group:hover .group-hover\:opacity-90{opacity:.9}}@media (min-width:640px){.sm\:absolute{position:absolute}.sm\:left-auto{left:auto}.sm\:right-0{right:0}.sm\:right-4{right:1rem}.sm\:right-6{right:1.5rem}.sm\:top-3{top:.75rem}.sm\:top-\[62px\]{top:62px}.sm\:top-full{top:100%}.sm\:order-1{order:1}.sm\:order-2{order:2}.sm\:order-3{order:3}.sm\:order-4{order:4}.sm\:order-5{order:5}.sm\:order-6{order:6}.sm\:order-7{order:7}.sm\:order-8{order:8}.sm\:col-span-2{grid-column:span 2/span 2}.sm\:mt-0{margin-top:0}.sm\:mt-1{margin-top:.25rem}.sm\:mt-1\.5{margin-top:.375rem}.sm\:block{display:block}.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:hidden{display:none}.sm\:h-28{height:7rem}.sm\:h-32{height:8rem}.sm\:h-4{height:1rem}.sm\:h-5{height:1.25rem}.sm\:h-8{height:2rem}.sm\:h-9{height:2.25rem}.sm\:h-\[26px\]{height:26px}.sm\:h-\[30px\]{height:30px}.sm\:max-h-\[520px\]{max-height:520px}.sm\:min-h-\[60px\]{min-height:60px}.sm\:w-20{width:5rem}.sm\:w-28{width:7rem}.sm\:w-4{width:1rem}.sm\:w-5{width:1.25rem}.sm\:w-8{width:2rem}.sm\:w-9{width:2.25rem}.sm\:w-\[26px\]{width:26px}.sm\:min-w-\[36px\]{min-width:36px}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-end{justify-content:flex-end}.sm\:gap-1{gap:.25rem}.sm\:gap-1\.5{gap:.375rem}.sm\:gap-2{gap:.5rem}.sm\:gap-3\.5{gap:.875rem}.sm\:space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.sm\:space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.sm\:overflow-y-auto{overflow-y:auto}.sm\:rounded-lg{border-radius:.5rem}.sm\:p-1{padding:.25rem}.sm\:p-1\.5{padding:.375rem}.sm\:p-2\.5{padding:.625rem}.sm\:p-3{padding:.75rem}.sm\:p-3\.5{padding:.875rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-1\.5{padding-left:.375rem;padding-right:.375rem}.sm\:px-2{padding-left:.5rem;padding-right:.5rem}.sm\:px-2\.5{padding-left:.625rem;padding-right:.625rem}.sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.sm\:py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.sm\:py-2{padding-top:.5rem;padding-bottom:.5rem}.sm\:py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.sm\:pr-1{padding-right:.25rem}.sm\:pt-20{padding-top:5rem}.sm\:pt-4{padding-top:1rem}.sm\:text-\[10px\]{font-size:10px}.sm\:text-\[11px\]{font-size:11px}.sm\:text-\[13px\]{font-size:13px}.sm\:text-\[9px\]{font-size:9px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}.sm\:opacity-0{opacity:0}.sm\:backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}@media (hover:hover) and (pointer:fine){.group:hover .sm\:group-hover\:opacity-100{opacity:1}}}@media (prefers-color-scheme:dark){.dark\:text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}}</style>
 </head>
 <body class="dark-mode app-locked bg-stone-50 text-stone-800 min-h-[100dvh] flex flex-col justify-between">
   <script>try{if(localStorage.getItem('layer_replay_theme')==='light')document.body.classList.remove('dark-mode');}catch(e){}</script>
@@ -996,21 +997,21 @@
       <div id="monthStickyHeader" class="relative z-20 bg-stone-50/95 backdrop-blur-xs pt-1 pb-0.5">
         <div class="max-w-4xl mx-auto space-y-1">
           <div class="bg-white rounded-2xl p-2.5 sm:p-3 border border-stone-200/80 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1 sm:gap-2">
+            <div class="flex items-center justify-between gap-1 sm:gap-2">
+              <div class="flex items-center gap-0.5 sm:gap-2">
                 <button onclick="changeMonth(-1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-600 transition shrink-0">
                   <i class="fa-solid fa-chevron-left text-xs"></i>
                 </button>
-                <h2 id="currentYearMonth" class="text-sm sm:text-base font-bold text-stone-900 min-w-[68px] sm:min-w-[80px] text-center">11월</h2>
+                <h2 id="currentYearMonth" class="text-sm sm:text-base font-bold text-stone-900 min-w-[28px] sm:min-w-[36px] text-center tabular-nums">12</h2>
                 <button onclick="changeMonth(1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-600 transition shrink-0">
                   <i class="fa-solid fa-chevron-right text-xs"></i>
                 </button>
-                <button onclick="goToToday()" class="px-2 sm:px-2.5 py-1 rounded-xl border border-stone-200 text-xs font-semibold text-stone-600 hover:bg-stone-100 transition whitespace-nowrap">
+                <button onclick="goToToday()" class="px-1.5 sm:px-2.5 py-1 rounded-xl border border-stone-200 text-xs font-semibold text-stone-600 hover:bg-stone-100 transition whitespace-nowrap">
                   오늘
                 </button>
               </div>
 
-              <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+              <div class="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
                 <button type="button" id="calendarCollapseBtn" onclick="toggleCalendarCollapse()" title="달력 전체 펼치기" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-stone-900 text-white border border-stone-900 flex items-center justify-center transition active:scale-95">
                   <i id="calendarCollapseIcon" class="fa-solid fa-expand text-xs"></i>
                 </button>
@@ -1059,33 +1060,7 @@
               </div>
             </div>
 
-            <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-0.5">
-              <button type="button" data-cat="All" onclick="setBrowseCategoryFilter('All')" title="전체" class="browse-cat-btn cat-ui-btn cat-theme-All is-selected px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs whitespace-nowrap shrink-0">전체</button>
-              <button type="button" data-cat="Music" onclick="setBrowseCategoryFilter('Music')" title="Music" class="browse-cat-btn cat-ui-btn cat-theme-Music px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">M</span>
-                <span class="hidden sm:inline">Music</span>
-              </button>
-              <button type="button" data-cat="Reading" onclick="setBrowseCategoryFilter('Reading')" title="Reading" class="browse-cat-btn cat-ui-btn cat-theme-Reading px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">R</span>
-                <span class="hidden sm:inline">Reading</span>
-              </button>
-              <button type="button" data-cat="Food" onclick="setBrowseCategoryFilter('Food')" title="Food" class="browse-cat-btn cat-ui-btn cat-theme-Food px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">F</span>
-                <span class="hidden sm:inline">Food</span>
-              </button>
-              <button type="button" data-cat="Training" onclick="setBrowseCategoryFilter('Training')" title="Training" class="browse-cat-btn cat-ui-btn cat-theme-Training px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">T</span>
-                <span class="hidden sm:inline">Training</span>
-              </button>
-              <button type="button" data-cat="Ordinary" onclick="setBrowseCategoryFilter('Ordinary')" title="Ordinary" class="browse-cat-btn cat-ui-btn cat-theme-Ordinary px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">O</span>
-                <span class="hidden sm:inline">Ordinary</span>
-              </button>
-              <button type="button" data-cat="etc" onclick="setBrowseCategoryFilter('etc')" title="etc" class="browse-cat-btn cat-ui-btn cat-theme-etc px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-                <span class="cat-ui-key w-4 h-4 text-[10px]">E</span>
-                <span class="hidden sm:inline">etc</span>
-              </button>
-            </div>
+            <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-0.5" data-cat-bar="browse"></div>
           </div>
 
           <div id="calendarCardWrapper" class="bg-white rounded-2xl border border-stone-200/80 shadow-xs overflow-hidden">
@@ -1150,7 +1125,7 @@
               <button onclick="changeWeek(-1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-600 transition shrink-0" title="이전 주">
                 <i class="fa-solid fa-chevron-left text-xs"></i>
               </button>
-              <h2 id="currentWeekRange" class="text-xs sm:text-base font-bold text-stone-900 text-center truncate px-0.5">11월 15일 ~ 21일</h2>
+              <h2 id="currentWeekRange" class="text-xs sm:text-base font-bold text-stone-900 text-center whitespace-nowrap tabular-nums px-0.5">20~26</h2>
               <button onclick="changeWeek(1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-600 transition shrink-0" title="다음 주">
                 <i class="fa-solid fa-chevron-right text-xs"></i>
               </button>
@@ -1171,33 +1146,7 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-0.5">
-            <button type="button" data-cat="All" onclick="setBrowseCategoryFilter('All')" title="전체" class="browse-cat-btn cat-ui-btn cat-theme-All is-selected px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs whitespace-nowrap shrink-0">전체</button>
-            <button type="button" data-cat="Music" onclick="setBrowseCategoryFilter('Music')" title="Music" class="browse-cat-btn cat-ui-btn cat-theme-Music px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-              <span class="cat-ui-key w-4 h-4 text-[10px]">M</span>
-              <span class="hidden sm:inline">Music</span>
-            </button>
-            <button type="button" data-cat="Reading" onclick="setBrowseCategoryFilter('Reading')" title="Reading" class="browse-cat-btn cat-ui-btn cat-theme-Reading px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-              <span class="cat-ui-key w-4 h-4 text-[10px]">R</span>
-              <span class="hidden sm:inline">Reading</span>
-            </button>
-            <button type="button" data-cat="Food" onclick="setBrowseCategoryFilter('Food')" title="Food" class="browse-cat-btn cat-ui-btn cat-theme-Food px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-              <span class="cat-ui-key w-4 h-4 text-[10px]">F</span>
-              <span class="hidden sm:inline">Food</span>
-            </button>
-            <button type="button" data-cat="Training" onclick="setBrowseCategoryFilter('Training')" title="Training" class="browse-cat-btn cat-ui-btn cat-theme-Training px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-              <span class="cat-ui-key w-4 h-4 text-[10px]">T</span>
-              <span class="hidden sm:inline">Training</span>
-            </button>
-            <button type="button" data-cat="Ordinary" onclick="setBrowseCategoryFilter('Ordinary')" title="Ordinary" class="browse-cat-btn cat-ui-btn cat-theme-Ordinary px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-              <span class="cat-ui-key w-4 h-4 text-[10px]">O</span>
-              <span class="hidden sm:inline">Ordinary</span>
-            </button>
-            <button type="button" data-cat="etc" onclick="setBrowseCategoryFilter('etc')" title="etc" class="browse-cat-btn cat-ui-btn cat-theme-etc px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-              <span class="cat-ui-key w-4 h-4 text-[10px]">E</span>
-              <span class="hidden sm:inline">etc</span>
-            </button>
-          </div>
+          <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-0.5" data-cat-bar="browse"></div>
         </div>
       </div>
 
@@ -1232,7 +1181,7 @@
               </div>
               <span id="writeCharCounter" class="text-[10px] sm:text-[11px] text-stone-400 tabular-nums ml-auto">0자 (공백 제외 0자)</span>
             </div>
-            <textarea id="writeContent" rows="3" oninput="handleWriteContentInput()" required placeholder="기억하고 싶은 순간, 생각, 감상을 자유롭게 적어주세요... (예: 어제 저녁 친구랑 파스타 먹음)" class="w-full border border-stone-300 rounded-xl p-2.5 text-xs sm:text-[13px] text-stone-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-stone-800 resize-none"></textarea>
+            <textarea id="writeContent" rows="3" oninput="handleWriteContentInput()" required placeholder="오늘의 순간을 적어주세요. (예: 어제 저녁 친구랑 파스타 먹음, #해시태그)" class="w-full border border-stone-300 rounded-xl p-2.5 text-xs sm:text-[13px] text-stone-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-stone-800 resize-none"></textarea>
             <!-- 말하듯 입력 제안 -->
             <div id="quickFillBox" class="hidden mt-1">
               <button type="button" id="quickFillBtn" onclick="applyQuickFill()" class="hidden w-full px-2.5 py-2 rounded-xl border border-dashed border-amber-400 bg-amber-50 hover:bg-amber-100 text-left flex items-center gap-2 transition active:scale-[0.99]">
@@ -1267,32 +1216,7 @@
 
           <div id="fieldCategory" class="order-3 sm:order-5">
             <input type="hidden" id="writeCategory" value="Ordinary">
-            <div id="categorySelector" class="grid grid-cols-6 gap-1 sm:gap-2">
-              <button type="button" data-category="Music" onclick="selectCategory('Music', this)" title="Music" class="cat-btn cat-ui-btn cat-theme-Music is-muted px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl flex-col sm:flex-row gap-0.5 sm:gap-1.5 min-w-0">
-                <span class="cat-ui-key w-4 h-4 sm:w-5 sm:h-5 text-[10px] sm:text-[11px]">M</span>
-                <span class="text-[9.5px] sm:text-xs font-bold leading-tight truncate max-w-full">Music</span>
-              </button>
-              <button type="button" data-category="Reading" onclick="selectCategory('Reading', this)" title="Reading" class="cat-btn cat-ui-btn cat-theme-Reading is-muted px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl flex-col sm:flex-row gap-0.5 sm:gap-1.5 min-w-0">
-                <span class="cat-ui-key w-4 h-4 sm:w-5 sm:h-5 text-[10px] sm:text-[11px]">R</span>
-                <span class="text-[9.5px] sm:text-xs font-bold leading-tight truncate max-w-full">Reading</span>
-              </button>
-              <button type="button" data-category="Food" onclick="selectCategory('Food', this)" title="Food" class="cat-btn cat-ui-btn cat-theme-Food is-muted px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl flex-col sm:flex-row gap-0.5 sm:gap-1.5 min-w-0">
-                <span class="cat-ui-key w-4 h-4 sm:w-5 sm:h-5 text-[10px] sm:text-[11px]">F</span>
-                <span class="text-[9.5px] sm:text-xs font-bold leading-tight truncate max-w-full">Food</span>
-              </button>
-              <button type="button" data-category="Training" onclick="selectCategory('Training', this)" title="Training" class="cat-btn cat-ui-btn cat-theme-Training is-muted px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl flex-col sm:flex-row gap-0.5 sm:gap-1.5 min-w-0">
-                <span class="cat-ui-key w-4 h-4 sm:w-5 sm:h-5 text-[10px] sm:text-[11px]">T</span>
-                <span class="text-[9.5px] sm:text-xs font-bold leading-tight truncate max-w-full">Training</span>
-              </button>
-              <button type="button" data-category="Ordinary" onclick="selectCategory('Ordinary', this)" title="Ordinary" class="cat-btn cat-ui-btn cat-theme-Ordinary is-selected px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl flex-col sm:flex-row gap-0.5 sm:gap-1.5 min-w-0">
-                <span class="cat-ui-key w-4 h-4 sm:w-5 sm:h-5 text-[10px] sm:text-[11px]">O</span>
-                <span class="text-[9.5px] sm:text-xs font-bold leading-tight truncate max-w-full">Ordinary</span>
-              </button>
-              <button type="button" data-category="etc" onclick="selectCategory('etc', this)" title="etc" class="cat-btn cat-ui-btn cat-theme-etc is-muted px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl flex-col sm:flex-row gap-0.5 sm:gap-1.5 min-w-0">
-                <span class="cat-ui-key w-4 h-4 sm:w-5 sm:h-5 text-[10px] sm:text-[11px]">E</span>
-                <span class="text-[9.5px] sm:text-xs font-bold leading-tight truncate max-w-full">etc</span>
-              </button>
-            </div>
+            <div id="categorySelector" class="grid grid-cols-6 gap-1 sm:gap-2"></div>
 
             <div id="trainingQuickBox" class="hidden mt-2 p-2 rounded-xl border border-emerald-200 bg-emerald-50/70 w-full flex items-center gap-2">
               <span class="text-xs font-bold text-emerald-800 flex items-center gap-1 shrink-0 whitespace-nowrap">
@@ -1472,37 +1396,7 @@
           </div>
         </div>
 
-        <div id="searchCatFilters" class="flex items-center flex-wrap gap-1 sm:gap-1.5 py-0.5">
-          <button type="button" data-scat="All" onclick="setSearchCategory('All', this)" title="전체" class="search-cat-btn cat-ui-btn cat-theme-All is-selected px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs whitespace-nowrap shrink-0">전체</button>
-          <button type="button" data-scat="Music" onclick="setSearchCategory('Music', this)" title="Music" class="search-cat-btn cat-ui-btn cat-theme-Music px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-            <span class="cat-ui-key w-4 h-4 text-[10px]">M</span>
-            <span class="hidden sm:inline">Music</span>
-          </button>
-          <button type="button" data-scat="Reading" onclick="setSearchCategory('Reading', this)" title="Reading" class="search-cat-btn cat-ui-btn cat-theme-Reading px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-            <span class="cat-ui-key w-4 h-4 text-[10px]">R</span>
-            <span class="hidden sm:inline">Reading</span>
-          </button>
-          <button type="button" data-scat="Food" onclick="setSearchCategory('Food', this)" title="Food" class="search-cat-btn cat-ui-btn cat-theme-Food px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-            <span class="cat-ui-key w-4 h-4 text-[10px]">F</span>
-            <span class="hidden sm:inline">Food</span>
-          </button>
-          <button type="button" data-scat="Training" onclick="setSearchCategory('Training', this)" title="Training" class="search-cat-btn cat-ui-btn cat-theme-Training px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-            <span class="cat-ui-key w-4 h-4 text-[10px]">T</span>
-            <span class="hidden sm:inline">Training</span>
-          </button>
-          <button type="button" data-scat="Ordinary" onclick="setSearchCategory('Ordinary', this)" title="Ordinary" class="search-cat-btn cat-ui-btn cat-theme-Ordinary px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-            <span class="cat-ui-key w-4 h-4 text-[10px]">O</span>
-            <span class="hidden sm:inline">Ordinary</span>
-          </button>
-          <button type="button" data-scat="etc" onclick="setSearchCategory('etc', this)" title="etc" class="search-cat-btn cat-ui-btn cat-theme-etc px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1.5 shrink-0">
-            <span class="cat-ui-key w-4 h-4 text-[10px]">E</span>
-            <span class="hidden sm:inline">etc</span>
-          </button>
-          <button type="button" data-scat="Anniversary" onclick="setSearchCategory('Anniversary', this)" title="기념일" class="search-cat-btn cat-ui-btn cat-theme-Anniversary px-1.5 sm:px-2.5 h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs gap-1 shrink-0">
-            <span class="text-xs leading-none">🎂</span>
-            <span class="hidden sm:inline">기념일</span>
-          </button>
-        </div>
+        <div id="searchCatFilters" class="flex items-center flex-wrap gap-1 sm:gap-1.5 py-0.5" data-cat-bar="search"></div>
         <input type="hidden" id="searchCategoryFilter" value="All">
       </div>
 
@@ -1963,6 +1857,12 @@
   </div>
 
   <!-- Toast Message -->
+  <!-- 삭제 되돌리기 -->
+  <div id="undoBar" class="hidden fixed bottom-20 left-4 right-4 sm:left-auto sm:right-4 z-50 bg-stone-900 text-white border border-stone-700 rounded-xl shadow-lg px-4 py-2.5 text-xs font-semibold flex items-center justify-between gap-4" role="status">
+    <span>기록을 삭제했습니다.</span>
+    <button type="button" onclick="undoLastDelete()" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-500 text-stone-900 font-bold">되돌리기</button>
+  </div>
+
   <div id="toast" class="fixed bottom-5 right-4 bg-stone-900 text-white text-xs px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
     <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
     <span id="toastMsg">저장되었습니다.</span>
@@ -1974,11 +1874,8 @@
 
     const AUTH_SESSION_STORAGE_KEY = 'layer_replay_session_v2';
     const AUTH_DEVICE_STORAGE_KEY = 'layer_replay_device_id_v1';
-    const AUTH_SESSION_COOKIE_NAME = 'lr_auth_sess_v2';
-    const AUTH_WINDOW_NAME_PREFIX = 'LR_AUTH_V2:';
     const AUTH_IDB_DB_NAME = 'layer_replay_auth_db_v1';
     const AUTH_IDB_STORE_NAME = 'auth_store';
-    const SESSION_RENEW_WINDOW_MS = 1000 * 60 * 60 * 24 * 7;
     const AUTH_LOGGED_OUT_KEY = 'layer_replay_logged_out_v1'; // 직접 로그아웃한 뒤 남은 사본으로 되살아나지 않게 하는 표시
     const memoryAuthFallback = {};
 
@@ -1990,7 +1887,7 @@
     let isSubmitting = false;
     let isAttachmentPreparing = false;
     let pendingUploadFile = null;
-    let originalEditFileUrl = '';
+    let originalEditLunar = null;
     let originalEditQuickEmoji = '';
     let fullArchiveSyncTimer = null;
 
@@ -2049,27 +1946,23 @@
       return `${y}-${m}`;
     }
 
-    function openCalBgIdb() {
+    // 기기 저장소(IndexedDB) 열기. 못 쓰는 환경이면 null
+    function openIdb(name, createStores) {
       return new Promise(resolve => {
-        if (calBgDb) { resolve(calBgDb); return; }
-        if (!window.indexedDB) { resolve(null); return; }
         try {
-          const req = window.indexedDB.open(CAL_BG_DB_NAME, 1);
-          req.onupgradeneeded = e => {
-            const db = e.target.result;
-            if (!db.objectStoreNames.contains(CAL_BG_STORE_NAME)) {
-              db.createObjectStore(CAL_BG_STORE_NAME, { keyPath: 'ym' });
-            }
-          };
-          req.onsuccess = e => {
-            calBgDb = e.target.result;
-            resolve(calBgDb);
-          };
+          const req = window.indexedDB.open(name, 1);
+          req.onupgradeneeded = () => createStores(req.result);
+          req.onsuccess = () => resolve(req.result);
           req.onerror = () => resolve(null);
-        } catch (err) {
+        } catch (e) {
           resolve(null);
         }
       });
+    }
+
+    async function openCalBgIdb() {
+      if (!calBgDb) calBgDb = await openIdb(CAL_BG_DB_NAME, db => db.createObjectStore(CAL_BG_STORE_NAME, { keyPath: 'ym' }));
+      return calBgDb;
     }
 
     async function saveMonthBgBlobToIdb(ym, blob) {
@@ -2111,39 +2004,32 @@
       } catch (e) {}
     }
 
-    function compressCalendarBgImage(file, maxEdge = 960, quality = 0.76) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = ev => {
-          const img = new Image();
-          img.onload = () => {
-            let w = img.width;
-            let h = img.height;
-            if (w > maxEdge || h > maxEdge) {
-              if (w > h) {
-                h = Math.round((h * maxEdge) / w);
-                w = maxEdge;
-              } else {
-                w = Math.round((w * maxEdge) / h);
-                h = maxEdge;
-              }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            canvas.toBlob(blob => {
-              if (blob) resolve(blob);
-              else reject(new Error('이미지 압축 실패'));
-            }, 'image/jpeg', quality);
-          };
+    // 사진을 긴 변 maxEdge 이하로 줄여 그린 캔버스를 돌려줍니다. (달력 배경·첨부 공용)
+    async function drawResizedImage(file, maxEdge) {
+      const url = URL.createObjectURL(file);
+      try {
+        const img = new Image();
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
           img.onerror = () => reject(new Error('이미지를 불러올 수 없습니다.'));
-          img.src = ev.target.result;
-        };
-        reader.onerror = () => reject(new Error('파일을 읽을 수 없습니다.'));
-        reader.readAsDataURL(file);
-      });
+          img.src = url;
+        });
+        const scale = Math.min(1, maxEdge / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        return canvas;
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    async function compressCalendarBgImage(file, maxEdge = 960, quality = 0.76) {
+      const canvas = await drawResizedImage(file, maxEdge);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+      if (!blob) throw new Error('이미지 압축 실패');
+      return blob;
     }
 
     function toggleCalendarBgPopover(forceState) {
@@ -2248,9 +2134,8 @@
     const PWA_BANNER_DISMISS_KEY = 'layer_replay_pwa_banner_hide_v1';
     let deferredPwaInstallPrompt = null;
 
-    function renderLayerReplayLogoSvg(sizeCls = 'w-full h-full') {
-      return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="${sizeCls}">
-        <g stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    // 로고 그림 (화면 로고와 앱 아이콘이 함께 씀)
+    const LOGO_SHAPES = `<g stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
           <path d="M50 64 L89 79 L50 94 L11 79 Z" fill="#ffffff"/>
           <path d="M50 52 L89 67 L50 82 L11 67 Z" fill="#ffffff"/>
           <path d="M50 40 L87 55 L50 70 L13 55 Z" fill="#ffffff"/>
@@ -2266,7 +2151,11 @@
         <circle cx="39" cy="28" r="3.8" fill="#ffffff"/><circle cx="39" cy="28" r="1.6" fill="#38bdf8"/>
         <circle cx="61" cy="28" r="3.8" fill="#ffffff"/><circle cx="61" cy="28" r="1.6" fill="#38bdf8"/>
         <path d="M35 48 L38.5 39.5 L61.5 39.5 L65 48 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.9" stroke-linejoin="round"/>
-        <path d="M46.8 44 Q50 46.8 53.2 44" stroke="#0c4a6e" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M46.8 44 Q50 46.8 53.2 44" stroke="#0c4a6e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+
+    function renderLayerReplayLogoSvg(sizeCls = 'w-full h-full') {
+      return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="${sizeCls}">
+        ${LOGO_SHAPES}
       </svg>`;
     }
 
@@ -2274,49 +2163,9 @@
       return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100">
         <rect width="100" height="100" rx="22" fill="#1e2433"/>
         <g transform="translate(6, 5) scale(0.88)">
-          <g stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M50 64 L89 79 L50 94 L11 79 Z" fill="#ffffff"/>
-            <path d="M50 52 L89 67 L50 82 L11 67 Z" fill="#ffffff"/>
-            <path d="M50 40 L87 55 L50 70 L13 55 Z" fill="#ffffff"/>
-            <rect x="21" y="9" width="58" height="39" rx="9.5" fill="#ffffff"/>
-          </g>
-          <path d="M50 64 L89 79 L50 94 L11 79 Z" fill="#34d399" stroke="#059669" stroke-width="2.3" stroke-linejoin="round"/>
-          <path d="M50 52 L89 67 L50 82 L11 67 Z" fill="#fb7185" stroke="#e11d48" stroke-width="2.3" stroke-linejoin="round"/>
-          <path d="M50 40 L87 55 L50 70 L13 55 Z" fill="#fde047" stroke="#d97706" stroke-width="2.3" stroke-linejoin="round"/>
-          <rect x="21" y="9" width="58" height="39" rx="9.5" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
-          <rect x="27" y="14.5" width="46" height="21" rx="5" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.7"/>
-          <line x1="28" y1="19.5" x2="72" y2="19.5" stroke="#fb7185" stroke-width="3.6"/>
-          <rect x="31.5" y="22.5" width="37" height="11" rx="5.5" fill="#1e293b"/>
-          <circle cx="39" cy="28" r="3.8" fill="#ffffff"/><circle cx="39" cy="28" r="1.6" fill="#38bdf8"/>
-          <circle cx="61" cy="28" r="3.8" fill="#ffffff"/><circle cx="61" cy="28" r="1.6" fill="#38bdf8"/>
-          <path d="M35 48 L38.5 39.5 L61.5 39.5 L65 48 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.9" stroke-linejoin="round"/>
-          <path d="M46.8 44 Q50 46.8 53.2 44" stroke="#0c4a6e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          ${LOGO_SHAPES}
         </g>
       </svg>`;
-    }
-
-    function renderSvgToPngDataUrl(svgDataUri, sizePx) {
-      return new Promise(resolve => {
-        try {
-          const img = new Image();
-          img.onload = function() {
-            try {
-              const canvas = document.createElement('canvas');
-              canvas.width = sizePx;
-              canvas.height = sizePx;
-              const ctx = canvas.getContext('2d');
-              ctx.drawImage(img, 0, 0, sizePx, sizePx);
-              resolve(canvas.toDataURL('image/png'));
-            } catch (err) {
-              resolve('');
-            }
-          };
-          img.onerror = () => resolve('');
-          img.src = svgDataUri;
-        } catch (e) {
-          resolve('');
-        }
-      });
     }
 
     function isRunningStandalonePwa() {
@@ -2459,17 +2308,7 @@
         const fav = document.getElementById('faviconLink');
         if (fav) fav.href = svgDataUri;
 
-        const syncGen = typeof window.generateLayerReplayIconPng === 'function'
-          ? window.generateLayerReplayIconPng
-          : null;
-
-        const [png180, png192, png512] = syncGen
-          ? [syncGen(180, true), syncGen(192, false), syncGen(512, true)]
-          : await Promise.all([
-              renderSvgToPngDataUrl(svgDataUri, 180),
-              renderSvgToPngDataUrl(svgDataUri, 192),
-              renderSvgToPngDataUrl(svgDataUri, 512)
-            ]);
+        const [png180, png192, png512] = [[180, true], [192, false], [512, true]].map(([size, bleed]) => window.generateLayerReplayIconPng(size, bleed));
 
         const apple = document.getElementById('appleTouchIconLink');
         if (apple && png180) {
@@ -2519,102 +2358,37 @@
       } catch (e) {}
     }
 
-    function readAuthStorage(type, key) {
+    function readAuthStorage(key) {
       try {
-        const st = type === 'session' ? window.sessionStorage : window.localStorage;
-        if (!st) return memoryAuthFallback[`${type}:${key}`] ?? null;
+        const st = window.localStorage;
+        if (!st) return memoryAuthFallback[key] ?? null;
         const val = st.getItem(key);
-        if (val !== null && val !== undefined) memoryAuthFallback[`${type}:${key}`] = val;
+        if (val !== null && val !== undefined) memoryAuthFallback[key] = val;
         return val;
       } catch (e) {
-        return memoryAuthFallback[`${type}:${key}`] ?? null;
+        return memoryAuthFallback[key] ?? null;
       }
     }
 
-    function writeAuthStorage(type, key, val) {
+    function writeAuthStorage(key, val) {
       const str = String(val);
-      memoryAuthFallback[`${type}:${key}`] = str;
+      memoryAuthFallback[key] = str;
       try {
-        const st = type === 'session' ? window.sessionStorage : window.localStorage;
+        const st = window.localStorage;
         if (st) st.setItem(key, str);
       } catch (e) {}
     }
 
-    function removeAuthStorage(type, key) {
-      delete memoryAuthFallback[`${type}:${key}`];
+    function removeAuthStorage(key) {
+      delete memoryAuthFallback[key];
       try {
-        const st = type === 'session' ? window.sessionStorage : window.localStorage;
+        const st = window.localStorage;
         if (st) st.removeItem(key);
       } catch (e) {}
     }
 
-    function readAuthCookie() {
-      try {
-        if (!document.cookie) return null;
-        const prefix = `${AUTH_SESSION_COOKIE_NAME}=`;
-        for (const raw of document.cookie.split(';')) {
-          const part = raw.trim();
-          if (part.indexOf(prefix) === 0) {
-            return JSON.parse(decodeURIComponent(part.slice(prefix.length)));
-          }
-        }
-      } catch (e) {}
-      return null;
-    }
-
-    function writeAuthCookie(obj) {
-      try {
-        const encoded = encodeURIComponent(JSON.stringify(obj));
-        const secureAttr = location.protocol === 'https:' ? '; SameSite=None; Secure' : '; SameSite=Lax';
-        document.cookie = `${AUTH_SESSION_COOKIE_NAME}=${encoded}; Max-Age=2592000; Path=/${secureAttr}`;
-      } catch (e) {}
-    }
-
-    function clearAuthCookie() {
-      try {
-        const secureAttr = location.protocol === 'https:' ? '; SameSite=None; Secure' : '; SameSite=Lax';
-        document.cookie = `${AUTH_SESSION_COOKIE_NAME}=; Max-Age=0; Path=/${secureAttr}`;
-      } catch (e) {}
-    }
-
-    function readAuthWindowName() {
-      try {
-        if (typeof window.name === 'string' && window.name.startsWith(AUTH_WINDOW_NAME_PREFIX)) {
-          return JSON.parse(window.name.slice(AUTH_WINDOW_NAME_PREFIX.length));
-        }
-      } catch (e) {}
-      return null;
-    }
-
-    function writeAuthWindowName(obj) {
-      try {
-        if (!obj || !obj.token) {
-          if (typeof window.name === 'string' && window.name.startsWith(AUTH_WINDOW_NAME_PREFIX)) {
-            window.name = '';
-          }
-          return;
-        }
-        window.name = `${AUTH_WINDOW_NAME_PREFIX}${JSON.stringify(obj)}`;
-      } catch (e) {}
-    }
-
     function openAuthIdb() {
-      return new Promise(resolve => {
-        try {
-          if (!window.indexedDB) { resolve(null); return; }
-          const req = window.indexedDB.open(AUTH_IDB_DB_NAME, 1);
-          req.onupgradeneeded = () => {
-            try {
-              const db = req.result;
-              if (!db.objectStoreNames.contains(AUTH_IDB_STORE_NAME)) {
-                db.createObjectStore(AUTH_IDB_STORE_NAME);
-              }
-            } catch (e) {}
-          };
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => resolve(null);
-        } catch (e) { resolve(null); }
-      });
+      return openIdb(AUTH_IDB_DB_NAME, db => db.createObjectStore(AUTH_IDB_STORE_NAME));
     }
 
     // 저장과 삭제가 뒤바뀌지 않도록 차례대로 처리합니다.
@@ -2642,7 +2416,7 @@
     }
 
     async function readAuthIdb() {
-      if (readAuthStorage('local', AUTH_LOGGED_OUT_KEY) === '1') return null;
+      if (readAuthStorage(AUTH_LOGGED_OUT_KEY) === '1') return null;
       try {
         const db = await openAuthIdb();
         if (!db) return null;
@@ -2659,12 +2433,10 @@
 
     function ensureClientDeviceId() {
       if (adminSession.deviceId) return adminSession.deviceId;
-      for (const st of ['local', 'session']) {
-        const v = readAuthStorage(st, AUTH_DEVICE_STORAGE_KEY);
-        if (v && String(v).trim()) {
-          adminSession.deviceId = String(v).trim();
-          return adminSession.deviceId;
-        }
+      const saved = String(readAuthStorage(AUTH_DEVICE_STORAGE_KEY) || '').trim();
+      if (saved) {
+        adminSession.deviceId = saved;
+        return saved;
       }
       let created = '';
       try {
@@ -2676,8 +2448,7 @@
         created = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 12);
       }
       adminSession.deviceId = created;
-      writeAuthStorage('local', AUTH_DEVICE_STORAGE_KEY, created);
-      writeAuthStorage('session', AUTH_DEVICE_STORAGE_KEY, created);
+      writeAuthStorage(AUTH_DEVICE_STORAGE_KEY, created);
       return created;
     }
 
@@ -2703,16 +2474,13 @@
       const devId = ensureClientDeviceId();
       if (!record || !record.token) {
         adminSession = { loggedIn: false, token: '', expiresAt: 0, deviceId: devId };
-        writeAuthStorage('local', AUTH_LOGGED_OUT_KEY, '1');
-        removeAuthStorage('local', AUTH_SESSION_STORAGE_KEY);
-        removeAuthStorage('session', AUTH_SESSION_STORAGE_KEY);
-        clearAuthCookie();
-        writeAuthWindowName(null);
+        writeAuthStorage(AUTH_LOGGED_OUT_KEY, '1');
+        removeAuthStorage(AUTH_SESSION_STORAGE_KEY);
         writeAuthIdb(null);
         return;
       }
 
-      removeAuthStorage('local', AUTH_LOGGED_OUT_KEY);
+      removeAuthStorage(AUTH_LOGGED_OUT_KEY);
       const cleanRecord = {
         token: String(record.token).trim(),
         expiresAt: Number(record.expiresAt || 0),
@@ -2725,25 +2493,26 @@
         deviceId: cleanRecord.deviceId
       };
       const serialized = JSON.stringify(cleanRecord);
-      writeAuthStorage('local', AUTH_SESSION_STORAGE_KEY, serialized);
-      writeAuthStorage('session', AUTH_SESSION_STORAGE_KEY, serialized);
-      writeAuthCookie(cleanRecord);
-      writeAuthWindowName(cleanRecord);
+      writeAuthStorage(AUTH_SESSION_STORAGE_KEY, serialized);
       writeAuthIdb(cleanRecord);
     }
 
     function restoreSessionFromStores() {
       const devId = ensureClientDeviceId();
-      if (readAuthStorage('local', AUTH_LOGGED_OUT_KEY) === '1') return { token: '', expiresAt: 0, deviceId: devId };
-      for (const st of ['local', 'session']) {
-        const parsed = parseValidSessionRecord(readAuthStorage(st, AUTH_SESSION_STORAGE_KEY));
-        if (parsed) return parsed;
-      }
-      const fromCookie = parseValidSessionRecord(readAuthCookie());
-      if (fromCookie) return fromCookie;
-      const fromWin = parseValidSessionRecord(readAuthWindowName());
-      if (fromWin) return fromWin;
+      if (readAuthStorage(AUTH_LOGGED_OUT_KEY) === '1') return { token: '', expiresAt: 0, deviceId: devId };
+      const saved = parseValidSessionRecord(readAuthStorage(AUTH_SESSION_STORAGE_KEY));
+      if (saved) return saved;
       return { token: '', expiresAt: 0, deviceId: devId };
+    }
+
+    // 예전 버전이 쿠키·창 이름·임시 저장소에 남긴 로그인 사본을 지웁니다.
+    function removeLegacyAuthCopies() {
+      try {
+        ['SameSite=Lax', 'SameSite=None; Secure'].forEach(attr => { document.cookie = `lr_auth_sess_v2=; Max-Age=0; Path=/; ${attr}`; });
+        if (String(window.name).startsWith('LR_AUTH_V2:')) window.name = '';
+        window.sessionStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
+        window.sessionStorage.removeItem(AUTH_DEVICE_STORAGE_KEY);
+      } catch (e) {}
     }
 
     function applyServerAuthPayload(res) {
@@ -2922,99 +2691,100 @@
       return null;
     }
 
-    const koreanHolidaysCache = {};
+    // 선거일·임시공휴일처럼 해마다 다른 날
+    const ONE_TIME_HOLIDAYS = [
+      { date: '2024-04-10', name: '국회의원 선거일' },
+      { date: '2024-10-01', name: '임시공휴일' },
+      { date: '2025-01-27', name: '임시공휴일' },
+      { date: '2025-06-03', name: '대통령 선거일' },
+      { date: '2026-06-03', name: '지방선거일' },
+      { date: '2028-04-12', name: '국회의원 선거일' }
+    ];
+    const yearHolidayCache = new Map();
 
-    function getKoreanHolidaysForYear(year) {
-      if (koreanHolidaysCache[year]) return koreanHolidaysCache[year];
-      const map = {};
+    function shiftLocalDateStr(baseDateStr, deltaDays) {
+      const base = parseLocalDateStr(baseDateStr || formatDate(new Date()));
+      const shifted = new Date(base.getFullYear(), base.getMonth(), base.getDate() + deltaDays, 12, 0, 0);
+      return formatDate(shifted);
+    }
 
-      const addHoliday = (y, mIdx, d, name) => {
-        const dt = new Date(y, mIdx, d);
-        const key = formatDate(dt);
-        if (!map[key]) map[key] = name;
+    function buildYearHolidayMap(year) {
+      if (yearHolidayCache.has(year)) return yearHolidayCache.get(year);
+
+      const map = Object.create(null);
+      const holidayCountByDate = Object.create(null);
+      const addHoliday = (ds, name) => {
+        holidayCountByDate[ds] = (holidayCountByDate[ds] || 0) + 1;
+        if (!map[ds]) map[ds] = name;
+        else if (!map[ds].includes(name)) map[ds] = `${map[ds]}·${name}`;
       };
+      const dayOfWeek = ds => parseLocalDateStr(ds).getDay();
 
-      addHoliday(year, 0, 1, '신정');
-      addHoliday(year, 2, 1, '삼일절');
-      addHoliday(year, 4, 5, '어린이날');
-      addHoliday(year, 5, 6, '현충일');
-      addHoliday(year, 7, 15, '광복절');
-      addHoliday(year, 9, 3, '개천절');
-      addHoliday(year, 9, 9, '한글날');
-      addHoliday(year, 11, 25, '성탄절');
+      // [이름, 날짜들, 대체공휴일 시작 연도(null이면 없음), 토요일에도 대체 여부]
+      const groups = [];
+      const addSolar = (md, name, substituteFrom) => groups.push({ name, days: [`${year}-${md}`], substituteFrom, saturday: true });
 
-      const seollal = lunarToSolarInYear(year, 1, 1);
-      if (seollal) {
-        const sObj = parseLocalDateStr(seollal);
-        addHoliday(sObj.getFullYear(), sObj.getMonth(), sObj.getDate() - 1, '설날 연휴');
-        addHoliday(sObj.getFullYear(), sObj.getMonth(), sObj.getDate(), '설날');
-        addHoliday(sObj.getFullYear(), sObj.getMonth(), sObj.getDate() + 1, '설날 연휴');
-      }
+      addSolar('01-01', '신정', null);
+      addSolar('03-01', '삼일절', 2022);
+      if (year >= 2026) addSolar('05-01', '노동절', 2026);
+      addSolar('05-05', '어린이날', 2014);
+      addSolar('06-06', '현충일', null);
+      if (year >= 2026) addSolar('07-17', '제헌절', 2026);
+      addSolar('08-15', '광복절', 2021);
+      addSolar('10-03', '개천절', 2021);
+      addSolar('10-09', '한글날', 2021);
+      addSolar('12-25', '성탄절', 2023);
+
       const buddha = lunarToSolarInYear(year, 4, 8);
-      if (buddha) {
-        const bObj = parseLocalDateStr(buddha);
-        addHoliday(bObj.getFullYear(), bObj.getMonth(), bObj.getDate(), '부처님오신날');
-      }
-      const chuseok = lunarToSolarInYear(year, 8, 15);
-      if (chuseok) {
-        const cObj = parseLocalDateStr(chuseok);
-        addHoliday(cObj.getFullYear(), cObj.getMonth(), cObj.getDate() - 1, '추석 연휴');
-        addHoliday(cObj.getFullYear(), cObj.getMonth(), cObj.getDate(), '추석');
-        addHoliday(cObj.getFullYear(), cObj.getMonth(), cObj.getDate() + 1, '추석 연휴');
-      }
+      if (buddha) groups.push({ name: '부처님오신날', days: [buddha], substituteFrom: 2023, saturday: true });
 
-      const findNextNonHolidayWeekday = (baseDate) => {
-        const cursor = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + 1);
-        while (true) {
-          const dow = cursor.getDay();
-          const k = formatDate(cursor);
-          if (dow !== 0 && dow !== 6 && !map[k]) return k;
-          cursor.setDate(cursor.getDate() + 1);
-        }
-      };
+      [[1, 1, '설날', '설 연휴'], [8, 15, '추석', '추석 연휴']].forEach(([lunarM, lunarD, name, aroundName]) => {
+        const center = lunarToSolarInYear(year, lunarM, lunarD);
+        if (!center) return;
+        const days = [shiftLocalDateStr(center, -1), center, shiftLocalDateStr(center, 1)];
+        groups.push({ name, aroundName, days, substituteFrom: 2014, saturday: false });
+      });
 
-      [seollal, chuseok].forEach(mainStr => {
-        if (!mainStr) return;
-        const mObj = parseLocalDateStr(mainStr);
-        const days = [
-          new Date(mObj.getFullYear(), mObj.getMonth(), mObj.getDate() - 1),
-          mObj,
-          new Date(mObj.getFullYear(), mObj.getMonth(), mObj.getDate() + 1)
-        ];
-        if (days.some(d => d.getDay() === 0)) {
-          const subKey = findNextNonHolidayWeekday(days[2]);
-          map[subKey] = '대체공휴일';
+      groups.forEach(g => g.days.forEach((ds, idx) => {
+        addHoliday(ds, g.aroundName && idx !== 1 ? g.aroundName : g.name);
+      }));
+
+      // 대체공휴일: 주말 또는 다른 공휴일과 겹치면 그다음 첫 평일. 공휴일끼리 겹친 날은 한 번만 대체
+      const handledOverlapDates = new Set();
+      groups.sort((a, b) => a.days[0].localeCompare(b.days[0]) || b.days.length - a.days.length);
+      groups.forEach(g => {
+        if (!g.substituteFrom || year < g.substituteFrom) return;
+        const onWeekend = g.days.some(ds => dayOfWeek(ds) === 0 || (g.saturday && dayOfWeek(ds) === 6));
+        const overlaps = g.days.filter(ds => holidayCountByDate[ds] > 1);
+        const isNewOverlap = overlaps.some(ds => !handledOverlapDates.has(ds));
+        const alreadyHandled = overlaps.length > 0 && !isNewOverlap;
+        if (alreadyHandled || (!onWeekend && !isNewOverlap)) return;
+        overlaps.forEach(ds => handledOverlapDates.add(ds));
+
+        // 연휴에서 일요일과 다른 공휴일이 서로 다른 날에 겹치면 이틀 대체
+        const sundayApart = g.days.length > 1 && isNewOverlap && g.days.some(ds => dayOfWeek(ds) === 0 && !overlaps.includes(ds));
+        let substitute = g.days[g.days.length - 1];
+        for (let n = 0; n < (sundayApart ? 2 : 1); n++) {
+          do {
+            substitute = shiftLocalDateStr(substitute, 1);
+          } while (map[substitute] || dayOfWeek(substitute) === 0 || dayOfWeek(substitute) === 6);
+          addHoliday(substitute, '대체공휴일');
         }
       });
 
-      const subTargets = [
-        `${year}-03-01`,
-        buddha,
-        `${year}-05-05`,
-        `${year}-08-15`,
-        `${year}-10-03`,
-        `${year}-10-09`,
-        `${year}-12-25`
-      ].filter(Boolean);
-
-      subTargets.forEach(tStr => {
-        const dObj = parseLocalDateStr(tStr);
-        const dow = dObj.getDay();
-        const isOverlapOtherHoliday = (tStr === buddha && tStr === `${year}-05-05`);
-        if (dow === 0 || dow === 6 || isOverlapOtherHoliday) {
-          const subKey = findNextNonHolidayWeekday(dObj);
-          map[subKey] = '대체공휴일';
-        }
+      const yearPrefix = `${year}-`;
+      ONE_TIME_HOLIDAYS.forEach(h => {
+        if (h.date.startsWith(yearPrefix)) addHoliday(h.date, h.name);
       });
 
-      koreanHolidaysCache[year] = map;
+      yearHolidayCache.set(year, map);
       return map;
     }
 
     function getHolidayName(dateStr) {
       if (!dateStr || dateStr.length < 10) return null;
       const year = parseInt(dateStr.slice(0, 4), 10);
-      const map = getKoreanHolidaysForYear(year);
+      const map = buildYearHolidayMap(year);
       return map[dateStr.slice(0, 10)] || null;
     }
 
@@ -3105,6 +2875,8 @@
     ];
 
     const lrBoot = function() {
+      removeLegacyAuthCopies();
+      renderCategoryButtons();
       initBrandLogosAndPwa();
       initThemeMode();
       initQuickActionSvgIcons();
@@ -3175,28 +2947,7 @@
         }
       });
 
-      document.addEventListener('keydown', function(ev) {
-        if (ev.key !== 'Escape') return;
-        if (!document.getElementById('imageLightboxModal')?.classList.contains('hidden')) {
-          closeImageLightbox();
-        } else if (!document.getElementById('deleteConfirmModal')?.classList.contains('hidden')) {
-          closeDeleteConfirm();
-        } else if (!document.getElementById('pwaInstallModal')?.classList.contains('hidden')) {
-          closePwaInstallModal();
-        } else if (!document.getElementById('randomCapsuleModal')?.classList.contains('hidden')) {
-          closeRandomTimeCapsule();
-        } else if (!document.getElementById('memoryAlbumModal')?.classList.contains('hidden')) {
-          closeMemoryAlbumModal();
-        } else if (!document.getElementById('statsModal')?.classList.contains('hidden')) {
-          closeStatsModal();
-        } else if (!document.getElementById('maximLibraryModal')?.classList.contains('hidden')) {
-          closeMaximLibraryModal();
-        } else if (!document.getElementById('backupModal')?.classList.contains('hidden')) {
-          closeBackupModal();
-        } else if (!document.getElementById('bgmPanel')?.classList.contains('hidden')) {
-          toggleBgmPanel(false);
-        }
-      });
+      initBackButton();
     };
 
     // 외부 리소스(글꼴·아이콘) 로드를 기다리지 않고 DOM이 준비되는 즉시 시작합니다.
@@ -3303,6 +3054,7 @@
     }
 
     const GATE_LOCKOUT_KEY = 'layer_replay_gate_lockout_v1';
+    const GATE_PASS_LEN_KEY = 'layer_replay_pass_len_v1'; // 비밀번호 자릿수만 기억 (입력 도중에 틀린 것으로 세지 않기 위함)
     let gateAutoVerifyTimer = null;
     let isGateVerifying = false;
     let gateInFlightPasscode = '';
@@ -3457,32 +3209,9 @@
       gateFakeIdTypedByHuman = el.value.trim().length > 0;
     }
 
-    async function requestVerifyAdminFromServer(passcode, timeoutMs = 12000) {
-      const paramsObj = attachAuthParams({ action: 'verifyAdmin', passcode });
-      const sep = DEFAULT_SHEET_URL.includes('?') ? '&' : '?';
-      const qs = new URLSearchParams({ ...paramsObj, _t: String(Date.now()) });
-      const url = `${DEFAULT_SHEET_URL}${sep}${qs.toString()}`;
-
-      try {
-        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const tId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-        const res = await fetch(url, {
-          method: 'GET',
-          mode: 'cors',
-          credentials: 'omit',
-          redirect: 'follow',
-          signal: controller ? controller.signal : undefined
-        });
-        if (tId) clearTimeout(tId);
-        if (res && res.ok) {
-          const text = await res.text();
-          if (text && !text.trim().startsWith('<')) {
-            try { return JSON.parse(text); } catch (e) {}
-          }
-        }
-      } catch (e) {}
-
-      return await sendJsonpRequest(paramsObj, timeoutMs);
+    // 비밀번호가 주소에 남지 않도록 본문(POST)으로 보냅니다.
+    function requestVerifyAdminFromServer(passcode, timeoutMs = 12000) {
+      return sendPostActionToSheet(attachAuthParams({ action: 'verifyAdmin', passcode }), timeoutMs);
     }
 
     function handleGatePasscodeAutoInput() {
@@ -3500,11 +3229,13 @@
       const passcode = (document.getElementById('gatePasscodeInput')?.value || '').trim();
       if (!passcode || isAdminLoggedIn()) return;
 
-      if (passcode.length >= 4) {
+      // 이 기기에서 로그인한 적이 있으면 자릿수가 맞을 때만, 처음이면 입력을 멈췄을 때 한 번만 확인합니다.
+      const knownLength = Number(readAuthStorage(GATE_PASS_LEN_KEY) || 0);
+      if (knownLength ? passcode.length === knownLength : passcode.length >= 4) {
         gateAutoVerifyTimer = setTimeout(() => {
           gateAutoVerifyTimer = null;
           verifyAndUnlockGate(true);
-        }, 280);
+        }, knownLength ? 120 : 1500);
       }
     }
 
@@ -3562,6 +3293,7 @@
         const exp = expiresAt || (Date.now() + 1000 * 60 * 60 * 24 * 30);
 
         setGateLockoutState(0, 0);
+        writeAuthStorage(GATE_PASS_LEN_KEY, passcode.length);
         gateFakeIdTypedByHuman = false;
         adminSession = { loggedIn: true, token: tok, expiresAt: exp, deviceId: devId };
         persistSessionRecord({ token: tok, expiresAt: exp, deviceId: devId });
@@ -3620,9 +3352,7 @@
 
         const latestPasscode = (passInput ? passInput.value : '').trim();
         if (latestPasscode && latestPasscode !== passcode) {
-          if (latestPasscode.length >= 4) {
-            setTimeout(() => verifyAndUnlockGate(true), 60);
-          }
+          handleGatePasscodeAutoInput();
           return;
         }
 
@@ -4407,7 +4137,7 @@
       const bar = document.getElementById('pendingBar');
       const text = document.getElementById('pendingBarText');
       if (!bar || !text) return;
-      const ops = loadPendingOps();
+      const ops = loadPendingOps().filter(op => !isOpHeld(op));
       const failed = ops.find(op => op.err);
       // 평소 저장 중 잠깐은 보이지 않게, 보내기에 실패했거나 오래 걸릴 때만 표시
       const oldestAt = Math.min(...ops.map(op => Number(op.k.split('_')[1]) || 0));
@@ -4454,6 +4184,11 @@
       return k;
     }
 
+    // 삭제 되돌리기를 기다리는 동안에는 보내지 않습니다.
+    function isOpHeld(op) {
+      return Number(op.holdUntil || 0) > Date.now();
+    }
+
     function isOpPending(k) {
       return loadPendingOps().some(op => op.k === k);
     }
@@ -4483,7 +4218,7 @@
       pendingFlushPromise = runPendingFlush().catch(() => {}).finally(() => {
         pendingFlushPromise = null;
         const ops = loadPendingOps();
-        lastFlushFailed = ops.length > 0;
+        lastFlushFailed = ops.some(op => !isOpHeld(op));
         if (ops.length > 0 && isAdminLoggedIn() && !pendingRetryTimer) schedulePendingRetry();
         updatePendingBar();
       });
@@ -4493,7 +4228,7 @@
     async function runPendingFlush() {
       const blockedIds = new Set();
       while (isAdminLoggedIn()) {
-        const op = loadPendingOps().find(o => !blockedIds.has(o.id));
+        const op = loadPendingOps().find(o => !blockedIds.has(o.id) && !isOpHeld(o));
         if (!op) return;
         patchPendingOp(op.k, { tried: true });
 
@@ -4559,6 +4294,8 @@
         const p = op.payload || {};
         if (op.action === 'addComment' && !next.some(it => String(it.id) === p.id)) {
           next.push({ id: p.id, entryId: p.entryId, type: 'comment', author: p.author, text: p.text, createdAt: p.createdAt });
+        } else if (op.action === 'delete') {
+          next = next.filter(it => String(it.entryId) !== op.id);
         } else if (op.action === 'deleteComment') {
           next = next.filter(it => String(it.id) !== p.id);
         } else if (op.action === 'toggleLike') {
@@ -4604,6 +4341,184 @@
       updatePendingBar();
     }
 
+    // ==================== 삭제 되돌리기 (6초) ====================
+    // 삭제를 6초 동안 보내지 않고 들고 있다가, 되돌리면 그대로 되살립니다. 그 사이 앱을 닫으면 다음에 열 때 삭제를 마칩니다.
+    const UNDO_MS = 6000;
+    let undoState = null;
+
+    function deleteEntry(id) {
+      if (!isAdminLoggedIn()) { openAdminLoginModal(); return; }
+      const eid = String(id);
+      const target = entries.find(e => String(e.id) === eid);
+      if (!target) return;
+      finalizeUndo();
+
+      const isRelated = op => op.id === eid || String((op.payload && op.payload.entryId) || '') === eid;
+      const snapshot = {
+        entry: target,
+        interactions: interactions.filter(it => String(it.entryId) === eid),
+        ops: loadPendingOps().filter(isRelated)
+      };
+      entries = entries.filter(e => String(e.id) !== eid);
+      interactions = interactions.filter(it => String(it.entryId) !== eid);
+      saveLocalEntries();
+      saveLocalInteractions();
+      const k = enqueueOp({ action: 'delete', id: eid, payload: { id: eid }, holdUntil: Date.now() + UNDO_MS });
+      rerenderAfterEntryChange();
+
+      undoState = { eid, k, snapshot, timer: setTimeout(finalizeUndo, UNDO_MS) };
+      document.getElementById('undoBar')?.classList.remove('hidden');
+    }
+
+    function rerenderAfterEntryChange() {
+      renderCalendar();
+      rerenderCurrentBrowseViews();
+    }
+
+    function clearUndoBar() {
+      if (undoState) clearTimeout(undoState.timer);
+      undoState = null;
+      document.getElementById('undoBar')?.classList.add('hidden');
+    }
+
+    function finalizeUndo() {
+      if (!undoState) return;
+      const { k } = undoState;
+      clearUndoBar();
+      if (isOpPending(k)) {
+        patchPendingOp(k, { holdUntil: 0 });
+        flushPendingOps();
+      }
+    }
+
+    function undoLastDelete() {
+      if (!undoState) return;
+      const { eid, k, snapshot } = undoState;
+      clearUndoBar();
+      savePendingOps(loadPendingOps().filter(op => op.k !== k).concat(snapshot.ops));
+      entries = entries.filter(e => String(e.id) !== eid).concat(snapshot.entry);
+      const kept = new Set(interactions.map(it => String(it.id)));
+      interactions = interactions.concat(snapshot.interactions.filter(it => !kept.has(String(it.id))));
+      saveLocalEntries();
+      saveLocalInteractions();
+      rerenderAfterEntryChange();
+      showToast('삭제를 되돌렸습니다.');
+      if (snapshot.ops.length > 0) flushPendingOps();
+    }
+
+    // ==================== 휴대폰 '뒤로' 버튼 · Esc 키 ====================
+    // 위에 열린 것부터 차례로 닫습니다.
+    const CLOSABLE_LAYERS = [
+      ['imageLightboxModal', () => closeImageLightbox()],
+      ['deleteConfirmModal', () => closeDeleteConfirm()],
+      ['pwaInstallModal', () => closePwaInstallModal()],
+      ['randomCapsuleModal', () => closeRandomTimeCapsule()],
+      ['memoryAlbumModal', () => closeMemoryAlbumModal()],
+      ['statsModal', () => closeStatsModal()],
+      ['maximLibraryModal', () => closeMaximLibraryModal()],
+      ['backupModal', () => closeBackupModal()],
+      ['calendarBgPopover', () => toggleCalendarBgPopover(false)],
+      ['bgmPanel', () => toggleBgmPanel(false)]
+    ];
+    const BACK_SECTIONS = [
+      ['section-write', () => leaveWriteFormByBack()],
+      ['section-search', () => switchTab(lastBrowseMode)]
+    ];
+    let isBackGuardOn = false;
+    let isLeavingBackGuard = false;
+    let editFormSnapshot = '';
+
+    function findOpenLayer(list) {
+      return list.find(([id]) => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+    }
+
+    function readEditFormState() {
+      return JSON.stringify([
+        ...['writeContent', 'writeDateTime', 'writeWeather', 'writeCategory', 'writeFileUrl', 'writeAnniversaryType'].map(id => document.getElementById(id)?.value || ''),
+        Boolean(document.getElementById('writeIsAnniversary')?.checked)
+      ]);
+    }
+
+    // 새 글은 임시저장되므로 그냥 나가고, 수정하던 내용이나 고른 사진이 있으면 한 번 묻습니다.
+    function leaveWriteFormByBack() {
+      const isEdit = Boolean(document.getElementById('editEntryId')?.value);
+      const willLose = Boolean(pendingUploadFile) || (isEdit && readEditFormState() !== editFormSnapshot);
+      if (willLose && !window.confirm(isEdit ? '수정하던 내용이 사라집니다. 나갈까요?' : '고른 사진은 임시저장되지 않습니다. 나갈까요?')) return;
+      resetWriteForm();
+      switchTab(lastBrowseMode);
+    }
+
+    function closeTopLayer(includeSections) {
+      const top = findOpenLayer(CLOSABLE_LAYERS) || (includeSections ? findOpenLayer(BACK_SECTIONS) : null);
+      if (top) top[1]();
+    }
+
+    // 창이 열려 있는 동안만 방문 기록을 한 칸 추가해 두고, '뒤로'를 누르면 앱 대신 창을 닫습니다.
+    function syncBackGuard() {
+      if (isLeavingBackGuard) return;
+      const needed = isAdminLoggedIn() && Boolean(findOpenLayer(CLOSABLE_LAYERS) || findOpenLayer(BACK_SECTIONS));
+      if (needed && !isBackGuardOn) {
+        isBackGuardOn = true;
+        history.pushState({ lrGuard: true }, '');
+      } else if (!needed && isBackGuardOn) {
+        isBackGuardOn = false;
+        isLeavingBackGuard = true;
+        history.back();
+      }
+    }
+
+    function initBackButton() {
+      let timer = null;
+      const schedule = () => {
+        clearTimeout(timer);
+        timer = setTimeout(syncBackGuard, 0);
+      };
+      isBackGuardOn = Boolean(history.state && history.state.lrGuard); // 창을 연 채 새로고침한 경우
+      const observer = new MutationObserver(schedule);
+      [...CLOSABLE_LAYERS, ...BACK_SECTIONS].forEach(([id]) => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el, { attributes: true, attributeFilter: ['class'] });
+      });
+      window.addEventListener('popstate', () => {
+        if (isLeavingBackGuard) {
+          isLeavingBackGuard = false;
+        } else if (isBackGuardOn) {
+          isBackGuardOn = false;
+          closeTopLayer(true);
+        }
+        schedule();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeTopLayer(false);
+      });
+      schedule();
+    }
+
+    // ==================== 카테고리 버튼 (주간·월간·검색·쓰기 공용) ====================
+    function renderCategoryButtons() {
+      const chip = (kind, key, label, inner, cls) =>
+        `<button type="button" data-${kind === 'search' ? 'scat' : 'cat'}="${key}" onclick="${kind === 'search' ? 'setSearchCategory' : 'setBrowseCategoryFilter'}('${key}')" title="${label}" class="${kind}-cat-btn cat-ui-btn cat-theme-${key} ${cls} h-7 sm:h-[30px] rounded-lg text-[11px] sm:text-xs shrink-0">${inner}</button>`;
+      const metas = Object.values(CATEGORY_META_MAP);
+      document.querySelectorAll('[data-cat-bar]').forEach(bar => {
+        const kind = bar.dataset.catBar;
+        bar.innerHTML = chip(kind, 'All', '전체', '전체', 'is-selected px-2.5 whitespace-nowrap') +
+          metas.map(m => chip(kind, m.key, m.name, `<span class="cat-ui-key w-4 h-4 text-[10px]">${m.initial}</span><span class="hidden sm:inline">${m.name}</span>`, 'px-1.5 sm:px-2.5 gap-1.5')).join('') +
+          (kind === 'search' ? chip(kind, 'Anniversary', '기념일', '<span class="text-xs leading-none">🎂</span><span class="hidden sm:inline">기념일</span>', 'px-1.5 sm:px-2.5 gap-1') : '');
+      });
+      const selector = document.getElementById('categorySelector');
+      if (selector) {
+        selector.innerHTML = metas.map(m => `
+          <button type="button" data-category="${m.key}" onclick="selectCategory('${m.key}', this)" title="${m.name}" class="cat-btn cat-ui-btn cat-theme-${m.key} ${m.key === 'Ordinary' ? 'is-selected' : 'is-muted'} px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl flex-col sm:flex-row gap-0.5 sm:gap-1.5 min-w-0">
+            <span class="cat-ui-key w-4 h-4 sm:w-5 sm:h-5 text-[10px] sm:text-[11px]">${m.initial}</span>
+            <span class="text-[9.5px] sm:text-xs font-bold leading-tight truncate max-w-full">${m.name}</span>
+          </button>
+        `).join('');
+      }
+    }
+
     // ==================== 비공개 첨부 파일 ====================
     // 사진은 드라이브에서 '나만 보기'로 두고, 로그인한 이 앱만 서버를 거쳐 받아 옵니다. 한 번 받은 사진은 기기에 저장해 둡니다.
     const PENDING_FILE_PREFIX = 'pending:';
@@ -4618,16 +4533,9 @@
 
     function openFileDb() {
       if (!fileDbPromise) {
-        fileDbPromise = new Promise(resolve => {
-          try {
-            const req = window.indexedDB.open(FILE_DB_NAME, 1);
-            req.onupgradeneeded = () => {
-              req.result.createObjectStore('pending');
-              req.result.createObjectStore('cache');
-            };
-            req.onsuccess = () => resolve(req.result);
-            req.onerror = () => resolve(null);
-          } catch (e) { resolve(null); }
+        fileDbPromise = openIdb(FILE_DB_NAME, db => {
+          db.createObjectStore('pending');
+          db.createObjectStore('cache');
         });
       }
       return fileDbPromise;
@@ -4953,6 +4861,7 @@
       }
     }
 
+    let toastTimer = null;
     function showToast(msg, isError = false) {
       const toast = document.getElementById('toast');
       const toastMsg = document.getElementById('toastMsg');
@@ -4965,7 +4874,8 @@
           : 'fa-solid fa-circle-check text-emerald-400';
       }
       toast.classList.remove('opacity-0', 'pointer-events-none');
-      setTimeout(() => {
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
         toast.classList.add('opacity-0', 'pointer-events-none');
       }, 3200);
     }
@@ -5334,7 +5244,7 @@
       if (maximSeqUnit === 'week') {
         ref.setDate(ref.getDate() + delta * 7);
       } else {
-        ref.setMonth(ref.getMonth() + delta);
+        ref.setMonth(ref.getMonth() + delta, 1);
       }
       maximSeqRefDateStr = formatDate(ref);
       renderSequentialMaxims();
@@ -5571,8 +5481,8 @@
       if (btn) btn.disabled = false;
     }
 
-    function commitQuoteLocally(text, author) {
-      const id = 'sq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    function commitQuoteLocally(text, author, isAuto = false) {
+      const id = (isAuto ? 'sqm_' : 'sq_') + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
       sheetQuotes.unshift({ id, text, author });
       saveLocalSheetQuotes();
       return enqueueOp({ action: 'addQuote', id, payload: { id, text, author } });
@@ -5700,7 +5610,7 @@
             quoteBody = dashSplit[1].trim();
             quoteAuthor = dashSplit[2].trim();
           }
-          commitQuoteLocally(quoteBody, quoteAuthor);
+          commitQuoteLocally(quoteBody, quoteAuthor, true);
           syncedToQuotes = true;
         }
 
@@ -5864,6 +5774,25 @@
       }
     }
 
+    // 구글 시트의 날짜·시각은 한국 시간으로 적혀 있으므로, 해외에서 열어도 한국 시간으로 읽습니다.
+    const isDeviceInKorea = (() => {
+      try { return Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul'; } catch (e) { return true; }
+    })();
+    let koreaFormatter = null;
+
+    function splitSheetIso(iso) {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return null;
+      if (isDeviceInKorea) {
+        return { date: formatDate(d), time: `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` };
+      }
+      if (!koreaFormatter) {
+        koreaFormatter = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+      }
+      const p = Object.fromEntries(koreaFormatter.formatToParts(d).map(x => [x.type, x.value]));
+      return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}` };
+    }
+
     function normalizeDateTime(rawDate, rawTime) {
       let datePart = '';
       let timePart = '';
@@ -5871,10 +5800,10 @@
       if (rawDate !== undefined && rawDate !== null && rawDate !== '') {
         const s = String(rawDate).trim();
         if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
-          const dObj = new Date(s);
-          if (!isNaN(dObj.getTime())) {
-            datePart = formatDate(dObj);
-            timePart = `${String(dObj.getHours()).padStart(2, '0')}:${String(dObj.getMinutes()).padStart(2, '0')}`;
+          const iso = splitSheetIso(s);
+          if (iso) {
+            datePart = iso.date;
+            timePart = iso.time;
           }
         }
         if (!datePart) {
@@ -5892,10 +5821,8 @@
       if (rawTime !== undefined && rawTime !== null && rawTime !== '') {
         const ts = String(rawTime).trim();
         if (ts.includes('T')) {
-          const tObj = new Date(ts);
-          if (!isNaN(tObj.getTime())) {
-            timePart = `${String(tObj.getHours()).padStart(2, '0')}:${String(tObj.getMinutes()).padStart(2, '0')}`;
-          }
+          const iso = splitSheetIso(ts);
+          if (iso) timePart = iso.time;
         } else {
           const tm = ts.match(/(\d{1,2}):(\d{2})/);
           if (tm) timePart = `${String(tm[1]).padStart(2, '0')}:${tm[2]}`;
@@ -6575,11 +6502,10 @@
       if (rangeEl) {
         const sM = sunday.getMonth() + 1, sD = sunday.getDate();
         const eM = saturday.getMonth() + 1, eD = saturday.getDate();
-        if (sM === eM) {
-          rangeEl.innerText = `${sM}월 ${sD}일 ~ ${eD}일`;
-        } else {
-          rangeEl.innerText = `${sM}월 ${sD}일 ~ ${eM}월 ${eD}일`;
-        }
+        // 평소에는 날짜만, 주 중간에 달이 바뀔 때만 뒤쪽에 달을 붙입니다. (예: 20~26, 27~1.2)
+        rangeEl.innerText = sM === eM ? `${sD}~${eD}` : `${sD}~${eM}.${eD}`;
+        rangeEl.title = `${sunday.getFullYear()}년 ${sM}월 ${sD}일 ~ ${eM}월 ${eD}일`;
+        rangeEl.setAttribute('aria-label', rangeEl.title);
       }
 
       const todayStr = formatDate(new Date());
@@ -6616,7 +6542,7 @@
     }
 
     function changeMonth(delta) {
-      currentDate.setMonth(currentDate.getMonth() + delta);
+      currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + delta, 1);
       renderCalendar();
     }
 
@@ -6642,7 +6568,11 @@
 
       const year = currentDate.getFullYear();
       const month = currentDate.getMonth();
-      if (ymEl) ymEl.innerText = `${month + 1}월`;
+      if (ymEl) {
+        ymEl.innerText = String(month + 1);
+        ymEl.title = `${year}년 ${month + 1}월`;
+        ymEl.setAttribute('aria-label', ymEl.title);
+      }
 
       const firstDay = new Date(year, month, 1).getDay();
       const lastDate = new Date(year, month + 1, 0).getDate();
@@ -6800,6 +6730,11 @@
       updateLunarDatePreview();
     }
 
+    function getFormLunarDate(datePart) {
+      if (originalEditLunar && originalEditLunar.date === datePart) return originalEditLunar;
+      return solarStrToLunar(datePart);
+    }
+
     function updateLunarDatePreview() {
       const previewBox = document.getElementById('lunarConversionPreview');
       const previewText = document.getElementById('lunarConversionText');
@@ -6811,7 +6746,7 @@
       const datePart = dtVal.slice(0, 10);
 
       if (isAnniv && annivType === 'LUNAR' && datePart.length === 10) {
-        const lunar = solarStrToLunar(datePart);
+        const lunar = getFormLunarDate(datePart);
         if (lunar) {
           previewBox.classList.remove('hidden');
           previewText.innerText = `선택한 양력(${datePart})은 음력 ${lunar.isLeap ? '윤' : ''}${lunar.month}월 ${lunar.day}일이며, 매년 음력 ${lunar.month}월 ${lunar.day}일에 표시됩니다.`;
@@ -7525,7 +7460,7 @@
 
     function resetWriteForm(keepDraft = true) {
       document.getElementById('editEntryId').value = '';
-      originalEditFileUrl = '';
+      originalEditLunar = null;
       originalEditQuickEmoji = '';
       document.getElementById('lateNightDateHintBar')?.classList.add('hidden');
       document.getElementById('writeFormTitle').innerText = '오늘의 Layer 쌓기';
@@ -7572,16 +7507,12 @@
       document.getElementById('writeFormSubtitle').innerText = '내용을 수정한 뒤 저장하세요.';
       document.getElementById('submitDiaryBtn').innerHTML = '<i class="fa-solid fa-pen"></i> 수정 내용 저장';
 
-      let displayDate = target.date;
-      if (target.isAnniversary && target.anniversaryType === 'LUNAR') {
-        const lm = target.lunarMonth || parseInt(String(target.date || '').slice(5, 7), 10);
-        const ld = target.lunarDay || parseInt(String(target.date || '').slice(8, 10), 10);
-        const conv = lunarToSolarInYear(currentDate.getFullYear(), lm, ld);
-        if (conv) displayDate = conv;
-      }
-
-      document.getElementById('writeDateTime').value = `${displayDate}T${target.time || '09:00'}`;
+      document.getElementById('writeDateTime').value = `${target.date}T${target.time || '09:00'}`;
       initWritePeriodFromTime(target.time || '09:00');
+      // 날짜를 바꾸지 않으면 저장된 음력 날짜를 그대로 씁니다.
+      originalEditLunar = target.isAnniversary && target.anniversaryType === 'LUNAR'
+        ? { date: target.date, month: target.lunarMonth, day: target.lunarDay, isLeap: target.lunarIsLeap }
+        : null;
       const parsedAnniv = parseAnniversaryFromContent(target.content, target.date);
       let editableBody = parsedAnniv.cleanContent || '';
       if (!target.isAnniversary && (target.category === 'Training' || target.category === 'Ordinary')) {
@@ -7597,7 +7528,6 @@
       toggleMobileWriteSection('anniv', Boolean(target.isAnniversary));
 
       clearSelectedFile();
-      originalEditFileUrl = target.file || '';
       const rawQuick = getHeaderDisplayEmoji(target) || '';
       originalEditQuickEmoji = (rawQuick === '🏃_AM' || rawQuick === '🏃_PM') ? '🏃' : rawQuick;
       toggleMobileWriteSection('attach', Boolean(target.file));
@@ -7627,6 +7557,7 @@
       const catBtn = document.querySelector(`.cat-btn[data-category="${target.category}"]`);
       if (catBtn) selectCategory(target.category, catBtn);
 
+      editFormSnapshot = readEditFormState();
       switchTab('write');
     }
 
@@ -7712,41 +7643,9 @@
       if (previewLink) { previewLink.href = '#'; previewLink.classList.add('hidden'); }
     }
 
-    function compressImageToBase64(file, maxDimension = 720, quality = 0.68) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = function(ev) {
-          const img = new Image();
-          img.onload = function() {
-            let w = img.width;
-            let h = img.height;
-            if (w > maxDimension || h > maxDimension) {
-              if (w > h) {
-                h = Math.round((h * maxDimension) / w);
-                w = maxDimension;
-              } else {
-                w = Math.round((w * maxDimension) / h);
-                h = maxDimension;
-              }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            const dataUrl = canvas.toDataURL('image/jpeg', quality);
-            resolve({
-              base64Data: dataUrl.split(',')[1],
-              dataUrl: dataUrl,
-              mimeType: 'image/jpeg'
-            });
-          };
-          img.onerror = () => reject(new Error('이미지 로드 실패'));
-          img.src = ev.target.result;
-        };
-        reader.onerror = () => reject(new Error('파일 읽기 실패'));
-        reader.readAsDataURL(file);
-      });
+    async function compressImageToBase64(file, maxDimension = 720, quality = 0.68) {
+      const dataUrl = (await drawResizedImage(file, maxDimension)).toDataURL('image/jpeg', quality);
+      return { base64Data: dataUrl.split(',')[1], dataUrl, mimeType: 'image/jpeg' };
     }
 
     function readFileAsBase64(file) {
@@ -7851,7 +7750,7 @@
           ? (document.getElementById('writeAnniversaryType')?.value || 'SOLAR')
           : '';
         const lunarObj = (isAnniversary && anniversaryType === 'LUNAR' && datePart)
-          ? solarStrToLunar(datePart)
+          ? getFormLunarDate(datePart)
           : null;
 
         let content = document.getElementById('writeContent').value.trim();
@@ -7880,9 +7779,14 @@
           fileName: extractFileNameFromEntry({ file: fileUrl })
         });
 
+        // 기념일 내용만 고쳤으면 처음 등록한 옛날 달로 넘어가지 않고 보던 날짜에 머뭅니다.
+        const prevEntry = editId ? entries.find(e => String(e.id) === String(editId)) : null;
+        const staysOnDate = isAnniversary && prevEntry && prevEntry.date === entryObj.date;
         k = commitEntryLocally(entryObj, Boolean(editId));
-        selectedDateStr = entryObj.date;
-        currentDate = parseLocalDateStr(entryObj.date);
+        if (!staysOnDate) {
+          selectedDateStr = entryObj.date;
+          currentDate = parseLocalDateStr(entryObj.date);
+        }
         resetWriteForm(false);
         switchTab(lastBrowseMode);
         doneMessage = isAnniversary
@@ -7936,28 +7840,11 @@
       stabilizeMobileViewportAfterModal();
     }
 
-    async function confirmDeleteEntry() {
+    function confirmDeleteEntry() {
       if (!pendingDeleteId) return;
       const idToDelete = pendingDeleteId;
       closeDeleteConfirm();
-      await deleteEntry(idToDelete);
-    }
-
-    async function deleteEntry(id) {
-      if (!isAdminLoggedIn()) { openAdminLoginModal(); return; }
-      entries = entries.filter(e => String(e.id) !== String(id));
-      saveLocalEntries();
-      renderCalendar();
-      renderDayEntries();
-      if (!document.getElementById('section-week')?.classList.contains('hidden')) {
-        renderWeekView(false);
-      }
-      if (!document.getElementById('section-search')?.classList.contains('hidden')) {
-        performSearch();
-      }
-
-      const k = enqueueOp({ action: 'delete', id: String(id), payload: { id: String(id) } });
-      await flushAndNotify(k, '기록이 삭제되었습니다.');
+      deleteEntry(idToDelete);
     }
 
     function normalizeForCompare(str) {
@@ -7988,27 +7875,27 @@
       return prev[n];
     }
 
+    // 명언을 저장할 때 Quotes에 자동으로 함께 등록된 문장인지 (번호의 시각이 저장 직후 1분 안이면 자동 등록)
+    function isAutoRegisteredQuote(quote, maximSavedTimes) {
+      const id = String(quote.id || '');
+      if (id.startsWith('sqm_')) return true;
+      const m = id.match(/^sq_(\d{13})/);
+      return Boolean(m) && maximSavedTimes.some(t => Number(m[1]) >= t && Number(m[1]) - t < 60000);
+    }
+
+    // 추천 문장과 30% 넘게 다르면 직접 쓴 문장으로 봅니다.
     function isCustomMaximByThreshold(content) {
       const normUser = normalizeForCompare(content);
       if (!normUser) return false;
-      const pool = getActiveQuotesPool();
-
-      let minChangeRatio = 1;
-      for (const item of pool) {
-        const candidates = [
-          normalizeForCompare(formatMaximForInput(item)),
-          normalizeForCompare(item.text)
-        ];
-        for (const cand of candidates) {
-          if (!cand) continue;
+      const savedTimes = entries.filter(isMaximEntry).map(e => Number((String(e.id).match(/_(\d{13})$/) || [])[1])).filter(Boolean);
+      return !getActiveQuotesPool().some(item => {
+        if (isAutoRegisteredQuote(item, savedTimes)) return false;
+        return [normalizeForCompare(formatMaximForInput(item)), normalizeForCompare(item.text)].some(cand => {
           const maxLen = Math.max(normUser.length, cand.length);
-          const dist = levenshteinDistance(normUser, cand);
-          const ratio = dist / maxLen;
-          if (ratio < minChangeRatio) minChangeRatio = ratio;
-          if (minChangeRatio < 0.9) return false;
-        }
-      }
-      return minChangeRatio >= 0.9;
+          if (!cand || Math.abs(normUser.length - cand.length) / maxLen > 0.3) return false;
+          return levenshteinDistance(normUser, cand) / maxLen <= 0.3;
+        });
+      });
     }
 
     function openStatsModal() {
@@ -8700,22 +8587,10 @@
       return [...BGM_TRACKS, ...localBgmTracks];
     }
 
-    function openLocalAudioDb() {
-      return new Promise((resolve, reject) => {
-        if (!window.indexedDB) {
-          reject(new Error('IndexedDB 미지원'));
-          return;
-        }
-        const req = indexedDB.open('layer_replay_bgm_db', 1);
-        req.onupgradeneeded = function(e) {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains('tracks')) {
-            db.createObjectStore('tracks', { keyPath: 'id' });
-          }
-        };
-        req.onsuccess = function(e) { resolve(e.target.result); };
-        req.onerror = function() { reject(new Error('DB 열기 실패')); };
-      });
+    async function openLocalAudioDb() {
+      const db = await openIdb('layer_replay_bgm_db', d => d.createObjectStore('tracks', { keyPath: 'id' }));
+      if (!db) throw new Error('DB 열기 실패');
+      return db;
     }
 
     async function initLocalAudioDbAndLoad() {
